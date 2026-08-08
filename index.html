@@ -170,7 +170,9 @@ label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-b
 .nav-tab:hover:not(.on){color:var(--text);}
 
 /* Conteúdo — padding bottom para não ficar atrás da nav */
+.admin-col{flex:1;display:flex;flex-direction:column;min-width:0;width:100%;}
 .admin-body{flex:1;padding:20px 18px 88px;max-width:720px;margin:0 auto;width:100%;}
+.gs-hold{max-width:720px;width:100%;margin:0 auto;padding:16px 18px 0;}
 
 /* Desktop: sidebar */
 @media(min-width:700px){
@@ -200,11 +202,13 @@ label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-b
     border-right:3px solid transparent;
   }
   .nav-tab.on{border-right-color:var(--gold);border-top-color:transparent;background:rgba(199,154,74,.07);}
+  .admin-col{margin-left:72px;}
   .admin-body{
-    margin-left:72px;
-    padding:24px 28px 40px;
-    max-width:800px;
+    margin-left:0;
+    padding:22px 28px 40px;
+    max-width:820px;
   }
+  .gs-hold{max-width:820px;padding:20px 28px 0;}
 }
 /* DASHBOARD */
 .stat-card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;}
@@ -301,15 +305,123 @@ label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-b
 .day-block-toggle{display:flex;align-items:center;gap:10px;background:rgba(192,57,43,.08);border:1.5px solid rgba(192,57,43,.25);border-radius:10px;padding:12px 14px;margin-bottom:14px;cursor:pointer;}
 .day-block-toggle input[type=checkbox]{width:18px;height:18px;accent-color:var(--red);flex-shrink:0;}
 .day-block-toggle span{font-weight:600;font-size:14px;color:var(--red);}
+
+/* ── ÍCONES E NUMERAIS ── */
+.ic{vertical-align:-.16em;flex-shrink:0;}
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em;}
+
+/* ── CHIPS DE STATUS ── */
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:4px 9px;border-radius:100px;white-space:nowrap;}
+.chip-ok{background:rgba(39,174,96,.14);color:#5FD08A;}
+.chip-cancel{background:rgba(192,57,43,.16);color:#E8746A;}
+.chip-past{background:rgba(122,158,135,.14);color:var(--muted);}
+
+/* ── SKELETON ── */
+.sk{background:linear-gradient(90deg,var(--card) 25%,var(--card2) 50%,var(--card) 75%);background-size:200% 100%;animation:skm 1.3s ease-in-out infinite;border-radius:10px;}
+@keyframes skm{0%{background-position:200% 0;}100%{background-position:-200% 0;}}
+.sk-row{height:62px;margin-bottom:8px;}
+.sk-card{height:92px;}
+
+/* ── LINHA DO TEMPO (AGENDA) ── */
+.tl{display:grid;grid-template-columns:50px minmax(0,1fr);gap:8px 10px;align-items:stretch;}
+.tl-t{font-family:var(--font-mono);font-size:12px;color:var(--subtle);padding-top:10px;font-variant-numeric:tabular-nums;}
+.tl-b{background:var(--card);border:1.5px solid var(--line);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:9px 13px;cursor:pointer;transition:.15s;display:flex;flex-direction:column;justify-content:center;text-align:left;width:100%;font-family:var(--font-body);touch-action:manipulation;}
+.tl-b:hover{border-color:var(--gold-dim);border-left-color:var(--gold2);background:var(--card2);}
+.tl-b.is-done{border-left-color:var(--muted);}
+.tl-b.is-cancel{border-left-color:var(--red-dim);opacity:.55;}
+.tl-b.is-cancel .tl-name{text-decoration:line-through;}
+.tl-b.is-noshow{border-left-color:#8E2B22;background:rgba(192,57,43,.05);}
+.tl-att{display:flex;gap:7px;margin-top:9px;}
+.att-b{display:inline-flex;align-items:center;gap:5px;background:none;border:1px solid var(--line);color:var(--muted);font-size:11.5px;font-weight:700;padding:5px 12px;border-radius:100px;cursor:pointer;font-family:var(--font-body);touch-action:manipulation;}
+.att-b-ok:hover{border-color:var(--green,#3E7C58);color:#5FBF84;}
+.att-b-no:hover{border-color:var(--red-dim,#8E2B22);color:#E8746A;}
+.att-tag{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;padding:2px 8px;border-radius:100px;margin-left:8px;vertical-align:middle;}
+.att-ok{background:rgba(95,191,132,.12);color:#5FBF84;}
+.att-no{background:rgba(192,57,43,.14);color:#E8746A;}
+.ds-falta b{color:#E8746A !important;}
+.ag-acts{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:16px;}
+.ag-acts .btn{width:100%;}
+.lb-item{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);}
+.lb-item:last-child{border-bottom:none;}
+.lb-info{flex:1;min-width:0;}
+.lb-info b{font-size:13.5px;color:var(--text);display:block;}
+.lb-info small{font-size:12px;color:var(--muted);}
+.lb-go{display:inline-flex;align-items:center;gap:5px;background:none;border:1px solid var(--line);color:var(--muted);font-size:11.5px;font-weight:700;padding:6px 13px;border-radius:100px;cursor:pointer;font-family:var(--font-body);text-decoration:none;white-space:nowrap;touch-action:manipulation;}
+.lb-go:hover{border-color:var(--gold);color:var(--gold);}
+.lb-go.is-sent{border-color:rgba(95,191,132,.5);color:#5FBF84;}
+.lb-day{display:flex;gap:8px;margin-bottom:14px;}
+.lb-day button{flex:1;background:none;border:1.5px solid var(--line);color:var(--muted);font-size:12.5px;font-weight:700;padding:9px 8px;border-radius:10px;cursor:pointer;font-family:var(--font-body);touch-action:manipulation;}
+.lb-day button.is-on{border-color:var(--gold);color:var(--gold);background:rgba(199,154,74,.08);}
+.cli-alert{font-size:10px;font-weight:800;color:#E8746A;text-align:right;margin-top:2px;letter-spacing:.2px;}
+.tk-att{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px;}
+.tk-att-l{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px;margin-bottom:9px;}
+.tk-att-b{display:flex;gap:8px;}
+.tk-att-b .att-b{flex:1;justify-content:center;padding:8px 10px;font-size:12.5px;}
+.att-b.is-on.att-b-ok{border-color:#5FBF84;color:#5FBF84;background:rgba(95,191,132,.1);}
+.att-b.is-on.att-b-no{border-color:#E8746A;color:#E8746A;background:rgba(192,57,43,.1);}
+.tl-name{font-size:13.5px;font-weight:700;color:var(--text);line-height:1.35;}
+.tl-meta{font-size:12px;color:var(--muted);margin-top:3px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
+.tl-tk{font-family:var(--font-mono);font-size:11px;color:var(--subtle);}
+.tl-gap{border:1.5px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px;color:var(--subtle);font-size:12px;}
+.tl-gap button{background:none;border:1px solid var(--line);color:var(--muted);font-size:11px;font-weight:700;padding:3px 11px;border-radius:100px;cursor:pointer;font-family:var(--font-body);touch-action:manipulation;white-space:nowrap;}
+.tl-gap button:hover{border-color:var(--gold);color:var(--gold);}
+.tl-soft{border-radius:10px;display:flex;align-items:center;padding:0 12px;color:var(--subtle);font-size:12px;gap:7px;background:repeating-linear-gradient(45deg,var(--surface) 0 6px,transparent 6px 12px);}
+.tl-block{border-radius:10px;display:flex;align-items:center;padding:0 12px;color:#E8746A;font-size:12px;gap:7px;background:rgba(192,57,43,.07);border:1.5px solid rgba(192,57,43,.18);}
+.tl-now{grid-column:1/-1;display:flex;align-items:center;gap:9px;margin:1px 0;}
+.tl-now b{font-family:var(--font-mono);font-size:11px;color:var(--gold);font-weight:700;}
+.tl-now i{flex:1;height:1px;background:var(--gold-dim);display:block;}
+.tl-now em{font-size:10.5px;color:var(--gold-dim);font-style:normal;letter-spacing:.1em;text-transform:uppercase;}
+
+/* ── RESUMO DO DIA ── */
+.day-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;}
+.day-sum>div{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;}
+.day-sum b{display:block;font-size:19px;font-weight:800;color:var(--text);letter-spacing:-.5px;font-family:var(--font-mono);line-height:1.2;}
+.day-sum span{font-size:11px;color:var(--muted);font-weight:600;}
+.occ-bar{height:4px;background:var(--line);border-radius:100px;margin-top:7px;overflow:hidden;}
+.occ-bar i{display:block;height:100%;background:var(--gold);border-radius:100px;}
+
+/* ── FICHA DO AGENDAMENTO ── */
+.tk-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:15px;}
+.tk-num{font-family:var(--font-mono);font-size:21px;font-weight:700;color:var(--gold);line-height:1.15;}
+.tk-lbl{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--subtle);margin-bottom:3px;}
+.tk-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px;}
+.tk-cell{background:var(--surface);border-radius:9px;padding:9px 11px;}
+.tk-cell span{display:block;font-size:10px;color:var(--subtle);text-transform:uppercase;letter-spacing:.09em;font-weight:700;margin-bottom:3px;}
+.tk-cell b{font-size:14px;color:var(--text);font-weight:700;}
+.tk-log{border-top:1.5px solid var(--line);padding-top:11px;margin-bottom:14px;}
+.tk-log>div{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);padding:3px 0;}
+
+/* ── FAIXA DO MODO OPERADOR ── */
+#ver-bar{position:fixed;left:0;right:0;top:0;z-index:9999;background:#8E2B22;color:#fff;font-family:var(--font-body);font-size:13px;padding:10px 16px;display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;box-shadow:0 2px 10px rgba(0,0,0,.35);}
+#ver-bar button{background:#fff;color:#8E2B22;border:none;font-size:12px;font-weight:800;padding:5px 14px;border-radius:100px;cursor:pointer;font-family:var(--font-body);touch-action:manipulation;}
+.op-bar{background:rgba(199,154,74,.1);border-bottom:1px solid var(--gold-dim);color:var(--gold2);font-size:12.5px;padding:9px 18px;display:flex;align-items:center;gap:8px;width:100%;}
+.op-bar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.op-bar b{color:var(--text);}
+.op-bar button{flex-shrink:0;background:none;border:1px solid var(--gold-dim);color:var(--gold2);font-size:11px;font-weight:700;padding:3px 12px;border-radius:100px;cursor:pointer;font-family:var(--font-body);touch-action:manipulation;}
+.op-bar button:hover{background:var(--gold);color:#0F1E17;}
+
+/* ── BUSCA GLOBAL ── */
+.gs-wrap{position:relative;margin-bottom:14px;}
+.gs-wrap>.ic{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--subtle);pointer-events:none;}
+.gs-wrap input{padding-left:39px;}
+.gs-res{background:var(--card2);border:1.5px solid var(--line);border-radius:10px;margin-top:8px;overflow:hidden;}
+.gs-item{padding:11px 14px;border-bottom:1px solid var(--line);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.gs-item:last-child{border-bottom:none;}
+.gs-item:hover{background:rgba(199,154,74,.07);}
+.gs-item small{display:block;color:var(--muted);font-size:12px;margin-top:2px;}
 </style>
 </head>
 <body>
 <div id="app"><div class="loadscreen"><div class="spinner"></div></div></div>
 <script>
 /* ── CONFIG ── */
+const APP_VERSION   = 'v5.0';
 const SUPABASE_URL  = 'https://gxhjceiuvvsumkedyyjl.supabase.co';
 const SUPABASE_ANON = 'sb_publishable_pi84w4wcglGi7os9aS2lIw_6AL03frM';
 const SUPABASE_JWT  = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd4aGpjZWl1dnZzdW1rZWR5eWpsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODIxMDU3MzQsImV4cCI6MjA5NzY4MTczNH0.vFPvzLMfa9NM5KF3U4B6XHgUlZDz54rd0pk4ALZdqEc';
+/* Chave usada no REST. Se algum dia der 401 em massa, troque para
+   SUPABASE_JWT (formato legado) — e o unico ponto que precisa mudar. */
+const REST_KEY = SUPABASE_ANON;
 const { createClient } = supabase;
 const db = createClient(SUPABASE_URL, SUPABASE_ANON);
 
@@ -343,7 +455,9 @@ const S = {
   session:null, shop:null, svcs:[], schedules:[], blocked:[],
   tab:'dashboard', aDate:today(),
   bShop:null, bSvcs:[], bScheds:[],
-  sel:emptysel(), lastApptId:null,
+  sel:emptysel(), lastApptId:null, maPhone:null,
+  agenda:[], gsCache:[], preTime:null,
+  isAdmin:false, opMode:false, ownShop:null, opShops:[],
 };
 function emptysel(){ return {svcId:null,svc:null,date:null,time:null,name:'',phone:''}; }
 
@@ -395,8 +509,8 @@ async function _db(method, table, params, body, userToken, prefer){
   const qs=Object.entries(params||{}).map(([k,v])=>k+'='+encodeURIComponent(String(v))).join('&');
   const url=SUPABASE_URL+'/rest/v1/'+table+(qs?'?'+qs:'');
   const headers={
-    'apikey':SUPABASE_JWT,
-    'Authorization':'Bearer '+(userToken||SUPABASE_JWT),
+    'apikey':REST_KEY,
+    'Authorization':'Bearer '+(userToken||REST_KEY),
     'Content-Type':'application/json',
     'Accept':'application/json',
   };
@@ -429,7 +543,7 @@ async function init(){
     ]);
     S.session=session;
     if(slug) return loadBooking(slug);
-    if(S.session){ await loadOwner(); return S.shop?showAdmin():showSetup(); }
+    if(S.session){ await loadOwner(); return routeAfterAuth(); }
   }catch(e){
     if(slug) return loadBooking(slug);
   }
@@ -443,11 +557,23 @@ db.auth.onAuthStateChange(async(ev,session)=>{
   if(ev==='SIGNED_OUT'&&wasIn){ S.shop=null;S.svcs=[];clearOverlays();showLanding(); }
 });
 
+function routeAfterAuth(){
+  if(S.shop) return showAdmin();
+  if(S.isAdmin) return showOpPicker();
+  return showSetup();
+}
+
 async function loadOwner(){
   if(!S.session) return;
   try{
     const rows=await dbGet('shops',{'user_id':'eq.'+S.session.user.id,'select':'*','limit':1},tok());
     S.shop=(rows&&rows[0])||null;
+    S.ownShop=S.shop;
+    /* A tabela admins pode nem existir: se falhar, segue como barbeiro comum. */
+    try{
+      const ad=await dbGet('admins',{'user_id':'eq.'+S.session.user.id,'select':'user_id','limit':1},tok());
+      S.isAdmin=!!(ad&&ad.length);
+    }catch(e){ S.isAdmin=false; }
     if(S.shop){
       const sv=await dbGet('services',{'shop_id':'eq.'+S.shop.id,'active':'eq.true','order':'sort_order','select':'*'},tok());
       S.svcs=sv||[];
@@ -474,7 +600,6 @@ function showLanding(){
     +'</div>'
     +'<div class="lp-div"><span>ou</span></div>'
     +'<button class="lp-barber-btn" onclick="showAuth(\'login\')">'+svgLock(16)+' Sou barbeiro — acessar painel</button>'
-    +'<button class="lp-barber-btn" onclick="lpMyAppts()" style="margin-top:10px;color:var(--text);border-color:rgba(255,255,255,.3);">&#128242; Ver meus agendamentos</button>'
     +'<p class="lp-footer">CENTRAL BARBER · Sua barbearia, organizada!</p>'
     +'</div>';
 }
@@ -494,7 +619,7 @@ async function lpSearch(q){
   try{
     const r=await fetch(SUPABASE_URL+'/rest/v1/shops?select=id,name,slug,address,barber_name',{
       signal:ctrl.signal,
-      headers:{'apikey':SUPABASE_JWT,'Authorization':'Bearer '+SUPABASE_JWT}
+      headers:{'apikey':REST_KEY,'Authorization':'Bearer '+REST_KEY}
     });
     clearTimeout(timer);
     const res=$i('lp-res'); if(!res) return;
@@ -512,7 +637,7 @@ async function lpSearch(q){
     clearTimeout(timer);
     const res=$i('lp-res'); if(!res) return;
     const msg=e.name==='AbortError'?'Tempo esgotado. Verifique a conexão.':e.message;
-    res.innerHTML='<div class="lp-results"><div class="lp-res-empty" style="color:var(--red);">⚠️ '+sanitize(msg)+'</div></div>';
+    res.innerHTML='<div class="lp-results"><div class="lp-res-empty" style="color:var(--red);">'+ic('alert',14)+' '+sanitize(msg)+'</div></div>';
   }
 }
 
@@ -556,18 +681,18 @@ async function doAuth(mode){
       const {data,error}=await db.auth.signUp({email,password:pass,options:{data:{full_name:name,phone}}});
       if(error) throw error;
       if(!data.session){
-        document.getElementById('app').innerHTML='<div class="auth-wrap"><div class="auth-card"><div class="auth-confirm"><h3>✉️ Confirme seu e-mail</h3><p>Link enviado para <strong>'+sanitize(email)+'</strong>.<br>Clique nele para ativar sua conta.</p></div><p style="font-size:12px;color:var(--muted);text-align:center;margin-top:14px;">Não recebeu? Verifique o spam ou desative a confirmação em <strong>Supabase → Auth → Settings</strong>.</p></div><div style="text-align:center;margin-top:14px;"><button class="auth-back" onclick="showAuth(\'login\')">Já confirmei → Entrar</button></div></div>';
+        document.getElementById('app').innerHTML='<div class="auth-wrap"><div class="auth-card"><div class="auth-confirm"><h3>'+ic('mail',18)+' Confirme seu e-mail</h3><p>Link enviado para <strong>'+sanitize(email)+'</strong>.<br>Clique nele para ativar sua conta.</p></div><p style="font-size:12px;color:var(--muted);text-align:center;margin-top:14px;">Não recebeu? Verifique o spam ou desative a confirmação em <strong>Supabase → Auth → Settings</strong>.</p></div><div style="text-align:center;margin-top:14px;"><button class="auth-back" onclick="showAuth(\'login\')">Já confirmei → Entrar</button></div></div>';
         return;
       }
       S.session=data.session;
       await loadOwner();
-      S.shop?showAdmin():showSetup();
+      routeAfterAuth();
     }else{
       const {data,error}=await db.auth.signInWithPassword({email,password:pass});
       if(error) throw error;
       S.session=data.session;
       await loadOwner();
-      S.shop?showAdmin():showSetup();
+      routeAfterAuth();
     }
   }catch(e){
     const msg=e.message.includes('Invalid login')?'E-mail ou senha incorretos.':e.message.includes('already registered')?'E-mail já cadastrado.':e.message.includes('Email not confirmed')?'E-mail não confirmado. Verifique sua caixa.':sanitize(e.message);
@@ -586,7 +711,7 @@ async function doReset(){
   btn.disabled=true; btn.textContent='Enviando…';
   const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
   if(error){msg.style.color='var(--red)';msg.textContent=sanitize(error.message);btn.disabled=false;btn.textContent='Enviar link';return;}
-  msg.style.color='var(--green)'; msg.textContent='✓ Link enviado! Verifique seu e-mail.';
+  msg.style.color='var(--green)'; msg.textContent='Link enviado. Verifique seu e-mail.';
 }
 function showNewPassword(){
   clearOverlays();
@@ -613,23 +738,24 @@ function showSetup(){
   document.getElementById('app').innerHTML=
     '<div class="setup-wrap">'
     +'<div class="setup-head"><img src="'+LOGO_B64+'" style="width:56px;height:56px;object-fit:contain;margin:0 auto 8px;display:block;" alt="Central Barber"><h1>Configure sua barbearia</h1><p>Leva menos de 2 minutos. Você pode editar depois.</p></div>'
-    +'<div class="sec-title">🏠 Dados da barbearia</div>'
+    +(S.isAdmin?'<button class="btn btn-g btn-block" style="margin-bottom:16px;" onclick="showOpPicker()" type="button">'+ic('lock',15)+' Entrar como operador</button>':'')
+    +'<div class="sec-title">'+ic('home',15)+' Dados da barbearia</div>'
     +'<div class="card" style="margin-bottom:12px;">'
       +'<div class="fld"><label>Nome da barbearia *</label><input id="sname" type="text" placeholder="Ex: Barbearia Sr. Avilla" oninput="onNameI()"></div>'
       +'<div class="fld"><label>Nome do barbeiro</label><input id="sbarber" type="text" placeholder="Ex: Sr. João"></div>'
       +'<div class="two-col" style="margin-bottom:14px;"><div class="fld"><label>WhatsApp</label><input id="swa" type="tel" placeholder="(37) 99999-0000" autocomplete="tel"></div><div class="fld"><label>Instagram</label><input id="sinsta" type="text" placeholder="@suabarbearia"></div></div>'
       +'<div class="fld" style="margin-bottom:0;"><label>Endereço</label><input id="saddr" type="text" placeholder="Rua das Palmeiras, 123 - Centro"></div>'
     +'</div>'
-    +'<div class="sec-title">🔗 Link público</div>'
+    +'<div class="sec-title">'+ic('link',15)+' Link público</div>'
     +'<div class="card" style="margin-bottom:12px;"><div class="fld" style="margin-bottom:0;"><label>Slug (identificador único) *</label><input id="sslug" type="text" placeholder="ex: sr-avilla" oninput="onSlugI()"><p class="fhint">Link: <strong id="slug-prev" style="color:var(--gold);"></strong></p></div></div>'
-    +'<div class="sec-title">⏰ Horário padrão</div>'
+    +'<div class="sec-title">'+ic('clock',15)+' Horário padrão</div>'
     +'<div class="card" style="margin-bottom:12px;">'
       +'<div class="two-col" style="margin-bottom:12px;"><div class="fld" style="margin:0;"><label>Abre</label><input id="sopen" type="time" value="09:00"></div><div class="fld" style="margin:0;"><label>Fecha</label><input id="sclose" type="time" value="19:00"></div><div class="fld" style="margin:0;"><label>Almoço início</label><input id="sls" type="time" value="12:00"></div><div class="fld" style="margin:0;"><label>Almoço fim</label><input id="sle" type="time" value="13:30"></div></div>'
       +'<div class="fld" style="margin:0;"><label>Dias fechados</label><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;" id="days-wrap">'
       +['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map((d,i)=>'<button type="button" class="day-btn '+([0,1].includes(i)?'closed':'')+'" data-day="'+i+'" onclick="this.classList.toggle(\'closed\')">'+d+'</button>').join('')
       +'</div><p class="fhint">Vermelho = fechado</p></div>'
     +'</div>'
-    +'<div class="sec-title">✂️ Serviços</div>'
+    +'<div class="sec-title">'+ic('scissors',15)+' Serviços</div>'
     +'<div id="svcedit"></div>'
     +'<button class="add-svc" onclick="addSetupSvc()" type="button">+ Adicionar serviço</button>'
     +'<p id="setup-err" class="ferr" style="margin-top:14px;min-height:18px;"></p>'
@@ -686,7 +812,7 @@ async function doSetup(){
     S.shop=shop;
     const sv=await dbGet('services',{'shop_id':'eq.'+shop.id,'order':'sort_order','select':'*'},tok());
     S.svcs=sv||[];
-    toastOk('Barbearia criada! 🎉');
+    toastOk('Barbearia criada.');
     showAdmin();
   }catch(e){
     err.textContent=e.message.includes('duplicate')||e.message.includes('unique')?'Slug já em uso. Escolha outro.':sanitize(e.message);
@@ -704,6 +830,7 @@ function showAdmin(){
         +'<img src="'+LOGO_B64+'" style="width:32px;height:32px;object-fit:contain;flex-shrink:0;" alt="CB"><span class="admin-logo" style="margin-left:8px;">CENTRAL <em>BARBER</em></span>'
         +'<span class="shop-tag">'+sanitize(S.shop.name)+'</span>'
       +'</div>'
+      +(S.isAdmin?'<button class="icon-btn" title="Trocar de barbearia" onclick="showOpPicker()" type="button" style="margin-right:6px;">'+ic('refresh',16)+'</button>':'')
       +'<button class="icon-btn" title="Sair" onclick="db.auth.signOut()" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>'
     +'</header>'
     +'<div class="admin-main">'
@@ -716,7 +843,11 @@ function showAdmin(){
       +'<button class="nav-tab" data-tab="relatorios" onclick="switchTab(\'relatorios\')" type="button"><span class="ni"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>Relatórios</button>'
       +'<button class="nav-tab" data-tab="config" onclick="switchTab(\'config\')" type="button"><span class="ni"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M4.93 4.93a10 10 0 0 0 0 14.14"/></svg></span>Config</button>'
     +'</nav>'
-    +'<div class="admin-body" id="admin-body"></div>'
+    +'<div class="admin-col">'
+      +(S.opMode?'<div class="op-bar">'+ic('lock',14)+'<span>Modo operador &middot; <b>'+sanitize(S.shop.name)+'</b> &middot; somente leitura</span><button type="button" onclick="opExit()">sair</button></div>':'')
+      +'<div class="gs-hold"><div class="gs-wrap">'+ic('search',17)+'<input type="text" id="gsq" placeholder="Buscar por senha, nome ou telefone" autocomplete="off" oninput="gsInput()"><div id="gsr"></div></div></div>'
+      +'<div class="admin-body" id="admin-body"></div>'
+    +'</div>'
     +'</div>'
     +'</div>';
   S.tab='dashboard'; renderTab();
@@ -739,25 +870,50 @@ function renderTab(){
 
 async function renderDashboard(){
   const b=$i('admin-body'); if(!b) return;
-  b.innerHTML='<div class="stat-grid">'+'<div class="stat-card"><div class="spinner" style="margin:10px auto;"></div></div>'.repeat(4)+'</div>';
+  b.innerHTML='<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">'+skel(4,'sk-card')+'</div>';
   try{
     const tod=today(), ms=tod.slice(0,7)+'-01';
     const _we=new Date(); _we.setDate(_we.getDate()+6);
     const weekEnd=_we.getFullYear()+'-'+pad(_we.getMonth()+1)+'-'+pad(_we.getDate());
     const d14=new Date(); d14.setDate(d14.getDate()-13);
     const d14s=d14.getFullYear()+'-'+pad(d14.getMonth()+1)+'-'+pad(d14.getDate());
-    const [todAppts,monAppts,chartAppts]=await Promise.all([
-      fetch(SUPABASE_URL+'/rest/v1/appointments?shop_id=eq.'+S.shop.id+'&date=gte.'+tod+'&date=lte.'+weekEnd+'&status=neq.cancelled&order=date,time&select=id,price,name,phone,service_name,time,date',{headers:{'apikey':SUPABASE_JWT,'Authorization':'Bearer '+tok()}}).then(r=>r.json()),
-      dbGet('appointments',{'shop_id':'eq.'+S.shop.id,'date':'gte.'+ms,'status':'neq.cancelled','select':'price,name,phone,service_name,date'},tok()),
+    const [todAppts,monAppts,chartAppts,scheds]=await Promise.all([
+      fetch(SUPABASE_URL+'/rest/v1/appointments?shop_id=eq.'+S.shop.id+'&date=gte.'+tod+'&date=lte.'+weekEnd+'&status=neq.cancelled&order=date,time&select=id,price,name,phone,service_name,time,date,duration,attendance',{headers:{'apikey':REST_KEY,'Authorization':'Bearer '+tok()}}).then(r=>r.json()),
+      dbGet('appointments',{'shop_id':'eq.'+S.shop.id,'date':'gte.'+ms,'status':'neq.cancelled','select':'price,name,phone,service_name,date,attendance'},tok()),
       dbGet('appointments',{'shop_id':'eq.'+S.shop.id,'date':'gte.'+d14s,'status':'neq.cancelled','select':'date'},tok()),
+      (S.schedules&&S.schedules.length)?Promise.resolve(S.schedules):dbGet('schedules',{'shop_id':'eq.'+S.shop.id,'select':'*'},tok()),
     ]);
+    S.schedules=scheds||S.schedules||[];
     if(!b.isConnected) return;
-    const todC=todAppts?.length||0, todR=(todAppts||[]).reduce((s,a)=>s+Number(a.price),0);
-    const monC=monAppts?.length||0, monR=(monAppts||[]).reduce((s,a)=>s+Number(a.price),0);
+    /* Quem faltou ocupou o horario mas nao gerou receita. */
+    const veio=a=>a.attendance!=='no_show';
+    const todAppsList=Array.isArray(todAppts)?todAppts:[];
+    const todC=todAppsList.length, todR=todAppsList.filter(veio).reduce((s,a)=>s+Number(a.price),0);
+    const monC=monAppts?.length||0, monR=(monAppts||[]).filter(veio).reduce((s,a)=>s+Number(a.price),0);
+    const monFaltas=(monAppts||[]).filter(a=>a.attendance==='no_show');
+    const monPerda=monFaltas.reduce((s,a)=>s+Number(a.price),0);
     const uC=new Set((monAppts||[]).map(a=>a.phone)).size;
     const svcMap={}; (monAppts||[]).forEach(a=>{svcMap[a.service_name]=(svcMap[a.service_name]||0)+1;});
     const ranking=Object.entries(svcMap).sort((a,b)=>b[1]-a[1]).slice(0,5);
     const maxR=ranking[0]?.[1]||1;
+    /* Ocupação: minutos agendados sobre a capacidade real da semana */
+    let capW=0, usedW=0;
+    const closedList=(S.shop.closed_days||'').split(',').filter(Boolean).map(Number);
+    for(let i=0;i<7;i++){
+      const dd=new Date(); dd.setDate(dd.getDate()+i);
+      const ds=dd.getFullYear()+'-'+pad(dd.getMonth()+1)+'-'+pad(dd.getDate());
+      const dw=dd.getDay();
+      const sc=(S.schedules||[]).find(x=>x.day_of_week===dw);
+      const aberto=sc?sc.is_open:!closedList.includes(dw);
+      if(!aberto) continue;
+      const o=toMin((sc&&sc.open_time)||S.shop.open_time||'09:00');
+      const c=toMin((sc&&sc.close_time)||S.shop.close_time||'19:00');
+      const l1=toMin((sc&&sc.lunch_start)||S.shop.lunch_start||'12:00');
+      const l2=toMin((sc&&sc.lunch_end)||S.shop.lunch_end||'13:30');
+      capW+=Math.max(0,(c-o)-Math.max(0,l2-l1));
+      usedW+=(Array.isArray(todAppts)?todAppts:[]).filter(a=>a.date===ds).reduce((n,a)=>n+(a.duration||30),0);
+    }
+    const occW=capW?Math.min(100,Math.round(usedW/capW*100)):0;
     const days=[]; for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()));}
     const byDay={}; (chartAppts||[]).forEach(a=>{byDay[a.date]=(byDay[a.date]||0)+1;});
     // Lista de agendamentos da semana agrupados por dia
@@ -784,7 +940,7 @@ async function renderDashboard(){
           weekList+='<div class="appt-row" style="'+brd+'">'
             +'<div class="appt-info"><div><span class="appt-time" style="'+tc+'">'+sanitize(a.time)+'</span> &middot; <b>'+sanitize(a.service_name)+'</b></div>'
             +'<div style="color:var(--muted);font-size:13px;">'+sanitize(a.name)+' &middot; '+fPrice(a.price)+'</div></div>'
-            +'<button class="btn btn-r btn-sm" onclick="dashCancelAppt(\''+a.id+'\')" type="button">Cancelar</button>'
+            +(S.opMode?'':'<button class="btn btn-r btn-sm" onclick="dashCancelAppt(\''+a.id+'\')" type="button">Cancelar</button>')
             +'</div>';
         });
       });
@@ -797,10 +953,11 @@ async function renderDashboard(){
       +'<div style="font-size:12px;color:var(--muted);margin-top:2px;">'+fDate(tod)+'</div>'
       +'</div>'
       +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:28px;">'
-      +'<div style="background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;"><div style="color:var(--muted);margin-bottom:10px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div style="font-size:26px;font-weight:800;color:var(--text);line-height:1;letter-spacing:-1px;">'+todC+'</div><div style="font-size:12px;color:var(--muted);margin-top:6px;font-weight:600;">Hoje</div><div style="font-size:13px;color:var(--gold);font-weight:700;margin-top:3px;">'+fPrice(todR)+'</div></div>'
-      +'<div style="background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;"><div style="color:var(--muted);margin-bottom:10px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div style="font-size:26px;font-weight:800;color:var(--text);line-height:1;letter-spacing:-1px;">'+monC+'</div><div style="font-size:12px;color:var(--muted);margin-top:6px;font-weight:600;">Este mês</div></div>'
-      +'<div style="background:rgba(199,154,74,.06);border:1.5px solid rgba(199,154,74,.25);border-radius:14px;padding:16px 18px;"><div style="color:var(--muted);margin-bottom:10px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div style="font-size:26px;font-weight:800;color:var(--gold);line-height:1;letter-spacing:-1px;">'+fPrice(monR)+'</div><div style="font-size:12px;color:var(--muted);margin-top:6px;font-weight:600;">Faturamento</div></div>'
-      +'<div style="background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;"><div style="color:var(--muted);margin-bottom:10px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div style="font-size:26px;font-weight:800;color:var(--text);line-height:1;letter-spacing:-1px;">'+uC+'</div><div style="font-size:12px;color:var(--muted);margin-top:6px;font-weight:600;">Clientes únicos</div></div>'
+      +'<div style="background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;"><div style="color:var(--muted);margin-bottom:10px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div style="font-size:26px;font-weight:800;color:var(--text);line-height:1;letter-spacing:-1px;font-variant-numeric:tabular-nums;">'+todC+'</div><div style="font-size:12px;color:var(--muted);margin-top:6px;font-weight:600;">Hoje</div><div style="font-size:13px;color:var(--gold);font-weight:700;margin-top:3px;">'+fPrice(todR)+'</div></div>'
+      +'<div style="background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;"><div style="color:var(--muted);margin-bottom:10px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div style="font-size:26px;font-weight:800;color:var(--text);line-height:1;letter-spacing:-1px;font-variant-numeric:tabular-nums;">'+occW+'%</div><div style="font-size:12px;color:var(--muted);margin-top:6px;font-weight:600;">Ocupação 7 dias</div><div class="mono" style="font-size:11px;color:var(--subtle);margin-top:3px;">'+(usedW/60).toFixed(1)+'h de '+(capW/60).toFixed(1)+'h</div><div class="occ-bar" style="margin-top:8px;"><i style="width:'+occW+'%"></i></div></div>'
+      +'<div style="background:rgba(199,154,74,.06);border:1.5px solid rgba(199,154,74,.25);border-radius:14px;padding:16px 18px;"><div style="color:var(--muted);margin-bottom:10px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div style="font-size:26px;font-weight:800;color:var(--gold);line-height:1;letter-spacing:-1px;font-variant-numeric:tabular-nums;">'+fPrice(monR)+'</div><div style="font-size:12px;color:var(--muted);margin-top:6px;font-weight:600;">Faturamento</div>'
+      +(monFaltas.length?'<div style="font-size:11px;color:#E8746A;margin-top:4px;font-weight:700;">'+monFaltas.length+' falta'+(monFaltas.length===1?'':'s')+' &middot; '+fPrice(monPerda)+' perdidos</div>':'')+'</div>'
+      +'<div style="background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;"><div style="color:var(--muted);margin-bottom:10px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div style="font-size:26px;font-weight:800;color:var(--text);line-height:1;letter-spacing:-1px;font-variant-numeric:tabular-nums;">'+uC+'</div><div style="font-size:12px;color:var(--muted);margin-top:6px;font-weight:600;">Clientes únicos</div></div>'
       +'</div>'
       +'<div class="dash-sec">Próximos agendamentos</div>'
       +weekList
@@ -808,7 +965,7 @@ async function renderDashboard(){
       +'<div class="chart-wrap">'+drawBarChart(days.map(d=>byDay[d]||0),days.map(d=>{const dt=new Date(d+'T00:00:00');return pad(dt.getDate())+'/'+pad(dt.getMonth()+1);}),days)+'</div>'
       +(ranking.length?'<div class="dash-sec" style="margin-top:28px;">Top serviços do mês</div><div>'+ranking.map(([name,count],i)=>'<div class="rank-item"><div class="rank-num">'+(i+1)+'º</div><div class="rank-info"><div class="rank-name">'+sanitize(name)+'</div><div class="rank-count">'+count+' agendamento'+(count>1?'s':'')+'</div></div><div class="rank-bar-wrap"><div class="rank-bar" style="width:'+Math.round(count/maxR*100)+'%"></div></div></div>').join('')+'</div>':'');
   }catch(e){
-    const b2=$i('admin-body'); if(b2) b2.innerHTML='<div class="empty">⚠️ Erro ao carregar dashboard: '+sanitize(e.message)+'<br><button class="btn btn-g" style="margin-top:12px;" onclick="renderDashboard()" type="button">Tentar novamente</button></div>';
+    const b2=$i('admin-body'); if(b2) b2.innerHTML='<div class="empty">'+ic('alert',15)+' Erro ao carregar dashboard: '+sanitize(e.message)+'<br><button class="btn btn-g" style="margin-top:12px;" onclick="renderDashboard()" type="button">Tentar novamente</button></div>';
   }
 }
 
@@ -818,6 +975,7 @@ function dashCancelAppt(id){
     +'<button class="btn btn-r" onclick="dashConfirmCancel(\''+id+'\')" type="button">Cancelar agendamento</button></div>');
 }
 async function dashConfirmCancel(id){
+  if(opGuard()) return;
   closeModal();
   try{
     await dbPatch('appointments',{'id':'eq.'+id},{status:'cancelled',cancelled_at:new Date().toISOString()},tok());
@@ -890,7 +1048,7 @@ function drawBarChart(data, labels, days){
 async function openChartDayModal(dayStr, lbl, count){
   if(!dayStr) return;
   showModal(
-    '<h3 style="margin-bottom:4px;">📅 '+sanitize(lbl)+'</h3>'
+    '<h3 style="margin-bottom:4px;">'+ic('calendar',17)+' '+sanitize(lbl)+'</h3>'
     +'<p class="modal-sub">'+fDate(dayStr)+'</p>'
     +'<div id="chart-day-body"><div class="mini-load"><div class="spinner"></div></div></div>'
     +'<div class="modal-footer"><button class="btn btn-g" onclick="closeModal()" type="button">Fechar</button>'
@@ -932,67 +1090,408 @@ async function openChartDayModal(dayStr, lbl, count){
       +'</div>';
   }catch(e){
     const body=$i('chart-day-body');
-    if(body) body.innerHTML='<div class="empty">⚠️ '+sanitize(e.message)+'</div>';
+    if(body) body.innerHTML='<div class="empty">'+ic('alert',15)+' '+sanitize(e.message)+'</div>';
   }
 }
 
 async function renderAgenda(){
   const b=$i('admin-body'); if(!b) return;
-  b.innerHTML='<div class="date-row"><button class="dn" onclick="shiftDate(-1)" type="button">‹</button><input type="date" id="a-date" value="'+S.aDate+'" onchange="S.aDate=this.value;renderAgenda()"><button class="dn" onclick="shiftDate(1)" type="button">›</button></div>'
-    +'<button class="btn btn-p btn-block" style="margin-bottom:16px;" onclick="openAddApptModal()" type="button">+ Novo agendamento</button>'
-    +'<div id="alist"><div class="mini-load"><div class="spinner"></div></div></div>';
+  b.innerHTML='<div class="date-row"><button class="dn" onclick="shiftDate(-1)" type="button">&lsaquo;</button><input type="date" id="a-date" value="'+S.aDate+'" onchange="S.aDate=this.value;renderAgenda()"><button class="dn" onclick="shiftDate(1)" type="button">&rsaquo;</button></div>'
+    +(S.opMode?'':'<div class="ag-acts">'
+        +'<button class="btn btn-p" onclick="openAddApptModal()" type="button">'+ic('plus',16)+' Novo agendamento</button>'
+        +'<button class="btn btn-g" onclick="openLembretes()" type="button">'+ic('bell',16)+' Lembretes</button>'
+        +'</div>')
+    +'<div id="a-sum"></div>'
+    +'<div id="alist">'+skel(4)+'</div>';
   try{
-    const appts=await dbGet('appointments',{'shop_id':'eq.'+S.shop.id,'date':'eq.'+S.aDate,'order':'time','select':'id,time,service_name,name,phone,price,status'},tok());
+    const [appts,scheds,blocks]=await Promise.all([
+      dbGet('appointments',{'shop_id':'eq.'+S.shop.id,'date':'eq.'+S.aDate,'order':'time','select':'id,ticket_number,time,duration,service_name,name,phone,price,status,cancelled_at,attendance,date'},tok()),
+      (S.schedules&&S.schedules.length)?Promise.resolve(S.schedules):dbGet('schedules',{'shop_id':'eq.'+S.shop.id,'select':'*'},tok()),
+      dbGet('blocked_slots',{'shop_id':'eq.'+S.shop.id,'date':'eq.'+S.aDate,'select':'id,time'},tok())
+    ]);
     const list=$i('alist'); if(!list) return;
-    const active=(appts||[]).filter(a=>a.status!=='cancelled');
-    const cancelled=(appts||[]).filter(a=>a.status==='cancelled');
-    if(!appts||!appts.length){list.innerHTML='<div class="empty">📅 Nenhum agendamento em '+fDate(S.aDate)+'.</div>';return;}
-    if(!active.length && !cancelled.length){list.innerHTML='<div class="empty">📅 Nenhum agendamento em '+fDate(S.aDate)+'.</div>';return;}
-    list.innerHTML='';
-    // Ativos primeiro
-    if(!active.length){
-      const emp=document.createElement('div'); emp.className='empty';
-      emp.textContent='Nenhum agendamento ativo neste dia.'; list.appendChild(emp);
-    }
-    active.forEach(a=>{
-      const row=document.createElement('div'); row.className='appt-row';
-      row.innerHTML='<div class="appt-info">'
-        +'<div><span class="appt-time">'+sanitize(a.time)+'</span> · <b>'+sanitize(a.service_name)+'</b></div>'
-        +'<div style="color:var(--muted);font-size:13px;">'+sanitize(a.name)+' · '+sanitize(a.phone)+' · '+fPrice(a.price)+'</div>'
-        +'</div><button class="btn btn-r btn-sm" onclick="adminCancelAppt(\''+a.id+'\')" type="button">Cancelar</button>';
-      list.appendChild(row);
-    });
-    // Toggle cancelados
-    if(cancelled.length){
-      const toggle=document.createElement('button');
-      toggle.type='button';
-      toggle.id='toggle-cancelled';
-      toggle.style.cssText='background:none;border:none;color:var(--muted);font-size:13px;cursor:pointer;padding:10px 0 4px;display:flex;align-items:center;gap:6px;';
-      toggle.innerHTML='▶ Ver cancelados ('+cancelled.length+')';
-      toggle.onclick=()=>{
-        const wrap=$i('cancelled-wrap');
-        const open=wrap.style.display!=='none';
-        wrap.style.display=open?'none':'block';
-        toggle.innerHTML=(open?'▶':'▼')+' Ver cancelados ('+cancelled.length+')';
-      };
-      list.appendChild(toggle);
-      const wrap=document.createElement('div');
-      wrap.id='cancelled-wrap'; wrap.style.display='none';
-      cancelled.forEach(a=>{
-        const row=document.createElement('div'); row.className='appt-row';
-        row.style.cssText='opacity:.5;border-style:dashed;';
-        row.innerHTML='<div class="appt-info" style="text-decoration:line-through;">'
-          +'<div><span class="appt-time">'+sanitize(a.time)+'</span> · <b>'+sanitize(a.service_name)+'</b></div>'
-          +'<div style="color:var(--muted);font-size:13px;">'+sanitize(a.name)+' · '+fPrice(a.price)+'</div>'
-          +'</div><span style="font-size:12px;font-weight:700;padding:5px 10px;border-radius:6px;background:#F5E0DD;color:var(--red);white-space:nowrap;">Cancelado</span>';
-        wrap.appendChild(row);
-      });
-      list.appendChild(wrap);
-    }
+    S.schedules=scheds||S.schedules||[];
+    S.agenda=appts||[];
+    renderDayTimeline(S.agenda,blocks||[]);
   }catch(e){
-    const list=$i('alist'); if(list) list.innerHTML='<div class="empty">⚠️ '+sanitize(e.message)+'<br><button class="btn btn-g" style="margin-top:12px;" onclick="renderAgenda()" type="button">Tentar novamente</button></div>';
+    const list=$i('alist'); if(list) list.innerHTML='<div class="empty">'+ic('alert',15)+' '+sanitize(e.message)+'<br><button class="btn btn-g" style="margin-top:12px;" onclick="renderAgenda()" type="button">Tentar novamente</button></div>';
   }
 }
+
+/* Monta a linha do tempo do dia: blocos proporcionais a duracao,
+   janelas ociosas, almoco, bloqueios e marcador de agora. */
+function renderDayTimeline(appts, blocks){
+  const list=$i('alist'), sum=$i('a-sum'); if(!list) return;
+  const dow=new Date(S.aDate+'T00:00:00').getDay();
+  const sh=S.shop;
+  const sched=(S.schedules||[]).find(x=>x.day_of_week===dow)||{is_open:true,open_time:sh.open_time,close_time:sh.close_time,lunch_start:sh.lunch_start,lunch_end:sh.lunch_end};
+  const openM=toMin(sched.open_time||sh.open_time||'09:00');
+  const closeM=toMin(sched.close_time||sh.close_time||'19:00');
+  const lsM=toMin(sched.lunch_start||sh.lunch_start||'12:00');
+  const leM=toMin(sched.lunch_end||sh.lunch_end||'13:30');
+  const interval=sh.slot_interval||30;
+  const active=appts.filter(a=>a.status!=='cancelled');
+  const cancelled=appts.filter(a=>a.status==='cancelled');
+  const fullBlock=(blocks||[]).some(x=>x.time===null);
+
+  /* Resumo do dia: contagem, faturamento previsto e ocupacao */
+  const booked=active.reduce((n,a)=>n+(a.duration||interval),0);
+  const faltas=active.filter(a=>a.attendance==='no_show');
+  /* Faturamento previsto ignora quem ja foi marcado como falta. */
+  const revenue=active.filter(a=>a.attendance!=='no_show').reduce((n,a)=>n+Number(a.price||0),0);
+  const lunchLen=(leM>lsM&&lsM>=openM&&leM<=closeM)?(leM-lsM):0;
+  const capacity=Math.max(0,(closeM-openM)-lunchLen);
+  const occ=(sched.is_open===false||fullBlock||!capacity)?0:Math.min(100,Math.round(booked/capacity*100));
+  if(sum) sum.innerHTML='<div class="day-sum">'
+    +'<div><b>'+active.length+'</b><span>agendamento'+(active.length===1?'':'s')+'</span></div>'
+    +'<div><b>'+fPrice(revenue).replace('R$ ','')+'</b><span>previsto (R$)</span></div>'
+    +'<div><b>'+occ+'%</b><span>ocupação</span><div class="occ-bar"><i style="width:'+occ+'%"></i></div></div>'
+    +(faltas.length?'<div class="ds-falta"><b>'+faltas.length+'</b><span>falta'+(faltas.length===1?'':'s')+'</span></div>':'')
+    +'</div>';
+
+  if(sched.is_open===false){
+    list.innerHTML='<div class="empty">'+ic('ban',22)+'<br>Fechado em '+fDate(S.aDate)+'.</div>'+cancelledBlock(cancelled);
+    return;
+  }
+  if(fullBlock){
+    list.innerHTML='<div class="empty">'+ic('ban',22)+'<br>Dia inteiro bloqueado.</div>'+cancelledBlock(cancelled);
+    return;
+  }
+
+  /* Ocupados = agendamentos + horarios bloqueados, em ordem */
+  const busy=[];
+  active.forEach(a=>{const st=toMin(a.time);busy.push({kind:'appt',s:st,e:st+(a.duration||interval),a:a});});
+  (blocks||[]).filter(x=>x.time).forEach(x=>{const st=toMin(x.time);busy.push({kind:'block',s:st,e:st+interval});});
+  busy.sort((x,y)=>x.s-y.s);
+
+  const items=[];
+  const pushGap=(a,z)=>{
+    if(z-a<5) return;
+    const l1=Math.max(a,lsM), l2=Math.min(z,leM);
+    if(l1<l2){
+      if(a<l1) items.push({kind:'gap',s:a,e:l1});
+      items.push({kind:'lunch',s:l1,e:l2});
+      if(l2<z) items.push({kind:'gap',s:l2,e:z});
+    } else items.push({kind:'gap',s:a,e:z});
+  };
+  let cur=openM;
+  busy.forEach(it=>{
+    if(it.s>cur) pushGap(cur,it.s);
+    items.push(it);
+    cur=Math.max(cur,it.e);
+  });
+  if(cur<closeM) pushGap(cur,closeM);
+
+  const isToday=S.aDate===today();
+  const nowM=new Date().getHours()*60+new Date().getMinutes();
+  let nowDone=!isToday||nowM<openM||nowM>closeM;
+  let html='<div class="tl">';
+  items.forEach(it=>{
+    if(!nowDone && it.s>=nowM){
+      html+='<div class="tl-now"><b>'+fromMin(nowM)+'</b><i></i><em>agora</em></div>';
+      nowDone=true;
+    }
+    html+=tlRow(it,nowM,isToday,interval);
+  });
+  if(!nowDone) html+='<div class="tl-now"><b>'+fromMin(nowM)+'</b><i></i><em>agora</em></div>';
+  html+='</div>';
+  if(!items.length) html='<div class="empty">'+ic('calendar',22)+'<br>Nenhum agendamento em '+fDate(S.aDate)+'.</div>';
+  list.innerHTML=html+cancelledBlock(cancelled);
+}
+
+function tlRow(it,nowM,isToday,interval){
+  const t='<div class="tl-t">'+fromMin(it.s)+'</div>';
+  const dur=it.e-it.s;
+  if(it.kind==='appt'){
+    const a=it.a;
+    const past=isToday?it.e<=nowM:(S.aDate<today());
+    const h=Math.max(54,Math.round(dur*0.95));
+    const att=a.attendance||'pending';
+    /* As acoes de presenca so aparecem depois do horario passar e
+       enquanto ninguem marcou nada. Depois vira etiqueta. */
+    const podeMarcar=past&&att==='pending'&&!S.opMode;
+    const etiqueta=att==='done'?'<span class="att-tag att-ok">'+ic('userok',12)+' compareceu</span>'
+                  :att==='no_show'?'<span class="att-tag att-no">'+ic('userx',12)+' faltou</span>':'';
+    return t+'<div class="tl-b'+(past?' is-done':'')+(att==='no_show'?' is-noshow':'')+'" role="button" tabindex="0" style="min-height:'+h+'px" onclick="openApptTicket(\''+a.id+'\')">'
+      +'<div class="tl-name">'+sanitize(a.name)+etiqueta+'</div>'
+      +'<div class="tl-meta">'+sanitize(a.service_name)+' &middot; <span class="mono">'+dur+' min</span> &middot; <span class="mono">'+fPrice(a.price)+'</span></div>'
+      +(a.ticket_number?'<div class="tl-tk">'+sanitize(a.ticket_number)+'</div>':'')
+      +(podeMarcar?'<div class="tl-att">'
+        +'<button type="button" class="att-b att-b-ok" onclick="event.stopPropagation();marcarPresenca(\''+a.id+'\',\'done\')">'+ic('userok',13)+' Veio</button>'
+        +'<button type="button" class="att-b att-b-no" onclick="event.stopPropagation();marcarPresenca(\''+a.id+'\',\'no_show\')">'+ic('userx',13)+' Faltou</button>'
+        +'</div>':'')
+      +'</div>';
+  }
+  if(it.kind==='block'){
+    return t+'<div class="tl-block" style="min-height:'+Math.max(32,Math.round(dur*0.5))+'px">'+ic('ban',14)+' Bloqueado</div>';
+  }
+  if(it.kind==='lunch'){
+    return t+'<div class="tl-soft" style="min-height:'+Math.max(34,Math.round(dur*0.45))+'px">'+ic('coffee',14)+' Almoço &middot; <span class="mono">'+dur+' min</span></div>';
+  }
+  const h=Math.max(30,Math.min(72,Math.round(dur*0.5)));
+  const label=dur>=60?(Math.floor(dur/60)+'h'+(dur%60?pad(dur%60):'')):(dur+' min');
+  return t+'<div class="tl-gap" style="min-height:'+h+'px"><span><span class="mono">'+label+'</span> livre'+(dur>=60?'s':'')+'</span>'
+    +(S.opMode?'':'<button type="button" onclick="openAddApptModal(\''+S.aDate+'\',\''+fromMin(it.s)+'\')">encaixar</button>')+'</div>';
+}
+
+function cancelledBlock(cancelled){
+  if(!cancelled.length) return '';
+  return '<button type="button" id="tg-can" onclick="toggleCancelled()" style="background:none;border:none;color:var(--muted);font-size:13px;cursor:pointer;padding:16px 0 6px;display:flex;align-items:center;gap:6px;font-family:var(--font-body);">'
+    +ic('chevron',13)+' Ver cancelados ('+cancelled.length+')</button>'
+    +'<div id="can-wrap" style="display:none;">'
+    +cancelled.map(a=>'<button type="button" class="tl-b is-cancel" style="border-radius:10px;margin-bottom:8px;" onclick="openApptTicket(\''+a.id+'\')">'
+      +'<div class="tl-name"><span class="mono">'+sanitize(a.time)+'</span> &middot; '+sanitize(a.name)+'</div>'
+      +'<div class="tl-meta">'+sanitize(a.service_name)+' &middot; <span class="mono">'+fPrice(a.price)+'</span></div></button>').join('')
+    +'</div>';
+}
+function toggleCancelled(){
+  const w=$i('can-wrap'), t=$i('tg-can'); if(!w||!t) return;
+  const open=w.style.display!=='none';
+  w.style.display=open?'none':'block';
+  t.style.transform='';
+  t.querySelector('svg').style.transform=open?'':'rotate(90deg)';
+}
+
+/* ── MODO OPERADOR (somente leitura) ── */
+function opGuard(){
+  if(S.opMode){ toastErr('Modo operador: somente leitura.'); return true; }
+  return false;
+}
+async function showOpPicker(){
+  clearOverlays();
+  document.getElementById('app').innerHTML=
+    '<div class="setup-wrap">'
+    +'<div class="setup-head"><h1>Modo operador</h1><p>Escolha a barbearia que você quer inspecionar.</p></div>'
+    +'<div class="gs-wrap">'+ic('search',17)+'<input type="text" id="op-q" placeholder="Filtrar por nome ou slug" autocomplete="off" oninput="opFilter()"></div>'
+    +'<div id="op-list">'+skel(5)+'</div>'
+    +'<button class="btn btn-g btn-block" style="margin-top:14px;" onclick="db.auth.signOut()" type="button">Sair da conta</button>'
+    +'</div>';
+  try{
+    const rows=await dbGet('shops',{'select':'id,user_id,name,slug,barber_name,address,open_time,close_time,lunch_start,lunch_end,closed_days,slot_interval,cancel_hours,whatsapp,instagram','order':'name'},tok());
+    S.opShops=rows||[];
+    opRenderList(S.opShops);
+  }catch(e){
+    const l=$i('op-list'); if(l) l.innerHTML='<div class="empty">'+ic('alert',15)+' '+sanitize(e.message)+'</div>';
+  }
+}
+function opFilter(){
+  const q=($i('op-q').value||'').toLowerCase().trim();
+  opRenderList(!q?S.opShops:S.opShops.filter(x=>(x.name||'').toLowerCase().includes(q)||(x.slug||'').toLowerCase().includes(q)));
+}
+function opRenderList(shops){
+  const l=$i('op-list'); if(!l) return;
+  if(!shops.length){ l.innerHTML='<div class="empty">'+ic('inbox',22)+'<br>Nenhuma barbearia encontrada.</div>'; return; }
+  l.innerHTML='<div class="gs-res">'+shops.map(x=>
+    '<div class="gs-item" onclick="opEnter(\''+x.id+'\')">'
+    +'<div><b style="font-size:14px;">'+sanitize(x.name)+'</b>'
+    +'<small><span class="mono">'+sanitize(x.slug)+'</span>'+(x.barber_name?' &middot; '+sanitize(x.barber_name):'')+'</small></div>'
+    +ic('chevron',15)+'</div>').join('')+'</div>';
+}
+async function opEnter(id){
+  const shop=(S.opShops||[]).find(x=>x.id===id); if(!shop) return;
+  S.shop=shop;
+  S.opMode=(shop.user_id!==S.session.user.id);
+  S.schedules=[]; S.agenda=[]; S.gsCache=[]; S.aDate=today();
+  try{
+    const sv=await dbGet('services',{'shop_id':'eq.'+shop.id,'active':'eq.true','order':'sort_order','select':'*'},tok());
+    S.svcs=sv||[];
+  }catch(e){ S.svcs=[]; }
+  showAdmin();
+}
+function opExit(){
+  S.opMode=false; S.schedules=[]; S.agenda=[]; S.gsCache=[]; S.aDate=today();
+  if(S.ownShop){ S.shop=S.ownShop; loadOwner().then(showAdmin); }
+  else showOpPicker();
+}
+
+/* ── BUSCA GLOBAL (senha, nome ou telefone) ── */
+let _gsT=null;
+function gsInput(){
+  const q=($i('gsq').value||'').trim();
+  clearTimeout(_gsT);
+  const box=$i('gsr'); if(!box) return;
+  if(q.length<2){ box.innerHTML=''; return; }
+  box.innerHTML='<div class="gs-res"><div style="padding:12px 14px;color:var(--muted);font-size:13px;">Buscando…</div></div>';
+  _gsT=setTimeout(()=>gsSearch(q),350);
+}
+async function gsSearch(q){
+  const box=$i('gsr'); if(!box) return;
+  const digits=q.replace(/\D/g,'');
+  const terms=['ticket_number.ilike.*'+q+'*','name.ilike.*'+q+'*'];
+  if(digits.length>=4) terms.push('phone.ilike.*'+digits.slice(-5)+'*');
+  try{
+    const rows=await dbGet('appointments',{
+      'shop_id':'eq.'+S.shop.id,
+      'or':'('+terms.join(',')+')',
+      'order':'date.desc,time.desc','limit':'8',
+      'select':'id,ticket_number,name,phone,service_name,date,time,duration,price,status,cancelled_at,attendance'
+    },tok());
+    const box2=$i('gsr'); if(!box2) return;
+    S.gsCache=rows||[];
+    if(!S.gsCache.length){ box2.innerHTML='<div class="gs-res"><div style="padding:12px 14px;color:var(--muted);font-size:13px;">Nada encontrado.</div></div>'; return; }
+    box2.innerHTML='<div class="gs-res">'+S.gsCache.map(a=>
+      '<div class="gs-item" onclick="gsOpen(\''+a.id+'\')">'
+      +'<div><b style="font-size:14px;">'+sanitize(a.name)+'</b>'
+      +'<small><span class="mono">'+sanitize(a.ticket_number||'—')+'</span> &middot; '+fDate(a.date)+' &middot; <span class="mono">'+sanitize(a.time)+'</span></small></div>'
+      +'<span class="chip '+(a.status==='cancelled'?'chip-cancel':'chip-ok')+'">'+(a.status==='cancelled'?'Cancelado':'Ativo')+'</span>'
+      +'</div>').join('')+'</div>';
+  }catch(e){
+    const box2=$i('gsr'); if(box2) box2.innerHTML='<div class="gs-res"><div style="padding:12px 14px;color:var(--red);font-size:13px;">'+sanitize(e.message)+'</div></div>';
+  }
+}
+async function gsOpen(id){
+  const a=(S.gsCache||[]).find(x=>x.id===id); if(!a) return;
+  const q=$i('gsq'); if(q) q.value='';
+  const box=$i('gsr'); if(box) box.innerHTML='';
+  if(a.date!==S.aDate||S.tab!=='agenda'){
+    S.aDate=a.date;
+    S.tab='agenda';
+    document.querySelectorAll('.nav-tab').forEach(t=>t.classList.toggle('on',t.dataset.tab==='agenda'));
+    await renderAgenda();
+  }
+  openApptTicket(id);
+}
+
+/* ── FICHA DO AGENDAMENTO (estilo ticket) ── */
+function openApptTicket(id){
+  const a=(S.agenda||[]).concat(S.gsCache||[]).find(x=>x.id===id);
+  if(!a){ toastErr('Agendamento não encontrado.'); return; }
+  const isCan=a.status==='cancelled';
+  const st=toMin(a.time), en=st+(a.duration||30);
+  const dateStr=a.date||S.aDate;
+  const att=a.attendance||'pending';
+  const jaPassou=dateStr<today()||(dateStr===today()&&en<=(new Date().getHours()*60+new Date().getMinutes()));
+  const cell=(l,v)=>'<div class="tk-cell"><span>'+l+'</span><b>'+v+'</b></div>';
+  const wa=(a.phone||'').replace(/\D/g,'').length>=10;
+  const waMsg=encodeURIComponent('Olá, '+(a.name||'')+'! Passando para confirmar seu horário em '+(S.shop.name||'')+' no dia '+fDate(dateStr)+' às '+a.time+'.');
+  showModal(
+    '<div class="tk-head">'
+      +'<div><div class="tk-lbl">Senha</div><div class="tk-num">'+sanitize(a.ticket_number||'—')+'</div></div>'
+      +'<span class="chip '+(isCan?'chip-cancel':att==='no_show'?'chip-cancel':'chip-ok')+'">'
+        +ic(isCan?'ban':att==='no_show'?'userx':att==='done'?'userok':'check',12)
+        +(isCan?'Cancelado':att==='no_show'?'Faltou':att==='done'?'Compareceu':'Confirmado')+'</span>'
+    +'</div>'
+    +'<div class="tk-grid">'
+      +cell('Cliente',sanitize(a.name||'—'))
+      +cell('Telefone','<span class="mono">'+sanitize(a.phone||'—')+'</span>')
+      +cell('Serviço',sanitize(a.service_name||'—'))
+      +cell('Valor','<span class="mono">'+fPrice(a.price)+'</span>')
+      +cell('Data',fDate(dateStr))
+      +cell('Horário','<span class="mono">'+sanitize(a.time)+'–'+fromMin(en)+'</span>')
+    +'</div>'
+    +'<div class="tk-log" id="tk-log">'
+      +'<div>'+ic('calendar',14)+' Agendado para '+fDate(dateStr)+' às <span class="mono">'+sanitize(a.time)+'</span></div>'
+      +'<div>'+ic('clock',14)+' Duração de <span class="mono">'+(a.duration||30)+' min</span></div>'
+      +(isCan&&a.cancelled_at?'<div style="color:#E8746A;">'+ic('ban',14)+' Cancelado em '+new Date(a.cancelled_at).toLocaleString('pt-BR')+'</div>':'')
+      +'<div id="tk-hist" style="color:var(--subtle);">'+ic('refresh',14)+' Carregando histórico…</div>'
+    +'</div>'
+    +((!isCan&&!S.opMode&&jaPassou)?'<div class="tk-att">'
+        +'<div class="tk-att-l">'+ic('user',13)+' O cliente compareceu?</div>'
+        +'<div class="tk-att-b">'
+        +'<button type="button" class="att-b att-b-ok'+(att==='done'?' is-on':'')+'" onclick="marcarPresenca(\''+a.id+'\',\''+(att==='done'?'pending':'done')+'\')">'+ic('userok',14)+' Veio</button>'
+        +'<button type="button" class="att-b att-b-no'+(att==='no_show'?' is-on':'')+'" onclick="marcarPresenca(\''+a.id+'\',\''+(att==='no_show'?'pending':'no_show')+'\')">'+ic('userx',14)+' Faltou</button>'
+        +'</div></div>':'')
+    +(wa?'<a class="btn btn-wa btn-block" style="margin-bottom:8px;text-decoration:none;" target="_blank" href="https://wa.me/'+fmtWA(a.phone)+'?text='+waMsg+'">'+ic('message',16)+' Falar no WhatsApp</a>':'')
+    +'<div class="modal-footer">'
+      +'<button class="btn btn-g" onclick="closeModal()" type="button">Fechar</button>'
+      +((isCan||S.opMode)?'':'<button class="btn btn-r" onclick="adminCancelAppt(\''+a.id+'\')" type="button">Cancelar agendamento</button>')
+    +'</div>'
+  );
+  loadApptHistory(a);
+}
+
+async function loadApptHistory(a){
+  const el=$i('tk-hist'); if(!el||!a.phone) return;
+  try{
+    /* Uma chamada agregada no banco no lugar de baixar o historico inteiro. */
+    const h=await _db('POST','rpc/cliente_historico',{},{p_shop_id:S.shop.id,p_phone:a.phone},tok());
+    const el2=$i('tk-hist'); if(!el2) return;
+    const done=Number(h?.visitas||0), canc=Number(h?.cancelamentos||0), falt=Number(h?.faltas||0);
+    el2.style.color=(canc+falt)>=3?'#E8746A':'var(--muted)';
+    el2.innerHTML=ic('user',14)+' '+done+' visita'+(done===1?'':'s')+' anterior'+(done===1?'':'es')
+      +(canc?' &middot; <b>'+canc+' cancelamento'+(canc===1?'':'s')+'</b>':'')
+      +(falt?' &middot; <b>'+falt+' falta'+(falt===1?'':'s')+'</b>':'');
+  }catch(e){ const el2=$i('tk-hist'); if(el2) el2.remove(); }
+}
+
+/* ── LEMBRETES EM LOTE ──
+   Abre o WhatsApp ja com a mensagem pronta, um cliente por vez.
+   O que ja foi enviado fica marcado no proprio aparelho, para o
+   barbeiro nao se perder no meio da lista. */
+function lbKey(date){ return 'cb_lemb_'+(S.shop?S.shop.id:'x')+'_'+date; }
+function lbEnviados(date){
+  try{ return JSON.parse(localStorage.getItem(lbKey(date))||'[]'); }catch(e){ return []; }
+}
+function lbMarcar(id,date){
+  try{
+    const l=lbEnviados(date);
+    if(l.indexOf(id)<0){ l.push(id); localStorage.setItem(lbKey(date),JSON.stringify(l)); }
+  }catch(e){}
+  const el=$i('lb-'+id); if(el) el.classList.add('is-sent');
+  const n=$i('lb-cont'); if(n) n.textContent=lbEnviados(date).length;
+}
+function openLembretes(dia){
+  if(opGuard()) return;
+  const d=new Date(); d.setDate(d.getDate()+(dia===undefined?1:dia));
+  const ds=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+  const offset=(dia===undefined?1:dia);
+  showModal('<h3>'+ic('bell',18)+' Lembretes</h3>'
+    +'<p class="modal-sub">Confirme a presenca dos clientes antes do dia comecar.</p>'
+    +'<div class="lb-day">'
+      +'<button type="button" class="'+(offset===0?'is-on':'')+'" onclick="openLembretes(0)">Hoje</button>'
+      +'<button type="button" class="'+(offset===1?'is-on':'')+'" onclick="openLembretes(1)">Amanha</button>'
+      +'<button type="button" class="'+(offset===2?'is-on':'')+'" onclick="openLembretes(2)">Depois</button>'
+    +'</div>'
+    +'<div id="lb-list">'+skel(4)+'</div>'
+    +'<button class="btn btn-g btn-block" style="margin-top:14px;" onclick="closeModal()" type="button">Fechar</button>');
+  loadLembretes(ds);
+}
+async function loadLembretes(ds){
+  const el=$i('lb-list'); if(!el) return;
+  try{
+    const rows=await dbGet('appointments',{
+      'shop_id':'eq.'+S.shop.id,'date':'eq.'+ds,'status':'neq.cancelled','order':'time',
+      'select':'id,time,name,phone,service_name,price'
+    },tok());
+    const el2=$i('lb-list'); if(!el2) return;
+    const list=(rows||[]).filter(a=>(a.phone||'').replace(/\D/g,'').length>=10);
+    if(!list.length){ el2.innerHTML='<div class="empty" style="padding:22px;">'+ic('inbox',20)+'<br>Nenhum agendamento com telefone em '+fDate(ds)+'.</div>'; return; }
+    const enviados=lbEnviados(ds);
+    el2.innerHTML='<div style="font-size:12px;color:var(--muted);margin-bottom:6px;">'
+        +fDate(ds)+' &middot; <b id="lb-cont">'+enviados.length+'</b> de '+list.length+' avisados</div>'
+      +list.map(a=>{
+        const msg=encodeURIComponent('Ola, '+(a.name||'')+'! Passando para lembrar do seu horario na '+(S.shop.name||'')
+          +' em '+fDate(ds)+' as '+a.time+' ('+(a.service_name||'')+').'
+          +' Se precisar remarcar, e so avisar por aqui.');
+        const on=enviados.indexOf(a.id)>=0;
+        return '<div class="lb-item">'
+          +'<div class="lb-info"><b>'+sanitize(a.name||'—')+'</b>'
+          +'<small><span class="mono">'+sanitize(a.time)+'</span> &middot; '+sanitize(a.service_name||'')+'</small></div>'
+          +'<a class="lb-go'+(on?' is-sent':'')+'" id="lb-'+a.id+'" target="_blank" rel="noopener"'
+          +' href="https://wa.me/'+fmtWA(a.phone)+'?text='+msg+'"'
+          +' onclick="lbMarcar(\''+a.id+'\',\''+ds+'\')">'+ic('message',13)+(on?' enviado':' avisar')+'</a>'
+          +'</div>';
+      }).join('');
+  }catch(e){
+    const el2=$i('lb-list'); if(el2) el2.innerHTML='<div class="empty">'+ic('alert',15)+' '+sanitize(e.message)+'</div>';
+  }
+}
+
+/* ── COMPARECIMENTO ──
+   Escrita passa por RPC: so o dono da barbearia altera, e o
+   operador continua barrado no banco, nao so na interface. */
+async function marcarPresenca(id, valor){
+  if(opGuard()) return;
+  try{
+    await _db('POST','rpc/marcar_presenca',{},{p_id:id,p_valor:valor},tok());
+    const a=(S.agenda||[]).find(x=>x.id===id); if(a) a.attendance=valor;
+    const g=(S.gsCache||[]).find(x=>x.id===id); if(g) g.attendance=valor;
+    toastOk(valor==='no_show'?'Marcado como falta.':valor==='done'?'Presenca confirmada.':'Marcacao removida.');
+    closeModal();
+    if(S.tab==='agenda') renderAgenda();
+  }catch(e){ toastErr(sanitize(e.message)); }
+}
+
 function shiftDate(d){ const dt=new Date(S.aDate+'T00:00:00'); dt.setDate(dt.getDate()+d); S.aDate=dt.getFullYear()+'-'+pad(dt.getMonth()+1)+'-'+pad(dt.getDate()); renderAgenda(); }
 
 /* ── Novo agendamento (admin) ───────────────────────────────────── */
@@ -1000,7 +1499,8 @@ function goBooking(slug){
   document.getElementById('app').innerHTML='<div class="loadscreen"><div class="spinner"></div></div>';
   loadBooking(slug);
 }
-function openAddApptModal(){
+function openAddApptModal(preDate,preTime){
+  S.preTime=preTime||null;
   if(!S.svcs||!S.svcs.length){
     toastErr('Cadastre ao menos um serviço antes de agendar.');
     return;
@@ -1011,7 +1511,7 @@ function openAddApptModal(){
     +'<div class="fld"><label>Nome do cliente *</label><input id="aa-name" type="text" placeholder="Ex: João Silva" autocomplete="off"></div>'
     +'<div class="fld"><label>Telefone *</label><input id="aa-phone" type="tel" placeholder="(99) 99999-9999"></div>'
     +'<div class="fld"><label>Serviço *</label><select id="aa-svc" onchange="loadAdminSlots()">'+svcOptions+'</select></div>'
-    +'<div class="fld"><label>Data *</label><input id="aa-date" type="date" value="'+S.aDate+'" onchange="loadAdminSlots()"></div>'
+    +'<div class="fld"><label>Data *</label><input id="aa-date" type="date" value="'+(preDate||S.aDate)+'" onchange="loadAdminSlots()"></div>'
     +'<div class="fld"><label>Horário *</label><select id="aa-time"><option value="">Carregando…</option></select></div>'
     +'<p id="aa-err" class="ferr" style="min-height:18px;"></p>'
     +'<div class="modal-footer">'
@@ -1055,12 +1555,15 @@ async function loadAdminSlots(){
     }
     if(!available.length){ timeEl.innerHTML='<option value="">Sem horários disponíveis</option>'; return; }
     timeEl.innerHTML=available.map(t=>'<option value="'+t+'">'+t+'</option>').join('');
+    if(S.preTime&&available.indexOf(S.preTime)>=0){ timeEl.value=S.preTime; }
+    S.preTime=null;
   }catch(e){
     timeEl.innerHTML='<option value="">Erro ao carregar</option>';
   }
 }
 
 async function saveAdminAppt(){
+  if(opGuard()) return;
   const name=($i('aa-name')?.value||'').trim();
   const phone=($i('aa-phone')?.value||'').trim();
   const svcEl=$i('aa-svc');
@@ -1088,7 +1591,7 @@ async function saveAdminAppt(){
       date, time, name, phone
     },tok());
     closeModal();
-    toastOk('Agendamento criado! 🗓️');
+    toastOk('Agendamento criado.');
     S.aDate=date;
     renderAgenda();
     // WhatsApp
@@ -1096,23 +1599,23 @@ async function saveAdminAppt(){
     const phoneWa=phoneDigits.length===11?'55'+phoneDigits:phoneDigits.length===10?'550'+phoneDigits:phoneDigits;
     const shopName=S.shop?.name||'Central Barber';
     const msgWa=encodeURIComponent(
-      'Olá, '+name+'! 👋\n'
+      'Olá, '+name+'!\n'
       +'Seu agendamento foi confirmado em *'+shopName+'*.\n\n'
-      +'📅 *Data:* '+fDate(date)+'\n'
-      +'🕐 *Horário:* '+time+'\n'
-      +'✂️ *Serviço:* '+svc.name+'\n'
-      +'💰 *Valor:* '+fPrice(svc.price)+'\n\n'
+      +'*Data:* '+fDate(date)+'\n'
+      +'*Horário:* '+time+'\n'
+      +'*Serviço:* '+svc.name+'\n'
+      +'*Valor:* '+fPrice(svc.price)+'\n\n'
       +'Qualquer dúvida, é só chamar!'
     );
     if(phoneWa.length>=10){
       const waUrl='https://wa.me/'+phoneWa+'?text='+msgWa;
       showModal(
-        '<h3>💬 Notificar cliente</h3>'
+        '<h3>'+ic('message',18)+' Notificar cliente</h3>'
         +'<p class="modal-sub">Deseja enviar a confirmação do agendamento para <strong>'+sanitize(name)+'</strong> via WhatsApp?</p>'
         +'<div class="card" style="margin-bottom:16px;font-size:13.5px;line-height:1.8;color:var(--muted);">'
-          +'📅 <strong style=\"color:var(--text)\">'+fDate(date)+'</strong> &middot; '
-          +'🕐 <strong style=\"color:var(--text)\">'+time+'</strong><br>'
-          +'✂️ '+sanitize(svc.name)+' &middot; '+fPrice(svc.price)
+          +ic('calendar',14)+' <strong style=\\"color:var(--text)\\">'+fDate(date)+'</strong> &middot; '
+          +' '+ic('clock',14)+' <strong style=\\"color:var(--text)\\">'+time+'</strong><br>'
+          +ic('scissors',14)+' '+sanitize(svc.name)+' &middot; '+fPrice(svc.price)
         +'</div>'
         +'<div class="modal-footer">'
           +'<button class="btn btn-g" onclick="closeModal()" type="button">Agora não</button>'
@@ -1130,6 +1633,7 @@ function adminCancelAppt(id){
   showModal('<h3>Cancelar agendamento?</h3><p class="modal-sub">O horário será liberado e o histórico mantido.</p><div class="modal-footer"><button class="btn btn-g" onclick="closeModal()" type="button">Voltar</button><button class="btn btn-r" onclick="confirmAdminCancel(\''+id+'\')" type="button">Confirmar cancelamento</button></div>');
 }
 async function confirmAdminCancel(id){
+  if(opGuard()) return;
   closeModal();
   try{
     await dbPatch('appointments',{'id':'eq.'+id},{status:'cancelled',cancelled_at:new Date().toISOString()},tok());
@@ -1140,62 +1644,82 @@ async function confirmAdminCancel(id){
 
 async function renderClients(){
   const b=$i('admin-body'); if(!b) return;
-  b.innerHTML='<div class="search-wrap"><span class="search-icon">🔍</span><input type="text" id="cli-search" placeholder="Buscar por nome ou telefone…" oninput="filterClients()" style="padding-left:38px;"></div><div id="cli-list"><div class="mini-load"><div class="spinner"></div></div></div>';
+  b.innerHTML='<div class="search-wrap">'+ic('search',17,'search-icon')+'<input type="text" id="cli-search" placeholder="Buscar por nome ou telefone…" oninput="filterClients()" style="padding-left:38px;"></div><div id="cli-list">'+skel(5)+'</div>';
   try{
-    const appts=await dbGet('appointments',{'shop_id':'eq.'+S.shop.id,'order':'date.desc','select':'name,phone,price,date,time,service_name,status'},tok());
-    window._CB_clients=appts||[];
+    /* Agregacao feita no banco. Antes esta tela baixava a tabela
+       inteira de agendamentos so para contar visitas no navegador. */
+    const rows=await _db('POST','rpc/clientes_resumo',{},{p_shop_id:S.shop.id},tok());
+    window._CB_clients=Array.isArray(rows)?rows:[];
     renderClientList(window._CB_clients);
   }catch(e){
-    const list=$i('cli-list'); if(list) list.innerHTML='<div class="empty">⚠️ '+sanitize(e.message)+'</div>';
+    const list=$i('cli-list'); if(list) list.innerHTML='<div class="empty">'+ic('alert',15)+' '+sanitize(e.message)+'</div>';
   }
 }
-function renderClientList(appts){
+function renderClientList(clients){
   const list=$i('cli-list'); if(!list) return;
-  if(!appts.length){list.innerHTML='<div class="empty">👤 Nenhum cliente ainda.</div>';return;}
-  const byPhone={};
-  appts.forEach(a=>{
-    if(!byPhone[a.phone]) byPhone[a.phone]={name:a.name,phone:a.phone,appts:[]};
-    byPhone[a.phone].appts.push(a);
-    if(a.name) byPhone[a.phone].name=a.name;
-  });
-  const clients=Object.values(byPhone).sort((a,b)=>(b.appts[0]?.date||'').localeCompare(a.appts[0]?.date||''));
+  if(!clients.length){list.innerHTML='<div class="empty">'+ic('users',22)+'<br>Nenhum cliente ainda.</div>';return;}
   list.innerHTML='';
   clients.forEach(c=>{
-    const activeAppts=c.appts.filter(a=>a.status!=='cancelled');
-    const cancelledCount=c.appts.filter(a=>a.status==='cancelled').length;
-    const total=activeAppts.reduce((s,a)=>s+Number(a.price),0), last=c.appts[0]?.date;
+    const visits=Number(c.visits||0), canc=Number(c.cancels||0), no=Number(c.no_shows||0);
     const row=document.createElement('div'); row.className='client-row';
-    row.innerHTML='<div><div class="client-name">'+sanitize(c.name)+'</div><div class="client-meta">'+sanitize(c.phone)+' · último: '+(last?new Date(last+'T00:00:00').toLocaleDateString('pt-BR'):'--')+'</div></div>'
-      +(cancelledCount?'<div style="font-size:10px;font-weight:700;color:var(--red);text-align:right;margin-top:2px;">'+cancelledCount+' cancel.</div>':'')
-      +'<div class="client-badge">'+activeAppts.length+'x<br>'+fPrice(total)+'</div>';
+    const alerta=(no||canc)
+      ? '<div class="cli-alert">'+(no?no+' falta'+(no===1?'':'s'):'')+(no&&canc?' &middot; ':'')+(canc?canc+' cancel.':'')+'</div>'
+      : '';
+    row.innerHTML='<div><div class="client-name">'+sanitize(c.name||'—')+'</div>'
+      +'<div class="client-meta">'+sanitize(c.phone||'')+' · último: '+(c.last_date?new Date(c.last_date+'T00:00:00').toLocaleDateString('pt-BR'):'--')+'</div></div>'
+      +alerta
+      +'<div class="client-badge">'+visits+'x<br>'+fPrice(c.total)+'</div>';
     row.onclick=()=>openClientModal(c);
     list.appendChild(row);
   });
 }
 function filterClients(){
   const q=($i('cli-search').value||'').toLowerCase();
-  if(!q){renderClientList(window._CB_clients||[]);return;}
-  renderClientList((window._CB_clients||[]).filter(a=>(a.name||'').toLowerCase().includes(q)||(a.phone||'').replace(/\D/g,'').includes(q.replace(/\D/g,''))));
+  const all=window._CB_clients||[];
+  if(!q){renderClientList(all);return;}
+  const d=q.replace(/\D/g,'');
+  renderClientList(all.filter(c=>(c.name||'').toLowerCase().includes(q)||(d&&(c.phone||'').replace(/\D/g,'').includes(d))));
 }
 function openClientModal(c){
-  const activeA=c.appts.filter(a=>a.status!=='cancelled');
-  const cancelledA=c.appts.filter(a=>a.status==='cancelled');
-  const total=activeA.reduce((s,a)=>s+Number(a.price),0);
-  const cancelRate=c.appts.length?Math.round(cancelledA.length/c.appts.length*100):0;
-  const cancelStat=cancelledA.length?'<span style="color:var(--red);font-weight:700;">'+cancelledA.length+' cancelamento'+(cancelledA.length>1?'s':'')+' ('+cancelRate+'%)</span>':'';
-  const hist=c.appts.map(a=>{
-    const isCan=a.status==='cancelled';
-    return '<div class="hist-item"><div><b style="'+(isCan?'text-decoration:line-through;color:var(--muted);':'')+'">'+sanitize(a.service_name)+'</b>'+(isCan?'<span style="font-size:10px;font-weight:700;color:var(--red);margin-left:6px;">cancelado</span>':'')+'<div style="font-size:12px;color:var(--muted);">'+new Date(a.date+'T00:00:00').toLocaleDateString('pt-BR')+(a.time?' · '+sanitize(a.time):'')+'</div></div><div style="font-weight:600;color:'+(isCan?'var(--muted)':'inherit')+';">'+fPrice(a.price)+'</div></div>';
-  }).join('');
-  const wa=c.phone?'<a href="https://wa.me/'+fmtWA(c.phone)+'" target="_blank" class="btn btn-wa btn-block" style="margin-top:16px;"><svg width="17" height="17" viewBox="0 0 32 32" fill="currentColor" style="flex-shrink:0;vertical-align:middle"><path d="M16 0C7.163 0 0 7.163 0 16c0 2.822.736 5.478 2.027 7.788L0 32l8.418-2.004A15.938 15.938 0 0 0 16 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.333a13.27 13.27 0 0 1-6.756-1.843l-.484-.287-5.002 1.191 1.234-4.867-.316-.5A13.267 13.267 0 0 1 2.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.27-9.778c-.398-.199-2.354-1.161-2.72-1.294-.365-.133-.631-.199-.897.2-.265.398-1.029 1.294-1.261 1.56-.232.265-.465.298-.863.1-.398-.2-1.682-.62-3.204-1.977-1.184-1.057-1.983-2.362-2.215-2.76-.232-.398-.025-.613.174-.811.179-.178.398-.465.597-.697.2-.232.266-.398.399-.664.133-.265.066-.497-.033-.696-.1-.199-.897-2.162-1.229-2.96-.324-.777-.652-.672-.897-.684l-.764-.013c-.266 0-.697.1-1.062.497-.365.398-1.395 1.362-1.395 3.32s1.428 3.85 1.627 4.116c.2.265 2.81 4.29 6.808 6.018.952.411 1.695.657 2.273.841.955.304 1.824.261 2.511.158.766-.114 2.354-.962 2.686-1.891.333-.93.333-1.727.233-1.892-.1-.164-.365-.265-.763-.464z"/></svg> Enviar mensagem no WhatsApp</a>':'';
-  const statLine=cancelStat?'<div style="margin-bottom:12px;font-size:13px;">'+cancelStat+'</div>':'';
-  showModal('<h3>'+sanitize(c.name)+'</h3><p class="modal-sub">'+sanitize(c.phone)+' · '+activeA.length+' visita'+(activeA.length!==1?'s':'')+' · Total: '+fPrice(total)+'</p>'+statLine+'<div style="border-top:1.5px solid var(--line);padding-top:14px;">'+hist+'</div>'+wa+'<button class="btn btn-g btn-block" style="margin-top:8px;" onclick="closeModal()" type="button">Fechar</button>');
+  const visits=Number(c.visits||0), canc=Number(c.cancels||0), no=Number(c.no_shows||0);
+  const tot=Number(c.all_count||0);
+  const faltaRate=tot?Math.round(no/tot*100):0;
+  const cancelRate=tot?Math.round(canc/tot*100):0;
+  const linhas=[];
+  if(no) linhas.push('<span style="color:#E8746A;font-weight:700;">'+no+' falta'+(no===1?'':'s')+' ('+faltaRate+'%)</span>');
+  if(canc) linhas.push('<span style="color:var(--red);font-weight:700;">'+canc+' cancelamento'+(canc===1?'':'s')+' ('+cancelRate+'%)</span>');
+  const statLine=linhas.length?'<div style="margin-bottom:12px;font-size:13px;display:flex;gap:12px;flex-wrap:wrap;">'+linhas.join('')+'</div>':'';
+  const wa=c.phone?'<a href="https://wa.me/'+fmtWA(c.phone)+'" target="_blank" class="btn btn-wa btn-block" style="margin-top:16px;">'+ic('message',16)+' Enviar mensagem no WhatsApp</a>':'';
+  showModal('<h3>'+sanitize(c.name||'—')+'</h3>'
+    +'<p class="modal-sub">'+sanitize(c.phone||'')+' · '+visits+' visita'+(visits!==1?'s':'')+' · Total: '+fPrice(c.total)+'</p>'
+    +statLine
+    +'<div style="border-top:1.5px solid var(--line);padding-top:14px;" id="cli-hist">'+skel(3)+'</div>'
+    +wa+'<button class="btn btn-g btn-block" style="margin-top:8px;" onclick="closeModal()" type="button">Fechar</button>');
+  loadClientHistory(c.phone);
+}
+async function loadClientHistory(phone){
+  const el=$i('cli-hist'); if(!el||!phone) return;
+  try{
+    const h=await _db('POST','rpc/cliente_historico',{},{p_shop_id:S.shop.id,p_phone:phone},tok());
+    const el2=$i('cli-hist'); if(!el2) return;
+    const itens=(h&&h.itens)||[];
+    if(!itens.length){ el2.innerHTML='<div style="color:var(--muted);font-size:13px;">Sem historico.</div>'; return; }
+    el2.innerHTML=itens.map(a=>{
+      const isCan=a.status==='cancelled';
+      const isNo=!isCan&&a.attendance==='no_show';
+      const tag=isCan?'<span class="att-tag att-no">cancelado</span>':isNo?'<span class="att-tag att-no">faltou</span>':'';
+      const risco=isCan||isNo;
+      return '<div class="hist-item"><div><b style="'+(risco?'text-decoration:line-through;color:var(--muted);':'')+'">'+sanitize(a.service_name||'—')+'</b>'+tag
+        +'<div style="font-size:12px;color:var(--muted);">'+new Date(a.date+'T00:00:00').toLocaleDateString('pt-BR')+(a.time?' · '+sanitize(a.time):'')+'</div></div>'
+        +'<div style="font-weight:600;color:'+(risco?'var(--muted)':'inherit')+';">'+fPrice(a.price)+'</div></div>';
+    }).join('');
+  }catch(e){ const el2=$i('cli-hist'); if(el2) el2.innerHTML='<div style="color:var(--muted);font-size:13px;">'+sanitize(e.message)+'</div>'; }
 }
 
 async function renderServices(){
   const b=$i('admin-body'); if(!b) return;
   b.innerHTML='<div id="svclist"></div><button class="btn btn-g btn-block" style="margin-top:10px;" onclick="openAddSvcModal()" type="button">+ Adicionar serviço</button>';
-  if(!S.svcs.length){$i('svclist').innerHTML='<div class="empty">✂️ Nenhum serviço. Adicione um para começar.</div>';return;}
+  if(!S.svcs.length){$i('svclist').innerHTML='<div class="empty">'+ic('scissors',22)+'<br>Nenhum serviço. Adicione um para começar.</div>';return;}
   const list=$i('svclist');
   S.svcs.forEach(s=>{
     const row=document.createElement('div'); row.className='svc-row';
@@ -1208,6 +1732,7 @@ function deleteSvc(id){
   showModal('<h3>Remover serviço?</h3><p class="modal-sub">Esta ação não pode ser desfeita.</p><div class="modal-footer"><button class="btn btn-g" onclick="closeModal()" type="button">Cancelar</button><button class="btn btn-r" onclick="confirmDelSvc(\''+id+'\')" type="button">Remover</button></div>');
 }
 async function confirmDelSvc(id){
+  if(opGuard()) return;
   closeModal();
   try{
     await dbDel('services',{'id':'eq.'+id},tok());
@@ -1218,6 +1743,7 @@ function openAddSvcModal(){
   showModal('<h3>Novo serviço</h3><div class="fld"><label>Nome *</label><input id="mn" type="text" placeholder="Ex: Corte Degraê"></div><div class="two-col"><div class="fld"><label>Duração (min)</label><input id="md" type="number" value="30" min="5" max="480"></div><div class="fld"><label>Preço (R$)</label><input id="mp" type="number" value="35" min="0" step="0.50"></div></div><p id="merr" class="ferr" style="min-height:18px;"></p><div class="modal-footer"><button class="btn btn-g" onclick="closeModal()" type="button">Cancelar</button><button class="btn btn-p" onclick="saveNewSvc()" type="button">Salvar</button></div>');
 }
 async function saveNewSvc(){
+  if(opGuard()) return;
   const name=($i('mn').value||'').trim(), dur=parseInt($i('md').value)||0, price=parseFloat($i('mp').value)||0, err=$i('merr');
   err.textContent='';
   if(!name){err.textContent='Digite o nome.';return;}
@@ -1261,7 +1787,7 @@ async function renderAvail(){
       +'<button class="btn btn-g btn-block" style="margin-top:8px;" onclick="openBlockModal()" type="button">+ Adicionar bloqueio</button>';
     renderBlockedList();
   }catch(e){
-    const b2=$i('admin-body'); if(b2) b2.innerHTML='<div class="empty">⚠️ '+sanitize(e.message)+'<br><button class="btn btn-g" style="margin-top:12px;" onclick="renderAvail()" type="button">Tentar novamente</button></div>';
+    const b2=$i('admin-body'); if(b2) b2.innerHTML='<div class="empty">'+ic('alert',15)+' '+sanitize(e.message)+'<br><button class="btn btn-g" style="margin-top:12px;" onclick="renderAvail()" type="button">Tentar novamente</button></div>';
   }
 }
 function toggleDay(dow){
@@ -1271,6 +1797,7 @@ function toggleDay(dow){
   if(badge){badge.textContent=open?'Aberto':'Fechado'; badge.className='sched-badge '+(open?'open-badge':'closed-badge');}
 }
 async function saveSchedules(){
+  if(opGuard()) return;
   const btn=$i('save-sched-btn'); if(btn){btn.disabled=true;btn.textContent='Salvando…';}
   const up=[];
   for(let d=0;d<7;d++) up.push({shop_id:S.shop.id,day_of_week:d,is_open:$i('sc-'+d)?.checked||false,open_time:$i('so-'+d)?.value||'09:00',close_time:$i('sf-'+d)?.value||'19:00',lunch_start:$i('sls-'+d)?.value||'12:00',lunch_end:$i('sle-'+d)?.value||'13:30'});
@@ -1350,11 +1877,11 @@ async function loadBlockSlots(date){
         const title=isBooked?'Já agendado por cliente':'';
         return '<button class="'+cls+'" type="button"'+onclick+' title="'+title+'">'+t+'</button>';
       }).join('')+'</div>'
-      +'<p style="font-size:12px;color:var(--muted);margin-top:6px;">&#128308; Bloqueado &nbsp; &#9898; Disponível &nbsp; &#9940; Já agendado</p>';
+      +'<p style="font-size:12px;color:var(--muted);margin-top:6px;"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);vertical-align:middle;"></span> Bloqueado &nbsp; <span style="display:inline-block;width:8px;height:8px;border-radius:50%;border:1.5px solid var(--muted);vertical-align:middle;"></span> Disponível &nbsp; <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--muted);vertical-align:middle;"></span> Já agendado</p>';
     area.innerHTML=html;
     if(saveBtn) saveBtn.disabled=false;
   }catch(e){
-    area.innerHTML='<div class="empty">⚠️ Erro: '+sanitize(e.message)+'</div>';
+    area.innerHTML='<div class="empty">'+ic('alert',15)+' Erro: '+sanitize(e.message)+'</div>';
   }
 }
 
@@ -1375,6 +1902,7 @@ function toggleBlockSlot(btn, time){
 }
 
 async function saveBlock(){
+  if(opGuard()) return;
   const date=window._blockDate;
   const err=$i('bmerr'); if(err) err.textContent='';
   if(!date){if(err) err.textContent='Selecione uma data.'; return;}
@@ -1403,6 +1931,7 @@ async function saveBlock(){
   }
 }
 async function deleteBlock(id){
+  if(opGuard()) return;
   try{
     await dbDel('blocked_slots',{'id':'eq.'+id},tok());
     S.blocked=S.blocked.filter(b=>b.id!==id); renderBlockedList(); toastOk('Bloqueio removido.');
@@ -1435,8 +1964,8 @@ function renderRelatorios(){
       '<button class="dn" onclick="relShiftMonth(1)" type="button">›</button>'+
     '</div>'+
     '<div class="rel-subtabs" id="rel-stabs">'+
-      '<button class="rel-stab'+(S.relTab==='analise'?' on':'')+'" data-st="analise" onclick="switchRelTab(\'analise\')" type="button">📈 Análise</button>'+
-      '<button class="rel-stab'+(S.relTab==='dados'?' on':'')+'" data-st="dados" onclick="switchRelTab(\'dados\')" type="button">📝 Dados</button>'+
+      '<button class="rel-stab'+(S.relTab==='analise'?' on':'')+'" data-st="analise" onclick="switchRelTab(\'analise\')" type="button">'+ic('chart',15)+' Análise</button>'+
+      '<button class="rel-stab'+(S.relTab==='dados'?' on':'')+'" data-st="dados" onclick="switchRelTab(\'dados\')" type="button">'+ic('edit',15)+' Dados</button>'+
     '</div>'+
     '<div id="rel-body"><div class="mini-load"><div class="spinner"></div></div></div>';
 
@@ -1458,7 +1987,7 @@ function switchRelTab(tab){
 
 async function renderRelContent(){
   const rb=$i('rel-body'); if(!rb) return;
-  rb.innerHTML='<div class="mini-load"><div class="spinner"></div></div>';
+  rb.innerHTML=skel(3,'sk-card');
 
   // Month boundaries
   const [y,m]=S.relMonth.split('-').map(Number);
@@ -1475,8 +2004,8 @@ async function renderRelContent(){
 
   try{
     const [curAll,prevAll]=await Promise.all([
-      dbGet('appointments',{'shop_id':'eq.'+S.shop.id,'date':'gte.'+mStart,'status':'neq.cancelled','order':'date','select':'date,time,price,service_name,phone,name'},tok()),
-      dbGet('appointments',{'shop_id':'eq.'+S.shop.id,'date':'gte.'+prevStart,'status':'neq.cancelled','order':'date','select':'date,price,service_name,phone'},tok()),
+      dbGet('appointments',{'shop_id':'eq.'+S.shop.id,'date':'gte.'+mStart,'status':'neq.cancelled','order':'date','select':'date,time,price,service_name,phone,name,attendance'},tok()),
+      dbGet('appointments',{'shop_id':'eq.'+S.shop.id,'date':'gte.'+prevStart,'status':'neq.cancelled','order':'date','select':'date,price,service_name,phone,attendance'},tok()),
     ]);
     const cur=(curAll||[]).filter(a=>a.date<=mEndStr);
     const prev=(prevAll||[]).filter(a=>a.date<=prevEnd);
@@ -1484,7 +2013,7 @@ async function renderRelContent(){
     if(S.relTab==='analise') rb.innerHTML=buildAnalise(cur||[],prev||[],y,m,mStart,mEndStr);
     else if(S.relTab==='dados') rb.innerHTML=buildDados(cur||[],y,m);
   }catch(e){
-    rb.innerHTML='<div class="empty">⚠️ '+sanitize(e.message)+'</div>';
+    rb.innerHTML='<div class="empty">'+ic('alert',15)+' '+sanitize(e.message)+'</div>';
   }
 }
 
@@ -1494,8 +2023,12 @@ function buildAnalise(cur,prev,year,month,mStart,mEnd){
   /* ── Métricas base ── */
   const total   = cur.length;
   const prevTotal = prev.length;
-  const revenue = cur.reduce((s,a)=>s+Number(a.price),0);
-  const prevRev = prev.reduce((s,a)=>s+Number(a.price),0);
+  const veioR = a=>a.attendance!=='no_show';
+  const revenue = cur.filter(veioR).reduce((s,a)=>s+Number(a.price),0);
+  const prevRev = prev.filter(veioR).reduce((s,a)=>s+Number(a.price),0);
+  const faltasCur = cur.filter(a=>a.attendance==='no_show');
+  const perdaCur = faltasCur.reduce((s,a)=>s+Number(a.price),0);
+  const faltaPct = total>0 ? Math.round(faltasCur.length/total*100) : 0;
   const ticket  = total>0 ? revenue/total : 0;
   const prevTicket = prevTotal>0 ? prevRev/prevTotal : 0;
 
@@ -1543,7 +2076,7 @@ function buildAnalise(cur,prev,year,month,mStart,mEnd){
     const pct=Math.round((cur-prev)/prev*100);
     const sign=pct>=0?'+':'';
     const color=pct>=0?'var(--green)':'var(--red)';
-    const arrow=pct>=0?'↗':'↘';
+    const arrow=pct>=0?ic('up',12):ic('down',12);
     return '<span style="font-size:11px;color:'+color+';font-weight:700;margin-left:6px;">'+arrow+' '+sign+pct+'% vs mês ant.</span>';
   }
   function card(icon,label,value,sub,trend,highlight){
@@ -1565,30 +2098,32 @@ function buildAnalise(cur,prev,year,month,mStart,mEnd){
 
   /* ── Tendência ── */
   let trendText, trendIcon;
-  if(!prevTotal){ trendText='Primeiro mês com dados — sem comparativo disponível.'; trendIcon='🟡'; }
-  else if(total>prevTotal){ trendText='<b>Crescimento de '+(total-prevTotal)+' agendamento'+(total-prevTotal>1?'s':'')+' a mais</b> que o mês anterior ('+prevTotal+' → '+total+'). Tendência positiva!'; trendIcon='📈'; }
-  else if(total<prevTotal){ trendText='<b>'+(prevTotal-total)+' agendamento'+(prevTotal-total>1?'s':'')+' a menos</b> que o mês anterior ('+prevTotal+' → '+total+'). Fique de olho.'; trendIcon='📉'; }
-  else { trendText='Volume igual ao mês anterior ('+total+' agendamentos). Estável.'; trendIcon='➡️'; }
+  if(!prevTotal){ trendText='Primeiro mês com dados — sem comparativo disponível.'; trendIcon=ic('flat',16); }
+  else if(total>prevTotal){ trendText='<b>Crescimento de '+(total-prevTotal)+' agendamento'+(total-prevTotal>1?'s':'')+' a mais</b> que o mês anterior ('+prevTotal+' → '+total+'). Tendência positiva!'; trendIcon=ic('up',16); }
+  else if(total<prevTotal){ trendText='<b>'+(prevTotal-total)+' agendamento'+(prevTotal-total>1?'s':'')+' a menos</b> que o mês anterior ('+prevTotal+' → '+total+'). Fique de olho.'; trendIcon=ic('down',16); }
+  else { trendText='Volume igual ao mês anterior ('+total+' agendamentos). Estável.'; trendIcon=ic('flat',16); }
 
   const html=
     '<h3 style="font-family:var(--font-display);font-size:17px;color:var(--gold);margin-bottom:16px;">'+months_pt[month-1]+' '+year+'</h3>'+
 
     /* Cards principais */
     '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">'+
-      card('📊','Agendamentos',total,prevTotal?'Antérior: '+prevTotal:null,delta(total,prevTotal))+
-      card('💰','Faturamento',fPrice(revenue),prevRev?'Anterior: '+fPrice(prevRev):null,delta(revenue,prevRev),true)+
-      card('🎫','Ticket médio',fPrice(ticket),prevTicket?'Anterior: '+fPrice(prevTicket):null,delta(ticket,prevTicket))+
-      card('👤','Clientes únicos',uClients,prevUClients?'Anterior: '+prevUClients:null,delta(uClients,prevUClients))+
+      card(ic('chart',16),'Agendamentos',total,prevTotal?'Antérior: '+prevTotal:null,delta(total,prevTotal))+
+      card(ic('money',16),'Faturamento',fPrice(revenue),prevRev?'Anterior: '+fPrice(prevRev):null,delta(revenue,prevRev),true)+
+      card(ic('ticket',16),'Ticket médio',fPrice(ticket),prevTicket?'Anterior: '+fPrice(prevTicket):null,delta(ticket,prevTicket))+
+      card(ic('users',16),'Clientes únicos',uClients,prevUClients?'Anterior: '+prevUClients:null,delta(uClients,prevUClients))+
+      card(ic('userx',16),'Faltas',faltasCur.length+(total?' ('+faltaPct+'%)':''),perdaCur?fPrice(perdaCur)+' não faturados':'Nenhuma falta registrada',null)+
     '</div>'+
 
     /* Insights */
     '<div style="display:flex;flex-direction:column;gap:8px;">'+
       insight(trendIcon,trendText)+
-      (peakHour ? insight('⏰','Horário de pico: <b>'+peakHour[0]+'</b> com <b>'+peakHour[1]+'</b> agendamento'+(peakHour[1]>1?'s':'')+' — considere reservar esse bloco.') : '')+
-      (peakDow&&peakDow[1]>0 ? insight('📅','Dia mais movimentado: <b>'+dowNames[peakDow[0]]+'</b> com <b>'+peakDow[1]+'</b> agendamento'+(peakDow[1]>1?'s':'')+'.') : '')+
-      (topSvc ? insight('✂️','Serviço mais lucrativo: <b>'+sanitize(topSvc[0])+'</b> — faturou <b>'+fPrice(topSvc[1])+'</b> no mês.') : '')+
-      (returnRate>0 ? insight('🔄','<b>'+returnRate+'%</b> dos clientes deste mês já vieram no mês anterior — boa taxa de fidelização!') : insight('🔄','Nenhum cliente recorrente do mês anterior — foque em fidelização.'))+
-      (emptyDays>0 ? insight('⚠️','<b>'+emptyDays+' dia'+(emptyDays>1?'s':'')+' sem agendamento</b> neste mês — considere promoções para dias vazios.','var(--red)') : insight('🌟','Nenhum dia completamente vazio este mês. Excelente consistência!'))+
+      (faltasCur.length ? insight(ic('userx',16),'<b>'+faltasCur.length+'</b> cliente'+(faltasCur.length>1?'s':'')+' nao apareceu no mes ('+faltaPct+'% dos horarios), deixando <b>'+fPrice(perdaCur)+'</b> na mesa. Lembretes na vespera costumam derrubar esse numero.','var(--red)') : '')+
+      (peakHour ? insight(ic('clock',16),'Horário de pico: <b>'+peakHour[0]+'</b> com <b>'+peakHour[1]+'</b> agendamento'+(peakHour[1]>1?'s':'')+' — considere reservar esse bloco.') : '')+
+      (peakDow&&peakDow[1]>0 ? insight(ic('calendar',16),'Dia mais movimentado: <b>'+dowNames[peakDow[0]]+'</b> com <b>'+peakDow[1]+'</b> agendamento'+(peakDow[1]>1?'s':'')+'.') : '')+
+      (topSvc ? insight(ic('scissors',16),'Serviço mais lucrativo: <b>'+sanitize(topSvc[0])+'</b> — faturou <b>'+fPrice(topSvc[1])+'</b> no mês.') : '')+
+      (returnRate>0 ? insight(ic('refresh',16),'<b>'+returnRate+'%</b> dos clientes deste mês já vieram no mês anterior — boa taxa de fidelização!') : insight(ic('refresh',16),'Nenhum cliente recorrente do mês anterior — foque em fidelização.'))+
+      (emptyDays>0 ? insight(ic('alert',16),'<b>'+emptyDays+' dia'+(emptyDays>1?'s':'')+' sem agendamento</b> neste mês — considere promoções para dias vazios.','var(--red)') : insight(ic('star',16),'Nenhum dia completamente vazio este mês. Excelente consistência!'))+
     '</div>';
 
   return html;
@@ -1687,14 +2222,14 @@ function buildDados(cur, year, month){
 function renderConfig(){
   const link=location.origin+location.pathname+'?shop='+encodeURIComponent(S.shop.slug);
   const b=$i('admin-body'); if(!b) return;
-  b.innerHTML='<div class="card" style="margin-bottom:14px;"><label style="margin-bottom:8px;display:block;font-weight:700;">📎 Link público da barbearia</label><div class="link-box">'+sanitize(link)+'</div><button class="btn btn-p" onclick="copyLink(\''+link+'\')" type="button">Copiar link</button></div>'
-    +'<div class="card" style="margin-bottom:14px;"><p style="font-weight:700;margin-bottom:14px;font-size:14px;">✂️ Informações da barbearia</p>'
+  b.innerHTML='<div class="card" style="margin-bottom:14px;"><label style="margin-bottom:8px;display:block;font-weight:700;">'+ic('link',15)+' Link público da barbearia</label><div class="link-box">'+sanitize(link)+'</div><button class="btn btn-p" onclick="copyLink(\''+link+'\')" type="button">Copiar link</button></div>'
+    +'<div class="card" style="margin-bottom:14px;"><p style="font-weight:700;margin-bottom:14px;font-size:14px;">'+ic('scissors',15)+' Informações da barbearia</p>'
     +'<div class="fld"><label>Nome da barbearia</label><input id="cn" type="text" value="'+sanitize(S.shop.name||'')+'"></div>'
     +'<div class="two-col"><div class="fld"><label>Nome do barbeiro</label><input id="cbn" type="text" value="'+sanitize(S.shop.barber_name||'')+'"></div><div class="fld"><label>WhatsApp</label><input id="cwa" type="tel" value="'+sanitize(S.shop.whatsapp||'')+'"></div></div>'
     +'<div class="two-col"><div class="fld"><label>Instagram</label><input id="cinsta" type="text" value="'+sanitize(S.shop.instagram||'')+'" placeholder="@suabarbearia"></div><div class="fld"><label>Endereço</label><input id="caddr" type="text" value="'+sanitize(S.shop.address||'')+'" placeholder="Rua, número - Bairro"></div></div>'
     +'<p id="cfg-err" class="ferr" style="min-height:18px;"></p>'
     +'<button class="btn btn-p" id="cfg-btn" onclick="saveConfig()" type="button">Salvar informações</button></div>'
-    +'<div class="card" style="margin-bottom:14px;"><p style="font-weight:700;margin-bottom:6px;font-size:14px;">⏰ Prazo de cancelamento</p>'
+    +'<div class="card" style="margin-bottom:14px;"><p style="font-weight:700;margin-bottom:6px;font-size:14px;">'+ic('clock',15)+' Prazo de cancelamento</p>'
     +'<p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Antecídncia mínima que o cliente precisa ter para cancelar o próprio agendamento.</p>'
     +'<div class="fld" style="margin-bottom:0;"><label>Horas mínimas antes do horário</label>'
     +'<input id="ccancel" type="number" min="0" max="72" step="1" value="'+(S.shop.cancel_hours!=null?S.shop.cancel_hours:2)+'" placeholder="Ex: 2">'
@@ -1703,6 +2238,7 @@ function renderConfig(){
 }
 function copyLink(link){ navigator.clipboard.writeText(link).then(()=>toastOk('Link copiado!')).catch(()=>{ try{prompt('Copie:',link);}catch(e){} }); }
 async function saveConfig(){
+  if(opGuard()) return;
   const name=($i('cn').value||'').trim(), err=$i('cfg-err'), btn=$i('cfg-btn');
   err.textContent='';
   if(name.length<2){err.textContent='Nome da barbearia muito curto.';return;}
@@ -1723,7 +2259,7 @@ async function loadBooking(slug){
   if(!slug){ document.getElementById('app').innerHTML='<div class="loadscreen"><p style="color:var(--red);">Link inválido.</p></div>'; return; }
   try{
     const [shops]=await Promise.all([
-      fetch(SUPABASE_URL+'/rest/v1/shops?select=*&slug=eq.'+encodeURIComponent(slug),{headers:{'apikey':SUPABASE_JWT,'Authorization':'Bearer '+SUPABASE_JWT}}).then(r=>r.json())
+      fetch(SUPABASE_URL+'/rest/v1/shops?select=*&slug=eq.'+encodeURIComponent(slug),{headers:{'apikey':REST_KEY,'Authorization':'Bearer '+REST_KEY}}).then(r=>r.json())
     ]);
     const shop=(shops&&shops[0])||null;
     if(!shop){ document.getElementById('app').innerHTML='<div class="loadscreen"><p style="color:var(--red);">Barbearia não encontrada.</p><button class="btn btn-g" style="margin-top:14px;" onclick="showLanding()" type="button">← Voltar</button></div>'; return; }
@@ -1732,6 +2268,7 @@ async function loadBooking(slug){
       dbGet('schedules',{'shop_id':'eq.'+shop.id,'order':'day_of_week','select':'*'}),
     ]);
     S.bShop=shop; S.bSvcs=svcs||[]; S.bScheds=scheds||[]; S.sel=emptysel(); S.lastApptId=null;
+    document.title=shop.name+' — Agendamento online';
     if(!S.bSvcs.length){ document.getElementById('app').innerHTML='<div class="loadscreen"><p style="color:var(--muted);">Barbearia sem serviços cadastrados.</p></div>'; return; }
     bRender(1);
   }catch(e){
@@ -1742,7 +2279,7 @@ async function loadBooking(slug){
 function bHeroHTML(){
   const sh=S.bShop;
   const items=[];
-  if(sh.address) items.push('<div class="bshop-info-item">📍 '+sanitize(sh.address)+'</div>');
+  if(sh.address) items.push('<div class="bshop-info-item">'+ic('pin',15)+' '+sanitize(sh.address)+'</div>');
   if(sh.instagram){ const igHandle=sh.instagram.replace(/^@+/,'').trim(); items.push('<div class="bshop-info-item"><svg width="17" height="17" viewBox="0 0 32 32" fill="currentColor" style="flex-shrink:0;vertical-align:middle"><path d="M16 2.882c4.271 0 4.778.016 6.462.093 1.56.071 2.406.332 2.969.55a4.955 4.955 0 0 1 1.837 1.196 4.955 4.955 0 0 1 1.196 1.837c.219.563.48 1.41.55 2.969.078 1.684.094 2.19.094 6.462s-.016 4.778-.094 6.462c-.07 1.56-.331 2.406-.55 2.969a4.955 4.955 0 0 1-1.196 1.837 4.955 4.955 0 0 1-1.837 1.196c-.563.219-1.41.48-2.969.55-1.683.078-2.19.094-6.462.094s-4.778-.016-6.462-.094c-1.56-.07-2.406-.331-2.969-.55a4.955 4.955 0 0 1-1.837-1.196 4.955 4.955 0 0 1-1.196-1.837c-.219-.563-.48-1.41-.55-2.969C2.898 20.778 2.882 20.271 2.882 16s.016-4.778.093-6.462c.071-1.56.332-2.406.55-2.969A4.955 4.955 0 0 1 4.72 4.732a4.955 4.955 0 0 1 1.838-1.197c.562-.218 1.409-.479 2.968-.55C11.222 2.898 11.729 2.882 16 2.882M16 0c-4.344 0-4.888.018-6.592.096-1.7.078-2.86.347-3.878.74a7.835 7.835 0 0 0-2.833 1.845A7.835 7.835 0 0 0 .852 5.514C.458 6.532.19 7.693.112 9.393.033 11.097 0 11.64 0 16s.018 4.903.096 6.607c.078 1.7.347 2.86.74 3.878a7.835 7.835 0 0 0 1.845 2.833 7.835 7.835 0 0 0 2.833 1.845c1.018.393 2.178.662 3.878.74C11.097 31.982 11.64 32 16 32s4.903-.018 6.607-.096c1.7-.078 2.86-.347 3.878-.74a7.835 7.835 0 0 0 2.833-1.845 7.835 7.835 0 0 0 1.845-2.833c.393-1.018.662-2.178.74-3.878C31.982 20.903 32 20.36 32 16s-.018-4.903-.096-6.607c-.078-1.7-.347-2.86-.74-3.878a7.835 7.835 0 0 0-1.845-2.833A7.835 7.835 0 0 0 26.486.852C25.468.458 24.307.19 22.607.112 20.903.033 20.36 0 16 0zm0 7.784a8.216 8.216 0 1 0 0 16.432 8.216 8.216 0 0 0 0-16.432zm0 13.549a5.333 5.333 0 1 1 0-10.666 5.333 5.333 0 0 1 0 10.666zm10.155-13.878a1.92 1.92 0 1 1-3.84 0 1.92 1.92 0 0 1 3.84 0z"/></svg> <a href="https://www.instagram.com/'+igHandle+'" target="_blank" rel="noopener">@'+igHandle+'</a></div>'); }
   if(sh.whatsapp) items.push('<div class="bshop-info-item"><svg width="17" height="17" viewBox="0 0 32 32" fill="currentColor" style="flex-shrink:0;vertical-align:middle"><path d="M16 0C7.163 0 0 7.163 0 16c0 2.822.736 5.478 2.027 7.788L0 32l8.418-2.004A15.938 15.938 0 0 0 16 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.333a13.27 13.27 0 0 1-6.756-1.843l-.484-.287-5.002 1.191 1.234-4.867-.316-.5A13.267 13.267 0 0 1 2.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.27-9.778c-.398-.199-2.354-1.161-2.72-1.294-.365-.133-.631-.199-.897.2-.265.398-1.029 1.294-1.261 1.56-.232.265-.465.298-.863.1-.398-.2-1.682-.62-3.204-1.977-1.184-1.057-1.983-2.362-2.215-2.76-.232-.398-.025-.613.174-.811.179-.178.398-.465.597-.697.2-.232.266-.398.399-.664.133-.265.066-.497-.033-.696-.1-.199-.897-2.162-1.229-2.96-.324-.777-.652-.672-.897-.684l-.764-.013c-.266 0-.697.1-1.062.497-.365.398-1.395 1.362-1.395 3.32s1.428 3.85 1.627 4.116c.2.265 2.81 4.29 6.808 6.018.952.411 1.695.657 2.273.841.955.304 1.824.261 2.511.158.766-.114 2.354-.962 2.686-1.891.333-.93.333-1.727.233-1.892-.1-.164-.365-.265-.763-.464z"/></svg> <a href="https://wa.me/'+fmtWA(sh.whatsapp)+'" target="_blank">'+sanitize(sh.whatsapp)+'</a></div>');
   return '<div class="stripe"></div>'
@@ -1762,7 +2299,7 @@ function bBar(cur){
 }
 function bRender(step){
   clearOverlays();
-  document.getElementById('app').innerHTML='<div class="bwrap">'+bHeroHTML()+'<div id="bbar">'+bBar(step)+'</div><main class="bmain"><div id="bc"></div></main><div style="padding:8px 24px 28px;text-align:center;"><button onclick=\"bMyAppts()\" type=\"button\" style=\"background:none;border:none;color:var(--muted);font-size:13.5px;cursor:pointer;text-decoration:underline;padding:8px;touch-action:manipulation;\">&#128242; Ver meus agendamentos</button><div style=\"margin-top:6px;font-size:11px;color:var(--subtle);">Central Barber</div></div></div>';
+  document.getElementById('app').innerHTML='<div class="bwrap">'+bHeroHTML()+'<div id="bbar">'+bBar(step)+'</div><main class="bmain"><div id="bc"></div></main><div style="padding:8px 24px 28px;text-align:center;"><button onclick=\"bMyAppts()\" type=\"button\" style=\"background:none;border:none;color:var(--muted);font-size:13.5px;cursor:pointer;text-decoration:underline;padding:8px;touch-action:manipulation;\">&#9679; Ver meus agendamentos</button><div style=\"margin-top:6px;font-size:11px;color:var(--subtle);">Central Barber</div></div></div>';
   bStep(step);
 }
 function bGoTo(step){ const bb=$i('bbar');if(bb)bb.innerHTML=bBar(step); bStep(step); window.scrollTo({top:0,behavior:'smooth'}); }
@@ -1772,7 +2309,7 @@ function b1(c){
   c.innerHTML='<h2 class="btitle">Escolha o serviço</h2><p class="bhint">Toque em um serviço para continuar.</p><div id="bsl"></div>'
     +'<div style="margin-top:20px;padding-top:20px;border-top:1.5px solid var(--line);">'
     +'<button onclick="bMyAppts()" type="button" style="width:100%;padding:14px 16px;border-radius:10px;border:1.5px solid var(--gold);background:transparent;color:var(--gold);font-family:Raleway,sans-serif;font-weight:700;font-size:14.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;touch-action:manipulation;">'
-    +'&#128242; Ver meus agendamentos</button>'
+    +ic('phone',15)+' Ver meus agendamentos</button>'
     +'</div>';
   const list=$i('bsl');
   S.bSvcs.forEach(sv=>{
@@ -1812,7 +2349,7 @@ async function b3(c){
     const isToday=S.sel.date===today();
     const nowM=new Date().getHours()*60+new Date().getMinutes()+15;
     const [appts,blocks]=await Promise.all([
-      dbGet('appointments',{'shop_id':'eq.'+sh.id,'date':'eq.'+S.sel.date,'status':'neq.cancelled','select':'time,duration'}),
+      dbGet('public_busy_slots',{'shop_id':'eq.'+sh.id,'date':'eq.'+S.sel.date,'select':'time,duration'}),
       dbGet('blocked_slots',{'shop_id':'eq.'+sh.id,'date':'eq.'+S.sel.date,'select':'time'}),
     ]);
     const wrap=$i('bsl'); if(!wrap) return;
@@ -1830,12 +2367,12 @@ async function b3(c){
     if(!slots.length){wrap.innerHTML='<div class="empty">Nenhum horário disponível nesse dia.<br><button class="btn btn-g" style="margin-top:12px;" onclick="bGoTo(2)" type="button">Escolher outra data</button></div>';return;}
     const grid=document.createElement('div'); grid.className='slots-grid';
     slots.forEach(t=>{
-      const btn=document.createElement('button'); btn.className='slot-btn'; btn.textContent=t; btn.type='button';
+      const btn=document.createElement('button'); btn.className='slot-btn mono'; btn.textContent=t; btn.type='button';
       btn.onclick=()=>{S.sel.time=t;bGoTo(4);}; grid.appendChild(btn);
     });
     wrap.innerHTML=''; wrap.appendChild(grid);
   }catch(e){
-    const wrap=$i('bsl'); if(wrap) wrap.innerHTML='<div class="empty">⚠️ Erro ao carregar horários: '+sanitize(e.message)+'<br><button class="btn btn-g" style="margin-top:12px;" onclick="bGoTo(2)" type="button">Voltar</button></div>';
+    const wrap=$i('bsl'); if(wrap) wrap.innerHTML='<div class="empty">'+ic('alert',15)+' Erro ao carregar horários: '+sanitize(e.message)+'<br><button class="btn btn-g" style="margin-top:12px;" onclick="bGoTo(2)" type="button">Voltar</button></div>';
   }
 }
 function b4(c){
@@ -1858,9 +2395,9 @@ function b5(c){
     +'<div class="sum-card">'
     +'<div class="sum-row"><span>Serviço</span><span>'+sanitize(sv.name)+'</span></div>'
     +'<div class="sum-row"><span>Data</span><span>'+fDate(S.sel.date)+'</span></div>'
-    +'<div class="sum-row"><span>Horário</span><span>'+S.sel.time+'</span></div>'
-    +'<div class="sum-row"><span>Duração</span><span>'+sv.duration+' min</span></div>'
-    +'<div class="sum-row"><span>Valor</span><span>'+fPrice(sv.price)+'</span></div>'
+    +'<div class="sum-row"><span>Horário</span><span class="mono">'+S.sel.time+'</span></div>'
+    +'<div class="sum-row"><span>Duração</span><span class="mono">'+sv.duration+' min</span></div>'
+    +'<div class="sum-row"><span>Valor</span><span class="mono">'+fPrice(sv.price)+'</span></div>'
     +'<div class="sum-row"><span>Nome</span><span>'+sanitize(S.sel.name)+'</span></div>'
     +'<div class="sum-row"><span>Telefone</span><span>'+sanitize(S.sel.phone)+'</span></div>'
     +'</div>'
@@ -1872,28 +2409,27 @@ async function bConfirm(){
   btn.disabled=true; btn.textContent='Confirmando…'; err.textContent='';
   try{
     const sh=S.bShop, sv=S.sel.svc;
-    const [existing,blocks]=await Promise.all([
-      dbGet('appointments',{'shop_id':'eq.'+sh.id,'date':'eq.'+S.sel.date,'status':'neq.cancelled','select':'time,duration'}),
-      dbGet('blocked_slots',{'shop_id':'eq.'+sh.id,'date':'eq.'+S.sel.date,'select':'time'}),
-    ]);
-    const fullBlock=(blocks||[]).some(b=>b.time===null);
-    const blockedSet=new Set((blocks||[]).map(b=>b.time).filter(Boolean));
-    if(fullBlock||blockedSet.has(S.sel.time)){ err.textContent='Horário bloqueado. Escolha outro.'; btn.disabled=false; btn.textContent='Confirmar agendamento'; setTimeout(()=>bGoTo(3),1500); return; }
-    const conflict=(existing||[]).some(a=>{const as=toMin(a.time),ae=as+a.duration,ts=toMin(S.sel.time),te=ts+sv.duration;return ts<ae&&te>as;});
-    if(conflict){ err.textContent='Horário ocupado. Escolha outro.'; btn.disabled=false; btn.textContent='Confirmar agendamento'; setTimeout(()=>bGoTo(3),1500); return; }
-    const [,mm,dd]=S.sel.date.split('-');
-    const prefix=sh.slug.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,3);
-    const ticketNumber=prefix+'-'+dd+mm+'-'+pad((existing||[]).length+1);
-    const rows=await dbPost('appointments',{
-      shop_id:sh.id, ticket_number:ticketNumber,
-      service_id:sv.id, service_name:sv.name, duration:sv.duration, price:sv.price,
-      date:S.sel.date, time:S.sel.time, name:S.sel.name, phone:S.sel.phone
+    /* Toda a validação (serviço, data, bloqueio, sobreposição) acontece no banco.
+       Isso elimina a corrida entre dois clientes no mesmo horário. */
+    const r=await _db('POST','rpc/criar_agendamento',{},{
+      p_shop:sh.id, p_service:sv.id, p_date:S.sel.date,
+      p_time:S.sel.time, p_name:S.sel.name, p_phone:S.sel.phone
     });
-    S.lastApptId=rows&&rows[0]?rows[0].id:null;
-    bTicket(ticketNumber);
+    const row=Array.isArray(r)?r[0]:r;
+    if(!row||!row.id) throw new Error('Resposta inesperada do servidor.');
+    S.lastApptId=row.id;
+    S.maPhone=S.sel.phone;
+    bTicket(row.ticket_number);
   }catch(e){
-    err.textContent='Erro ao confirmar: '+sanitize(e.message);
+    const m=String(e.message||'');
+    const amigavel=/ocupado/i.test(m)?'Horário ocupado. Escolha outro.'
+      :/bloqueado/i.test(m)?'Horário bloqueado. Escolha outro.'
+      :/indisponivel|indisponível/i.test(m)?'Serviço indisponível. Recarregue a página.'
+      :/periodo|período/i.test(m)?'Data fora do período permitido.'
+      :'Erro ao confirmar: '+sanitize(m);
+    err.textContent=amigavel;
     btn.disabled=false; btn.textContent='Confirmar agendamento';
+    if(/ocupado|bloqueado/i.test(m)) setTimeout(()=>bGoTo(3),1600);
   }
 }
 function bTicket(ticket){
@@ -1904,14 +2440,14 @@ function bTicket(ticket){
   const waLink=sh.whatsapp?'https://wa.me/'+fmtWA(sh.whatsapp)+'?text='+encodeURIComponent(waMsg):null;
   c.innerHTML='<div style="margin-top:14px;">'
     +'<div class="ticket">'
-    +'<div class="ticket-m"><div class="tsuccess">✓ Confirmado</div><h3>'+sanitize(sv.name)+'</h3>'
+    +'<div class="ticket-m"><div class="tsuccess">'+ic('check',15)+' Confirmado</div><h3>'+sanitize(sv.name)+'</h3>'
     +'<div class="sum-card" style="border:none;padding:0;">'
     +'<div class="sum-row"><span>Data</span><span>'+fDate(S.sel.date)+'</span></div>'
     +'<div class="sum-row"><span>Horário</span><span>'+S.sel.time+'</span></div>'
     +'<div class="sum-row"><span>Nome</span><span>'+sanitize(S.sel.name)+'</span></div>'
     +'<div class="sum-row"><span>Valor</span><span>'+fPrice(sv.price)+'</span></div>'
     +'</div></div>'
-    +'<div class="ticket-s"><div style="position:absolute;left:0;top:8px;bottom:8px;width:0;border-left:2px dashed rgba(242,233,214,.3);"></div><div class="tnl">SENHA</div><div class="tnum">'+sanitize(ticket)+'</div></div>'
+    +'<div class="ticket-s"><div style="position:absolute;left:0;top:8px;bottom:8px;width:0;border-left:2px dashed rgba(242,233,214,.3);"></div><div class="tnl">SENHA</div><div class="tnum mono">'+sanitize(ticket)+'</div></div>'
     +'</div>'
     +'<div class="ticket-actions">'
     +(waLink?'<a href="'+waLink+'" target="_blank" class="btn btn-wa btn-block"><svg width="17" height="17" viewBox="0 0 32 32" fill="currentColor" style="flex-shrink:0;vertical-align:middle"><path d="M16 0C7.163 0 0 7.163 0 16c0 2.822.736 5.478 2.027 7.788L0 32l8.418-2.004A15.938 15.938 0 0 0 16 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.333a13.27 13.27 0 0 1-6.756-1.843l-.484-.287-5.002 1.191 1.234-4.867-.316-.5A13.267 13.267 0 0 1 2.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.27-9.778c-.398-.199-2.354-1.161-2.72-1.294-.365-.133-.631-.199-.897.2-.265.398-1.029 1.294-1.261 1.56-.232.265-.465.298-.863.1-.398-.2-1.682-.62-3.204-1.977-1.184-1.057-1.983-2.362-2.215-2.76-.232-.398-.025-.613.174-.811.179-.178.398-.465.597-.697.2-.232.266-.398.399-.664.133-.265.066-.497-.033-.696-.1-.199-.897-2.162-1.229-2.96-.324-.777-.652-.672-.897-.684l-.764-.013c-.266 0-.697.1-1.062.497-.365.398-1.395 1.362-1.395 3.32s1.428 3.85 1.627 4.116c.2.265 2.81 4.29 6.808 6.018.952.411 1.695.657 2.273.841.955.304 1.824.261 2.511.158.766-.114 2.354-.962 2.686-1.891.333-.93.333-1.727.233-1.892-.1-.164-.365-.265-.763-.464z"/></svg> Confirmar no WhatsApp</a>':'')
@@ -1927,11 +2463,12 @@ function cancelBooking(){
 async function confirmCancelBooking(){
   closeModal();
   try{
-    await dbPatch('appointments',{'id':'eq.'+S.lastApptId},{status:'cancelled',cancelled_at:new Date().toISOString()});
+    var ok=await _db('POST','rpc/cancelar_agendamento',{},{p_id:S.lastApptId,p_phone:S.maPhone||S.sel.phone});
+    if(ok!==true){ toastErr('Não foi possível cancelar. Verifique o prazo permitido.'); return; }
     S.lastApptId=null;
     const c=$i('bc'); if(!c) return;
     c.innerHTML='<div style="text-align:center;padding:40px 20px;">'
-      +'<div style="font-size:48px;margin-bottom:16px;">✓</div>'
+      +'<div style="color:var(--green);margin-bottom:12px;">'+ic('check',44)+'</div>'
       +'<h2 style="font-family:Archivo Black,sans-serif;font-size:24px;color:var(--text);font-weight:400;">Agendamento cancelado</h2>'
       +'<p style="color:var(--muted);margin:10px 0 24px;font-size:14.5px;">Seu horário foi liberado com sucesso.</p>'
       +'<button class="btn btn-p" onclick="S.sel=emptysel();const bb=$i(\'bbar\');if(bb){bb.style.display=\'\';bb.innerHTML=bBar(1);}bStep(1);" type="button">Fazer novo agendamento</button>'
@@ -1947,7 +2484,7 @@ function bMyAppts(){
   c.innerHTML=
     '<button class="bback" onclick="bRestoreBooking()" type="button">← Voltar</button>'
     +'<div class="card" style="margin:12px 0;">'
-      +'<h2 style="font-family:Archivo Black,sans-serif;font-size:20px;font-weight:400;color:var(--text);margin-bottom:6px;">&#128242; Meus Agendamentos</h2>'
+      +'<h2 style="font-family:Archivo Black,sans-serif;font-size:20px;font-weight:400;color:var(--text);margin-bottom:6px;">'+ic('phone',18)+' Meus Agendamentos</h2>'
       +'<p style="font-size:13.5px;color:var(--muted);margin-bottom:16px;">Digite o telefone que você usou no agendamento.</p>'
       +'<div class="fld"><label>Telefone / WhatsApp</label>'
         +'<input id="ma-phone" type="tel" placeholder="(37) 99999-9999" autocomplete="tel">'
@@ -1971,18 +2508,13 @@ async function bMyApptsSearch(){
   if(digits.length<8){err.textContent='Digite um telefone válido.';return;}
   var btn=$i('ma-btn'); if(btn){btn.disabled=true;btn.textContent='Buscando…';}
   try{
-    var suffix=digits.slice(-8);
-    var all=await dbGet('appointments',{
-      'shop_id':'eq.'+S.bShop.id,
-      'date':'gte.'+today(),
-      'status':'neq.cancelled',
-      'order':'date,time',
-      'select':'id,ticket_number,service_name,price,date,time,name,phone'
+    /* O filtro por telefone acontece no banco: o navegador nunca recebe
+       agendamentos de outras pessoas. */
+    S.maPhone=raw;
+    var appts=await _db('POST','rpc/buscar_agendamentos',{},{
+      p_shop:S.bShop.id, p_phone:raw
     });
-    var appts=(all||[]).filter(function(a){
-      return (a.phone||'').replace(/\D/g,'').endsWith(suffix);
-    });
-    renderMyAppts(appts, raw);
+    renderMyAppts(appts||[], raw);
   }catch(e){
     err.textContent='Erro ao buscar: '+sanitize(e.message);
   }finally{
@@ -1996,7 +2528,7 @@ function renderMyAppts(appts, phone){
     c.innerHTML=
       '<button class="bback" onclick="bMyAppts()" type="button">← Buscar outro telefone</button>'
       +'<div class="mappts-empty">'
-        +'<div class="mappts-emoji">&#128197;</div>'
+        +'<div class="mappts-emoji" style="color:var(--subtle);">'+ic('calendar',44)+'</div>'
         +'<h2 style="font-family:Archivo Black,sans-serif;font-size:22px;font-weight:400;color:var(--text);margin-bottom:8px;">Nenhum agendamento</h2>'
         +'<p style="font-size:14px;color:var(--muted);line-height:1.6;">Não encontramos agendamentos futuros para o telefone <strong>'+sanitize(phone)+'</strong>.<br><br>Verifique se o número está correto ou faça um novo agendamento.</p>'
         +'<button class="btn btn-g" style="margin-top:20px;" onclick="bMyAppts()" type="button">Tentar outro número</button>'
@@ -2013,16 +2545,16 @@ function renderMyAppts(appts, phone){
       ?'<p style="font-size:12px;color:var(--muted);margin-top:8px;text-align:center;">Agendamento já realizado</p>'
       :allowCancel
         ?'<button class="btn btn-r btn-block" style="margin-top:12px;font-size:13.5px;" onclick="bCancelAppt(\''+a.id+'\',\''+sanitize(a.ticket_number)+'\',\''+a.date+'\',\''+a.time+'\')" type="button">Cancelar agendamento</button>'
-        :'<p style="font-size:12.5px;color:var(--red);margin-top:8px;text-align:center;">&#x26a0;&#xfe0f; Cancelamento indisponível<br><span style="color:var(--muted);font-size:11.5px;">Prazo de '+cancelHours+'h já encerrado</span></p>';
+        :'<p style="font-size:12.5px;color:var(--red);margin-top:8px;text-align:center;">'+ic('alert',13)+' Cancelamento indisponível<br><span style="color:var(--muted);font-size:11.5px;">Prazo de '+cancelHours+'h já encerrado</span></p>';
     return '<div class="appt-card">'
       +'<div class="appt-card-header">'
         +'<span class="appt-card-name">'+sanitize(a.service_name)+'</span>'
-        +'<span class="appt-status">&#10003; Confirmado</span>'
+        +'<span class="appt-status">'+ic('check',13)+' Confirmado</span>'
       +'</div>'
-      +'<div class="appt-card-row"><span>&#128197;</span><strong>'+fDate(a.date)+'</strong></div>'
-      +'<div class="appt-card-row"><span>&#128336;</span><strong>'+sanitize(a.time)+'</strong></div>'
-      +'<div class="appt-card-row"><span>&#128176;</span><span>'+fPrice(a.price)+'</span></div>'
-      +'<div class="appt-card-row"><span>&#127915;</span><span>Senha: <strong>'+sanitize(a.ticket_number)+'</strong></span></div>'
+      +'<div class="appt-card-row"><span>'+ic('calendar',15)+'</span><strong>'+fDate(a.date)+'</strong></div>'
+      +'<div class="appt-card-row"><span>'+ic('clock',15)+'</span><strong class="mono">'+sanitize(a.time)+'</strong></div>'
+      +'<div class="appt-card-row"><span>'+ic('money',15)+'</span><span class="mono">'+fPrice(a.price)+'</span></div>'
+      +'<div class="appt-card-row"><span>'+ic('ticket',15)+'</span><span>Senha: <strong class="mono">'+sanitize(a.ticket_number)+'</strong></span></div>'
       +cancelBtn
       +'</div>';
   }).join('');
@@ -2056,11 +2588,12 @@ function bCancelAppt(id, ticket, date, time){
 async function bConfirmCancelAppt(id){
   closeModal();
   try{
-    await dbPatch('appointments',{'id':'eq.'+id},{status:'cancelled',cancelled_at:new Date().toISOString()});
+    var ok=await _db('POST','rpc/cancelar_agendamento',{},{p_id:id,p_phone:S.maPhone||S.sel.phone});
+    if(ok!==true){ toastErr('Não foi possível cancelar. Verifique o prazo permitido.'); return; }
     var c=$i('bc'); if(!c) return;
     c.innerHTML=
       '<div style="text-align:center;padding:40px 20px;">'
-        +'<div style="font-size:56px;margin-bottom:16px;">&#10003;</div>'
+        +'<div style="color:var(--green);margin-bottom:12px;">'+ic('check',48)+'</div>'
         +'<h2 style="font-family:Archivo Black,sans-serif;font-size:24px;color:var(--green);font-weight:400;margin-bottom:10px;">Agendamento cancelado</h2>'
         +'<p style="color:var(--muted);font-size:14.5px;line-height:1.6;margin-bottom:24px;">Seu horário foi liberado com sucesso.</p>'
         +'<button class="btn btn-g" style="margin-bottom:10px;width:100%;justify-content:center;" onclick="bMyAppts()" type="button">Ver outros agendamentos</button>'
@@ -2076,121 +2609,78 @@ async function bConfirmCancelAppt(id){
 function svgScissors(sz){ return '<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:'+sz+'px;height:'+sz+'px;"><circle cx="14" cy="14" r="6" stroke="currentColor" stroke-width="2.5"/><circle cx="14" cy="34" r="6" stroke="currentColor" stroke-width="2.5"/><path d="M18 18L40 40M40 8L18 30" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>'; }
 function svgLock(sz){ return '<svg width="'+sz+'" height="'+sz+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>'; }
 
+
+/* ── ÍCONES (traço fino, sem emoji) ── */
+const ICONS={
+lock:'<rect x="3.5" y="10.5" width="17" height="10.5" rx="2.2"/><path d="M7.5 10.5V7a4.5 4.5 0 0 1 9 0v3.5"/>',
+bell:'<path d="M18 8.5a6 6 0 1 0-12 0c0 6-2.2 7.5-2.2 7.5h16.4S18 14.5 18 8.5"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/>',
+userok:'<path d="M15.5 20.5v-1.8a3.6 3.6 0 0 0-3.6-3.6H6.1a3.6 3.6 0 0 0-3.6 3.6v1.8"/><circle cx="9" cy="7.5" r="3.6"/><path d="M16.2 11.6l1.9 1.9 3.6-3.8"/>',
+userx:'<path d="M15.5 20.5v-1.8a3.6 3.6 0 0 0-3.6-3.6H6.1a3.6 3.6 0 0 0-3.6 3.6v1.8"/><circle cx="9" cy="7.5" r="3.6"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/>',
+calendar:'<rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.2 2"/>',
+money:'<path d="M12 2.5v19"/><path d="M17 6.5H9.6a3.4 3.4 0 0 0 0 6.8h4.8a3.4 3.4 0 0 1 0 6.8H6"/>',
+user:'<path d="M20 21v-1.8a4.2 4.2 0 0 0-4.2-4.2H8.2A4.2 4.2 0 0 0 4 19.2V21"/><circle cx="12" cy="7" r="4"/>',
+users:'<path d="M17 21v-1.8a4.2 4.2 0 0 0-4.2-4.2H6.2A4.2 4.2 0 0 0 2 19.2V21"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-1.8a4.2 4.2 0 0 0-3.2-4.06M16 3.3a4.2 4.2 0 0 1 0 7.4"/>',
+scissors:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.6 8.6L11 11"/>',
+link:'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12.2 19"/>',
+home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>',
+alert:'<path d="M12 9v5M12 17.4v.01"/><path d="M10.3 3.9 2.4 17.4A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3.1L13.7 3.9a2 2 0 0 0-3.4 0z"/>',
+check:'<path d="M4 12.5 9.5 18 20 6.5"/>',
+chart:'<path d="M18 20V10M12 20V4M6 20v-6"/>',
+search:'<circle cx="11" cy="11" r="7"/><path d="M20.5 20.5 16.2 16.2"/>',
+ticket:'<path d="M3 9.5V6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v3a2.5 2.5 0 0 0 0 5v3a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-3a2.5 2.5 0 0 0 0-5z"/><path d="M13 8.5v1.8M13 13.7v1.8"/>',
+phone:'<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.8 18.4h2.4"/>',
+mail:'<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3 7.5l9 6 9-6"/>',
+edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7.5 18.5 3 20l1.5-4.5z"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+refresh:'<path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 4v5h-5"/>',
+up:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+down:'<path d="M3 7l6 6 4-4 8 8"/><path d="M15 17h6v-6"/>',
+flat:'<path d="M4 12h16"/><path d="M16 8l4 4-4 4"/>',
+pin:'<path d="M12 21s7-5.8 7-11a7 7 0 1 0-14 0c0 5.2 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/>',
+message:'<path d="M20.5 11.6a8.3 8.3 0 0 1-8.9 8.3 9 9 0 0 1-3.9-.9L3.5 20.5l1.5-4.2a8.3 8.3 0 0 1-.9-3.8 8.3 8.3 0 0 1 8.3-8.3h.5a8.3 8.3 0 0 1 7.6 7.4z"/>',
+star:'<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/>',
+coffee:'<path d="M4 9h13v6.5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10.5h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7.5 3v2.5M11.5 3v2.5"/>',
+ban:'<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',
+chevron:'<path d="M9 5l7 7-7 7"/>',
+inbox:'<path d="M3 12h5l1.5 3h5L16 12h5"/><path d="M4.6 5.4 3 12v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6l-1.6-6.6A2 2 0 0 0 17.5 4h-11a2 2 0 0 0-1.9 1.4z"/>'
+};
+function ic(n,sz,cls){return '<svg class="ic'+(cls?' '+cls:'')+'" width="'+(sz||16)+'" height="'+(sz||16)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[n]||'')+'</svg>';}
+function skel(n,cls){var o='';for(var i=0;i<(n||3);i++)o+='<div class="sk '+(cls||'sk-row')+'"></div>';return o;}
+
+/* ── CHECAGEM DE VERSAO ──
+   O painel roda no celular do barbeiro com a aba aberta por dias.
+   Aqui a pagina publicada e relida sem cache e a versao comparada
+   com a que esta em memoria. Diferente = aviso e recarga forcada. */
+async function checarVersao(){
+  if(location.protocol!=='http:'&&location.protocol!=='https:') return;
+  if($i('ver-bar')) return;
+  try{
+    const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});
+    if(!r.ok) return;
+    const txt=await r.text();
+    const m=txt.match(/APP_VERSION\s*=\s*'([^']+)'/);
+    if(!m||m[1]===APP_VERSION) return;
+    const bar=document.createElement('div');
+    bar.id='ver-bar';
+    bar.innerHTML='<span>Nova versao disponivel ('+sanitize(m[1])+'). Voce esta na '+sanitize(APP_VERSION)+'.</span>'
+      +'<button type="button" onclick="recarregarForcado()">Atualizar agora</button>';
+    document.body.appendChild(bar);
+  }catch(e){}
+}
+function recarregarForcado(){
+  try{
+    if(window.caches&&caches.keys) caches.keys().then(ks=>ks.forEach(k=>caches.delete(k)));
+  }catch(e){}
+  location.replace(location.pathname+'?r='+Date.now()+location.hash);
+}
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) checarVersao(); });
+setInterval(checarVersao,15*60*1000);
+setTimeout(checarVersao,4000);
+
 /* ── INIT ── */
 
 /* -- LANDING MEUS AGENDAMENTOS -- */
-function lpMyAppts(){
-  clearOverlays();
-  document.getElementById('app').innerHTML=
-    '<div class="lp-wrap" style="justify-content:flex-start;padding-top:48px;">'
-    +'<div style="width:100%;max-width:400px;">'
-    +'<button onclick="showLanding()" type="button" style="background:none;border:none;color:rgba(255,255,255,.5);font-size:13.5px;cursor:pointer;margin-bottom:20px;">&larr; Voltar</button>'
-    +'<div style="background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.15);border-radius:16px;padding:24px;">'
-    +'<h2 style="font-family:Archivo Black,sans-serif;font-size:22px;font-weight:400;color:var(--text);margin-bottom:6px;">&#128242; Meus Agendamentos</h2>'
-    +'<p style="font-size:13.5px;color:#A9C4B0;margin-bottom:18px;">Digite o telefone usado nos seus agendamentos.</p>'
-    +'<div class="fld"><input id="lp-ma-phone" type="tel" placeholder="(37) 99999-9999" autocomplete="tel" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff;font-size:16px;"></div>'
-    +'<p id="lp-ma-err" style="color:#F4A87A;font-size:13px;min-height:18px;margin-bottom:10px;"></p>'
-    +'<button class="btn btn-p btn-block" id="lp-ma-btn" onclick="lpMyApptsSearch()" type="button">Buscar meus agendamentos</button>'
-    +'</div></div></div>';
-  setTimeout(function(){var el=$i('lp-ma-phone');if(el)el.focus();},150);
-}
-
-async function lpMyApptsSearch(){
-  var raw=($i('lp-ma-phone').value||'').trim();
-  var err=$i('lp-ma-err'); err.textContent='';
-  var digits=raw.replace(/[^0-9]/g,'');
-  if(digits.length<8){err.textContent='Digite um telefone válido.';return;}
-  var btn=$i('lp-ma-btn'); if(btn){btn.disabled=true;btn.textContent='Buscando…';}
-  try{
-    var suffix=digits.slice(-8);
-    var r=await fetch(SUPABASE_URL+'/rest/v1/appointments?select=id,ticket_number,service_name,price,date,time,phone,shop_id,shops(name,slug,cancel_hours)&date=gte.'+today()+'&status=neq.cancelled&order=date,time',{
-      headers:{'apikey':SUPABASE_JWT,'Authorization':'Bearer '+SUPABASE_JWT}
-    });
-    if(!r.ok) throw new Error('HTTP '+r.status);
-    var all=await r.json();
-    var appts=(all||[]).filter(function(a){return (a.phone||'').replace(/[^0-9]/g,'').endsWith(suffix);});
-    lpRenderMyAppts(appts, raw);
-  }catch(e){
-    var erEl=$i('lp-ma-err'); if(erEl) erEl.textContent='Erro: '+sanitize(e.message);
-  }finally{
-    if(btn){btn.disabled=false;btn.textContent='Buscar meus agendamentos';}
-  }
-}
-
-function lpRenderMyAppts(appts, phone){
-  var now=new Date(); var nowMin=now.getHours()*60+now.getMinutes();
-  var wrap=document.getElementById('app');
-  if(!appts.length){
-    wrap.innerHTML='<div class="lp-wrap" style="justify-content:flex-start;padding-top:48px;"><div style="width:100%;max-width:400px;">'
-      +'<button onclick="lpMyAppts()" type="button" style="background:none;border:none;color:rgba(255,255,255,.5);font-size:13.5px;cursor:pointer;margin-bottom:20px;">&larr; Voltar</button>'
-      +'<div style="text-align:center;padding:32px 20px;">'
-      +'<div style="font-size:48px;margin-bottom:16px;">&#128197;</div>'
-      +'<h2 style="font-family:Archivo Black,sans-serif;font-size:22px;font-weight:400;color:var(--text);margin-bottom:10px;">Nenhum agendamento</h2>'
-      +'<p style="font-size:14px;color:#A9C4B0;line-height:1.6;">Não encontramos agendamentos futuros para <strong style="color:var(--text);">'+sanitize(phone)+'</strong>.</p>'
-      +'<button class="btn btn-g" style="margin-top:20px;color:var(--text);border-color:rgba(255,255,255,.3);" onclick="lpMyAppts()" type="button">Tentar outro número</button>'
-      +'</div></div></div>';
-    return;
-  }
-  var list=appts.map(function(a){
-    var isPast=(a.date<today())||(a.date===today()&&toMin(a.time)<nowMin);
-    var shopName=a.shops?sanitize(a.shops.name):'';
-    var cancelHoursLp=a.shops&&a.shops.cancel_hours!=null?a.shops.cancel_hours:2;
-    var allowCancelLp=!isPast&&canCancel(a.date,a.time,cancelHoursLp);
-    var cancelBtn=isPast
-      ?'<p style="font-size:12px;color:var(--muted);margin-top:8px;text-align:center;">Agendamento já realizado</p>'
-      :allowCancelLp
-        ?'<button class="btn btn-r btn-block" style="margin-top:12px;font-size:13.5px;" onclick="lpCancelAppt(\''+a.id+'\',\''+sanitize(a.ticket_number)+'\',\''+a.date+'\',\''+a.time+'\','+cancelHoursLp+')" type="button">Cancelar agendamento</button>'
-        :'<p style="font-size:12.5px;color:var(--red);margin-top:8px;text-align:center;">&#x26a0;&#xfe0f; Cancelamento indisponível<br><span style="color:var(--muted);font-size:11.5px;">Prazo de '+cancelHoursLp+'h já encerrado</span></p>';
-    return '<div class="appt-card">'
-      +(shopName?'<div style="font-size:11px;font-weight:700;letter-spacing:.5px;color:var(--gold);text-transform:uppercase;margin-bottom:8px;">'+shopName+'</div>':'')
-      +'<div class="appt-card-header"><span class="appt-card-name">'+sanitize(a.service_name)+'</span><span class="appt-status">&#10003; Confirmado</span></div>'
-      +'<div class="appt-card-row"><span>&#128197;</span><strong>'+fDate(a.date)+'</strong></div>'
-      +'<div class="appt-card-row"><span>&#128336;</span><strong>'+sanitize(a.time)+'</strong></div>'
-      +'<div class="appt-card-row"><span>&#128176;</span><span>'+fPrice(a.price)+'</span></div>'
-      +'<div class="appt-card-row"><span>&#127915;</span><span>Senha: <strong>'+sanitize(a.ticket_number)+'</strong></span></div>'
-      +cancelBtn+'</div>';
-  }).join('');
-  // Botão de agendar por barbearia (uma por slug único encontrado)
-  var shopsSeen={};
-  appts.forEach(function(a){ if(a.shops&&a.shops.slug&&!shopsSeen[a.shops.slug]) shopsSeen[a.shops.slug]=a.shops.name||a.shops.slug; });
-  var shopSlugs=Object.keys(shopsSeen);
-  var agendarBtn=shopSlugs.length===0?''
-    :shopSlugs.length===1
-      ?'<a href="'+location.pathname+'?shop='+shopSlugs[0]+'" class="btn btn-p btn-block" style="margin-bottom:20px;font-size:15px;text-decoration:none;">+ Agendar novo horário</a>'
-      :'<div style="margin-bottom:20px;">'
-        +shopSlugs.map(function(slug){
-          return '<a href="'+location.pathname+'?shop='+slug+'" class="btn btn-p btn-block" style="margin-bottom:8px;font-size:14px;text-decoration:none;">+ Agendar em '+sanitize(shopsSeen[slug])+'</a>';
-        }).join('')
-        +'</div>';
-  wrap.innerHTML='<div style="background:var(--bg);min-height:100vh;padding:20px 18px 40px;">'
-    +'<button onclick="lpMyAppts()" type="button" style="background:none;border:none;color:var(--muted);font-size:13.5px;cursor:pointer;margin-bottom:16px;">&larr; Buscar outro telefone</button>'
-    +'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">'
-    +'<h2 style="font-family:Archivo Black,sans-serif;font-size:20px;font-weight:400;color:var(--text);">Meus Agendamentos</h2>'
-    +'<span style="font-size:13px;color:var(--muted);">'+appts.length+' encontrado'+(appts.length>1?'s':'')+'</span>'
-    +'</div>'
-    +agendarBtn
-    +list
-    +'<button class="btn btn-g btn-block" style="margin-top:16px;" onclick="showLanding()" type="button">&larr; Voltar ao início</button>'
-    +'</div>';
-}
-
-function lpCancelAppt(id, ticket, date, time, cancelHours){
-  const h=cancelHours!=null?cancelHours:2;
-  if(!canCancel(date,time,h)){
-    showModal('<h3>Não é possível cancelar</h3><p class="modal-sub">Cancelamento permitido somente com <strong>'+h+'h</strong> de antecedência. Este horário está próximo demais.</p><div class="modal-footer"><button class="btn btn-p" onclick="closeModal()" type="button">Entendido</button></div>');
-    return;
-  }
-  showModal('<h3>Cancelar agendamento?</h3><p class="modal-sub">Senha: <strong>'+sanitize(ticket)+'</strong><br>O horário será liberado.</p><div class="modal-footer"><button class="btn btn-g" onclick="closeModal()" type="button">Voltar</button><button class="btn btn-r" onclick="lpConfirmCancel(\''+id+'\')" type="button">Confirmar cancelamento</button></div>');
-}
-
-async function lpConfirmCancel(id){
-  closeModal();
-  try{
-    await _db('PATCH','appointments',{'id':'eq.'+id},{status:'cancelled',cancelled_at:new Date().toISOString()},null);
-    document.getElementById('app').innerHTML='<div style="background:var(--bg);min-height:100vh;display:flex;align-items:center;justify-content:center;"><div style="text-align:center;padding:40px 20px;"><div style="font-size:56px;margin-bottom:16px;">&#10003;</div><h2 style="font-family:Archivo Black,sans-serif;font-size:24px;color:var(--green);font-weight:400;margin-bottom:10px;">Cancelado com sucesso</h2><p style="color:var(--muted);font-size:14.5px;margin-bottom:24px;">Seu horário foi liberado.</p><button class="btn btn-g btn-block" style="margin-bottom:10px;" onclick="lpMyAppts()" type="button">Ver outros agendamentos</button><button class="btn btn-p btn-block" onclick="showLanding()" type="button">Voltar ao início</button></div></div>';
-  }catch(e){ toastErr('Erro ao cancelar: '+e.message); }
-}
-
 init();
 </script>
 </body>
