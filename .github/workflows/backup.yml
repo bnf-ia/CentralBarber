@@ -1,0 +1,58 @@
+# Backup semanal do banco (Supabase), criptografado.
+# Precisa de dois segredos no GitHub (Settings → Secrets and variables → Actions):
+#   SUPABASE_DB_URL    → Supabase → Connect → "Session pooler" (com a senha do banco)
+#   BACKUP_PASSPHRASE  → uma frase longa só sua; sem ela ninguém abre o backup
+# Para restaurar: baixe o artefato e rode
+#   gpg -d backup-AAAA-MM-DD.sql.gz.gpg | gunzip > backup.sql
+name: Backup do banco
+
+on:
+  schedule:
+    - cron: '17 6 * * 1'   # toda segunda, 03:17 de Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container: postgres:17
+    steps:
+      - name: Conferir segredos
+        id: cfg
+        env:
+          DB: ${{ secrets.SUPABASE_DB_URL }}
+          PASS: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          if [ -z "$DB" ] || [ -z "$PASS" ]; then
+            echo "Segredos não configurados; backup pulado."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Gerar backup criptografado
+        if: steps.cfg.outputs.ok == 'true'
+        env:
+          DB: ${{ secrets.SUPABASE_DB_URL }}
+          PASS: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          apt-get update -qq && apt-get install -y -qq gnupg >/dev/null
+          F="backup-$(date -u +%F).sql.gz"
+          pg_dump "$DB" --no-owner --no-privileges --schema=public --schema=auth --schema=storage | gzip -9 > "$F"
+          printf '%s' "$PASS" | gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 \
+            --symmetric --cipher-algo AES256 -o "$F.gpg" "$F"
+          rm -f "$F"
+          ls -la "$F.gpg"
+
+      - name: Guardar por 30 dias
+        if: steps.cfg.outputs.ok == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: backup-banco
+          path: backup-*.sql.gz.gpg
+          retention-days: 30
+          if-no-files-found: error
