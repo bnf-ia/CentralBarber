@@ -8,6 +8,7 @@ const MAIS_ITENS=[
   {tab:'avail',      ic:'clock',    nome:'Horários',     desc:'Dias, horários e bloqueios'},
   {tab:'relatorios', ic:'chart',    nome:'Relatórios',   desc:'Faturamento e análise do mês'},
   {tab:'avaliacoes', ic:'star',     nome:'Avaliações',   desc:'O que os clientes dizem'},
+  {tab:'plano',      ic:'money',    nome:'Meu plano',    desc:'Assinatura e pagamento'},
   {tab:'config',     ic:'home',     nome:'Configurações',desc:'Vitrine, link, QR Code, fidelidade e localização'},
 ];
 function abrirMais(){

@@ -23,7 +23,7 @@ function showAdmin(){
     +'<div class="admin-col">'
       +(S.opMode?'<div class="op-bar">'+ic('lock',14)+'<span>Modo operador &middot; <b>'+sanitize(S.shop.name)+'</b> &middot; somente leitura</span><button type="button" onclick="opExit()">sair</button></div>':'')
       +'<div class="gs-hold"><div class="gs-wrap">'+ic('search',17)+'<input type="text" id="gsq" placeholder="Buscar por senha, nome ou telefone" autocomplete="off" oninput="gsInput()"><div id="gsr"></div></div></div>'
-      +'<div id="aviso-bar"></div>'
+      +'<div id="plano-bar"></div><div id="aviso-bar"></div>'
       +'<div class="admin-body" id="admin-body"></div>'
       +(S.opMode?'':'<button class="fab" id="fab-encaixe" type="button" onclick="openAddApptModal(S.aDate)">'+ic('plus',20)+'<span>Encaixe</span></button>')
     +'</div>'
@@ -33,6 +33,7 @@ function showAdmin(){
   atualizarAvisos();
   mostrarNovidades();
   registrarAcessoPainel();
+  carregarPlano();
   iniciarAoVivo();
 }
 function switchTab(tab){
@@ -57,6 +58,7 @@ function renderTab(){
   else if(S.tab==='avail') renderAvail();
   else if(S.tab==='relatorios') renderRelatorios();
   else if(S.tab==='avaliacoes') renderAvaliacoesPainel();
+  else if(S.tab==='plano') renderPlano();
   else renderConfig();
 }
 
