@@ -278,7 +278,8 @@ function b3(c){
     +'<div class="fld" style="margin-top:12px;"><label>Seu nome *</label><input id="b-name" type="text" placeholder="Nome e sobrenome" value="'+sanitize(S.sel.name)+'" autocomplete="name"></div>'
     +'<div class="fld"><label>Telefone / WhatsApp *</label><input id="b-phone" type="tel" placeholder="(37) 99999-9999" value="'+sanitize(S.sel.phone)+'" autocomplete="tel"></div>'
     +'<p id="b5err" class="ferr" style="margin:4px 0 10px;min-height:18px;"></p>'
-    +'<button class="btn btn-p btn-block" id="b5btn" onclick="bConfirm()" type="button">Confirmar agendamento</button>';
+    +'<button class="btn btn-p btn-block" id="b5btn" onclick="bConfirm()" type="button">Confirmar agendamento</button>'
+    +'<p class="bpriv">Seu nome e telefone ficam com a barbearia só para o atendimento. <a href="privacidade.html" target="_blank" rel="noopener">Privacidade</a></p>';
 }
 async function bConfirm(){
   const btn=$i('b5btn'), err=$i('b5err');
@@ -307,6 +308,10 @@ async function bConfirm(){
       :/bloqueado/i.test(m)?'Horário bloqueado. Escolha outro.'
       :/indisponivel|indisponível/i.test(m)?'Serviço indisponível. Recarregue a página.'
       :/periodo|período/i.test(m)?'Data fora do período permitido.'
+      :/limite de agendamentos/i.test(m)?'Este telefone já tem 3 horários marcados aqui. Cancele um em "Meus agendamentos" para marcar outro.'
+      :/telefone invalido/i.test(m)?'Confira o telefone: informe DDD e número.'
+      :/nome invalido/i.test(m)?'Confira o seu nome.'
+      :/pouco tempo/i.test(m)?'Muitos agendamentos agora. Tente de novo em alguns minutos.'
       :'Erro ao confirmar: '+m;
     btn.disabled=false; btn.textContent='Confirmar agendamento';
     if(/ocupado|bloqueado/i.test(m)) setTimeout(()=>bGoTo(2),1600);
@@ -357,7 +362,7 @@ async function bEntrarEspera(){
     await _db('POST','rpc/entrar_lista_espera',{},{p_shop:S.bShop.id,p_date:S.sel.date,p_service:S.sel.svc?S.sel.svc.id:null,p_nome:nome,p_phone:tel});
     lembrarCliente(nome,tel);
     closeModal(); toastOk('Você está na lista de espera de '+fDate(S.sel.date).split(' ')[0]+'.');
-  }catch(e){ err.textContent=/cheia/i.test(e.message)?'A lista desse dia está cheia.':'Erro: '+e.message; btn.disabled=false; }
+  }catch(e){ err.textContent=/cheia/i.test(e.message)?'A lista desse dia está cheia.':/telefone invalido/i.test(e.message)?'Confira o telefone: informe DDD e número.':/nome invalido/i.test(e.message)?'Confira o seu nome.':/pouco tempo/i.test(e.message)?'Muitos pedidos agora. Tente de novo em alguns minutos.':'Erro: '+e.message; btn.disabled=false; }
 }
 
 /* ── MEUS AGENDAMENTOS ── */

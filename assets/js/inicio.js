@@ -132,8 +132,9 @@ function showAuth(mode){
       +'</div>'
       +(isSU?'<div class="two-col"><div class="fld"><label>Seu nome</label><input id="aname" type="text" placeholder="João Silva" autocomplete="name"></div><div class="fld"><label>WhatsApp</label><input id="aphone" type="tel" placeholder="(37) 99999-0000" autocomplete="tel"></div></div>':'')
       +'<div class="fld"><label>E-mail</label><input id="ae" type="email" placeholder="seu@email.com" autocomplete="email"></div>'
-      +'<div class="fld"><label>Senha</label><input id="ap" type="password" placeholder="'+(isSU?'Mínimo 6 caracteres':'Sua senha')+'" autocomplete="'+(isSU?'new-password':'current-password')+'"></div>'
+      +'<div class="fld"><label>Senha</label><input id="ap" type="password" placeholder="'+(isSU?'Mínimo 8 caracteres':'Sua senha')+'" autocomplete="'+(isSU?'new-password':'current-password')+'"></div>'
       +(!isSU?'<div style="text-align:right;margin-bottom:12px;margin-top:4px;"><button type="button" style="background:none;border:none;color:var(--gold);font-size:13px;cursor:pointer;text-decoration:underline;touch-action:manipulation;" onclick="showForgot()">Esqueceu a senha?</button></div>':'')
+      +(isSU?'<label class="aceite"><input type="checkbox" id="aaceite"> <span>Li e aceito os <a href="termos.html" target="_blank" rel="noopener">Termos de uso</a> e a <a href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a>.</span></label>':'')
       +'<p id="aerr" class="ferr" style="min-height:18px;margin-bottom:10px;"></p>'
       +'<button class="btn btn-p btn-block" id="abtn" onclick="doAuth(this.dataset.m)" data-m="'+mode+'" type="button">'+(isSU?'Criar conta e configurar barbearia':'Entrar')+'</button>'
     +'</div>'
@@ -141,6 +142,7 @@ function showAuth(mode){
     +'</div>';
 }
 
+const TERMOS_VERSAO='2026-12-08';
 async function doAuth(mode){
   const isSU=mode==='signup';
   const email=($i('ae').value||'').trim();
@@ -150,12 +152,13 @@ async function doAuth(mode){
   const err=$i('aerr'), btn=$i('abtn');
   err.textContent='';
   if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent='E-mail inválido.';return;}
-  if(pass.length<6){err.textContent='Senha mínima: 6 caracteres.';return;}
+  if(pass.length<(isSU?8:6)){err.textContent='Senha mínima: '+(isSU?8:6)+' caracteres.';return;}
   if(isSU&&name.length<2){err.textContent='Digite seu nome.';return;}
+  if(isSU&&!($i('aaceite')&&$i('aaceite').checked)){err.textContent='Para criar a conta, aceite os Termos de uso e a Política de privacidade.';return;}
   btn.disabled=true; btn.textContent=isSU?'Criando conta…':'Entrando…';
   try{
     if(isSU){
-      const {data,error}=await db.auth.signUp({email,password:pass,options:{data:{full_name:name,phone}}});
+      const {data,error}=await db.auth.signUp({email,password:pass,options:{data:{full_name:name,phone,aceite_termos:new Date().toISOString(),versao_termos:TERMOS_VERSAO}}});
       if(error) throw error;
       if(!data.session){
         document.getElementById('app').innerHTML='<div class="auth-wrap"><div class="auth-card"><div class="auth-confirm"><h3>'+ic('mail',18)+' Confirme seu e-mail</h3><p>Link enviado para <strong>'+sanitize(email)+'</strong>.<br>Clique nele para ativar sua conta.</p></div><p style="font-size:12px;color:var(--muted);text-align:center;margin-top:14px;">Não recebeu? Verifique o spam ou desative a confirmação em <strong>Supabase → Auth → Settings</strong>.</p></div><div style="text-align:center;margin-top:14px;"><button class="auth-back" onclick="showAuth(\'login\')">Já confirmei → Entrar</button></div></div>';
