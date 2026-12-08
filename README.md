@@ -40,7 +40,7 @@ mesmas variáveis globais (`S`, `db`, `sanitize`…). Não precisa de build.
 
 ## Publicar uma nova versão
 
-1. Rode no Supabase os arquivos novos de `sql/` (na v6.0: `001_localizacao.sql`).
+1. Rode no Supabase os arquivos novos de `sql/`, em ordem (na v6.0: `001_localizacao.sql` e `002_seguranca.sql`).
 2. Suba a versão em três lugares: `<meta name="app-version">` e os `?v=` dos
    arquivos no `index.html`, e `APP_VERSION` em `assets/js/core.js`.
    O `?v=` força o navegador a baixar CSS e JS novos; o `APP_VERSION` faz
