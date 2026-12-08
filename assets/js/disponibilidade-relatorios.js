@@ -405,7 +405,7 @@ function buildAnalise(cur,prev,year,month,mStart,mEnd,sales,prevSales,ctx){
       (ctx.isCurrent?insight(ic('clock',16),'Mês em andamento: os números vão até <b>o dia '+ctx.cutDay+'</b> e a comparação usa <b>1 a '+ctx.cutDay+'</b> do mês passado.','var(--muted)'):'')+
       insight(trendIcon,trendText)+
       (futuros.length?insight(ic('calendar',16),'<b>'+futuros.length+'</b> agendamento'+(futuros.length>1?'s':'')+' já marcado'+(futuros.length>1?'s':'')+' para o resto do mês, somando <b>'+fPrice(futRev)+'</b> a receber.'):'')+
-      (faltasCur.length ? insight(ic('userx',16),'<b>'+faltasCur.length+'</b> cliente'+(faltasCur.length>1?'s':'')+' nao apareceu no mes ('+faltaPct+'% dos horarios), deixando <b>'+fPrice(perdaCur)+'</b> na mesa. Lembretes na vespera costumam derrubar esse numero.','var(--red)') : '')+
+      (faltasCur.length ? insight(ic('userx',16),'<b>'+faltasCur.length+'</b> cliente'+(faltasCur.length>1?'s':'')+' não apareceu no mês ('+faltaPct+'% dos horários), deixando <b>'+fPrice(perdaCur)+'</b> na mesa. Lembretes na véspera costumam derrubar esse número.','var(--red)') : '')+
       (peakHour ? insight(ic('clock',16),'Horário de pico: <b>'+peakHour[0]+'</b> com <b>'+peakHour[1]+'</b> agendamento'+(peakHour[1]>1?'s':'')+' — considere reservar esse bloco.') : '')+
       (peakDow&&peakDow[1]>0 ? insight(ic('calendar',16),'Dia mais movimentado: <b>'+dowNames[peakDow[0]]+'</b> com <b>'+peakDow[1]+'</b> agendamento'+(peakDow[1]>1?'s':'')+'.') : '')+
       (topProd ? insight(ic('box',16),'Produto mais vendido: <b>'+sanitize(topProd[0])+'</b> — <b>'+topProd[1].qty+'</b> un. no mês, <b>'+fPrice(topProd[1].rev)+'</b> em vendas.') : '')+
@@ -543,9 +543,12 @@ function renderConfig(){
     +'<div class="two-col"><div class="fld"><label>Instagram</label><input id="cinsta" type="text" value="'+sanitize(S.shop.instagram||'')+'" placeholder="@suabarbearia"></div><div class="fld"><label>Endereço</label><input id="caddr" type="text" value="'+sanitize(S.shop.address||'')+'" placeholder="Rua, número - Bairro"></div></div>'
     +'<p id="cfg-err" class="ferr" style="min-height:18px;"></p>'
     +'<button class="btn btn-p" id="cfg-btn" onclick="saveConfig()" type="button">Salvar informações</button></div>'
+    +vitrineCardHTML()
+    +fidelidadeCardHTML()
     +geoCardHTML()
+    +avisosCardHTML()
     +'<div class="card" style="margin-bottom:14px;"><p style="font-weight:700;margin-bottom:6px;font-size:14px;">'+ic('clock',15)+' Prazo de cancelamento</p>'
-    +'<p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Antecídncia mínima que o cliente precisa ter para cancelar o próprio agendamento.</p>'
+    +'<p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Antecedência mínima que o cliente precisa ter para cancelar o próprio agendamento.</p>'
     +'<div class="fld" style="margin-bottom:0;"><label>Horas mínimas antes do horário</label>'
     +'<input id="ccancel" type="number" min="0" max="72" step="1" value="'+(S.shop.cancel_hours!=null?S.shop.cancel_hours:2)+'" placeholder="Ex: 2">'
     +'<p class="fhint">Ex: 2 = cliente pode cancelar até 2h antes. Coloque 0 para cancelamento livre.</p></div></div>'

@@ -14,30 +14,32 @@ function showAdmin(){
     +'</header>'
     +'<div class="admin-main">'
     +'<nav class="admin-nav">'
-      +'<button class="nav-tab on" data-tab="dashboard" onclick="switchTab(\'dashboard\')" type="button"><span class="ni"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span>Início</button>'
-      +'<button class="nav-tab" data-tab="agenda" onclick="switchTab(\'agenda\')" type="button"><span class="ni"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>Agenda</button>'
+      +'<button class="nav-tab on" data-tab="agenda" onclick="switchTab(\'agenda\')" type="button"><span class="ni"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>Agenda</button>'
+      +'<button class="nav-tab" data-tab="dashboard" onclick="switchTab(\'dashboard\')" type="button"><span class="ni"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span>Resumo</button>'
       +'<button class="nav-tab" data-tab="clients" onclick="switchTab(\'clients\')" type="button"><span class="ni"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>Clientes</button>'
-      +'<button class="nav-tab" data-tab="services" onclick="switchTab(\'services\')" type="button"><span class="ni"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4"/><path d="M3 17l9 4 9-4"/></svg></span>Serviços</button>'
-      +'<button class="nav-tab" data-tab="products" onclick="switchTab(\'products\')" type="button"><span class="ni"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8.4 12 3.3 3 8.4v7.2l9 5.1 9-5.1z"/><path d="M3 8.4l9 5.1 9-5.1M12 13.5V20.7"/></svg></span>Produtos</button>'
-      +'<button class="nav-tab" data-tab="avail" onclick="switchTab(\'avail\')" type="button"><span class="ni"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>Horários</button>'
-      +'<button class="nav-tab" data-tab="relatorios" onclick="switchTab(\'relatorios\')" type="button"><span class="ni"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>Relatórios</button>'
-      +'<button class="nav-tab" data-tab="config" onclick="switchTab(\'config\')" type="button"><span class="ni"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M4.93 4.93a10 10 0 0 0 0 14.14"/></svg></span>Config</button>'
+      +'<button class="nav-tab" data-tab="products" onclick="switchTab(\'products\')" type="button"><span class="ni"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8.4 12 3.3 3 8.4v7.2l9 5.1 9-5.1z"/><path d="M3 8.4l9 5.1 9-5.1M12 13.5V20.7"/></svg></span>Vendas</button>'
+      +'<button class="nav-tab" data-tab="mais" onclick="abrirMais()" type="button"><span class="ni"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></span>Mais</button>'
     +'</nav>'
     +'<div class="admin-col">'
       +(S.opMode?'<div class="op-bar">'+ic('lock',14)+'<span>Modo operador &middot; <b>'+sanitize(S.shop.name)+'</b> &middot; somente leitura</span><button type="button" onclick="opExit()">sair</button></div>':'')
       +'<div class="gs-hold"><div class="gs-wrap">'+ic('search',17)+'<input type="text" id="gsq" placeholder="Buscar por senha, nome ou telefone" autocomplete="off" oninput="gsInput()"><div id="gsr"></div></div></div>'
       +'<div id="aviso-bar"></div>'
       +'<div class="admin-body" id="admin-body"></div>'
+      +(S.opMode?'':'<button class="fab" id="fab-encaixe" type="button" onclick="openAddApptModal(S.aDate)">'+ic('plus',20)+'<span>Encaixe</span></button>')
     +'</div>'
     +'</div>'
     +'</div>';
-  S.tab='dashboard'; renderTab();
+  switchTab('agenda');
   atualizarAvisos();
   mostrarNovidades();
+  registrarAcessoPainel();
+  iniciarAoVivo();
 }
 function switchTab(tab){
   S.tab=tab;
-  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.toggle('on',t.dataset.tab===tab));
+  const grupo=MAIS_ITENS.some(m=>m.tab===tab)?'mais':tab;
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.toggle('on',t.dataset.tab===grupo));
+  const fab=$i('fab-encaixe'); if(fab) fab.classList.toggle('show',tab==='agenda');
   renderTab();
 }
 function renderTab(){
@@ -54,6 +56,7 @@ function renderTab(){
   else if(S.tab==='products') renderProducts();
   else if(S.tab==='avail') renderAvail();
   else if(S.tab==='relatorios') renderRelatorios();
+  else if(S.tab==='avaliacoes') renderAvaliacoesPainel();
   else renderConfig();
 }
 
@@ -177,6 +180,7 @@ async function dashConfirmCancel(id){
   try{
     await dbPatch('appointments',{'id':'eq.'+id},{status:'cancelled',cancelled_at:new Date().toISOString()},tok());
     toastOk('Agendamento cancelado.'); renderDashboard();
+    esperaAposCancelar(id);
   }catch(e){ toastErr('Erro: '+e.message); }
 }
 
@@ -299,6 +303,7 @@ async function renderAgenda(){
         +'<button class="btn btn-g" onclick="openLembretes()" type="button">'+ic('bell',16)+' Lembretes</button>'
         +'</div>')
     +'<div id="a-sum"></div>'
+    +'<div id="a-espera"></div>'
     +'<div id="alist">'+skel(4)+'</div>';
   try{
     const [appts,scheds,blocks]=await Promise.all([
@@ -310,6 +315,7 @@ async function renderAgenda(){
     S.schedules=scheds||S.schedules||[];
     S.agenda=appts||[];
     renderDayTimeline(S.agenda,blocks||[]);
+    esperaCarregar(S.aDate);
   }catch(e){
     const list=$i('alist'); if(list) list.innerHTML='<div class="empty">'+ic('alert',15)+' '+sanitize(e.message)+'<br><button class="btn btn-g" style="margin-top:12px;" onclick="renderAgenda()" type="button">Tentar novamente</button></div>';
   }
@@ -486,6 +492,7 @@ function opRenderList(shops){
 }
 async function opEnter(id){
   const shop=(S.opShops||[]).find(x=>x.id===id); if(!shop) return;
+  pararAoVivo();
   S.shop=shop;
   S.opMode=(shop.user_id!==S.session.user.id);
   S.schedules=[]; S.agenda=[]; S.gsCache=[]; S.aDate=today();
@@ -594,6 +601,7 @@ function openApptTicket(id){
         +'</div></div>':'')
     +((!isCan&&!S.opMode)?'<button class="btn btn-g btn-block" style="margin-bottom:8px;" onclick="vendaDoAppt(\''+a.id+'\')" type="button">'+ic('cart',16)+' Vender produto</button>':'')
     +(wa?'<a class="btn btn-wa btn-block" style="margin-bottom:8px;text-decoration:none;" target="_blank" href="https://wa.me/'+fmtWA(a.phone)+'?text='+waMsg+'">'+ic('message',16)+' Falar no WhatsApp</a>':'')
+    +botaoPedirAvaliacao(a)
     +'<div class="modal-footer">'
       +'<button class="btn btn-g" onclick="closeModal()" type="button">Fechar</button>'
       +((isCan||S.opMode)?'':'<button class="btn btn-r" onclick="adminCancelAppt(\''+a.id+'\')" type="button">Cancelar agendamento</button>')
@@ -663,9 +671,9 @@ async function loadLembretes(ds){
     el2.innerHTML='<div style="font-size:12px;color:var(--muted);margin-bottom:6px;">'
         +fDate(ds)+' &middot; <b id="lb-cont">'+enviados.length+'</b> de '+list.length+' avisados</div>'
       +list.map(a=>{
-        const msg=encodeURIComponent('Ola, '+(a.name||'')+'! Passando para lembrar do seu horario na '+(S.shop.name||'')
-          +' em '+fDate(ds)+' as '+a.time+' ('+(a.service_name||'')+').'
-          +' Se precisar remarcar, e so avisar por aqui.');
+        const msg=encodeURIComponent('Olá, '+(a.name||'')+'! Passando para lembrar do seu horário na '+(S.shop.name||'')
+          +' em '+fDate(ds)+' às '+a.time+' ('+(a.service_name||'')+').'
+          +' Se precisar remarcar, é só tocar no link e ir em "Ver meus agendamentos": '+linkDaBarbearia(S.shop.slug));
         const on=enviados.indexOf(a.id)>=0;
         return '<div class="lb-item">'
           +'<div class="lb-info"><b>'+sanitize(a.name||'—')+'</b>'
@@ -848,6 +856,7 @@ async function confirmAdminCancel(id){
     await dbPatch('appointments',{'id':'eq.'+id},{status:'cancelled',cancelled_at:new Date().toISOString()},tok());
     toastOk('Agendamento cancelado. Histórico mantido.');
     renderAgenda();
+    esperaAposCancelar(id);
   }catch(e){ toastErr('Erro: '+e.message); }
 }
 
@@ -929,9 +938,11 @@ function openClientModal(c){
   showModal('<h3>'+sanitize(c.name||'—')+'</h3>'
     +'<p class="modal-sub">'+sanitize(c.phone||'')+' · '+visits+' visita'+(visits!==1?'s':'')+' · Total: '+fPrice(c.total)+'</p>'
     +statLine
+    +'<div id="cli-fid"></div>'
     +'<div style="border-top:1.5px solid var(--line);padding-top:14px;" id="cli-hist">'+skel(3)+'</div>'
     +wa+'<button class="btn btn-g btn-block" style="margin-top:8px;" onclick="closeModal()" type="button">Fechar</button>');
   loadClientHistory(c.phone);
+  fidPainelCarregar(c.phone);
 }
 async function loadClientHistory(phone){
   const el=$i('cli-hist'); if(!el||!phone) return;

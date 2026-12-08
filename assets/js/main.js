@@ -17,7 +17,7 @@ async function checarVersao(){
     if(!m||m[1]===APP_VERSION) return;
     const bar=document.createElement('div');
     bar.id='ver-bar';
-    bar.innerHTML='<span>Nova versao disponivel ('+sanitize(m[1])+'). Voce esta na '+sanitize(APP_VERSION)+'.</span>'
+    bar.innerHTML='<span>Nova versão disponível ('+sanitize(m[1])+'). Você está na '+sanitize(APP_VERSION)+'.</span>'
       +'<button type="button" onclick="recarregarForcado()">Atualizar agora</button>';
     document.body.appendChild(bar);
     document.body.classList.add('has-ver-bar');

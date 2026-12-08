@@ -1,357 +1,470 @@
-/* Fluxo público de agendamento do cliente e "Meus agendamentos". */
-/* ── BOOKING ── */
+/* Página pública da barbearia (vitrine) e agendamento do cliente em 3 passos.
+   Também: Meus agendamentos (cancelar, remarcar), cartão fidelidade,
+   avaliações e lista de espera. */
+
+const SVG_IG='<svg width="17" height="17" viewBox="0 0 32 32" fill="currentColor" style="flex-shrink:0;vertical-align:middle"><path d="M16 2.882c4.271 0 4.778.016 6.462.093 1.56.071 2.406.332 2.969.55a4.955 4.955 0 0 1 1.837 1.196 4.955 4.955 0 0 1 1.196 1.837c.219.563.48 1.41.55 2.969.078 1.684.094 2.19.094 6.462s-.016 4.778-.094 6.462c-.07 1.56-.331 2.406-.55 2.969a4.955 4.955 0 0 1-1.196 1.837 4.955 4.955 0 0 1-1.837 1.196c-.563.219-1.41.48-2.969.55-1.683.078-2.19.094-6.462.094s-4.778-.016-6.462-.094c-1.56-.07-2.406-.331-2.969-.55a4.955 4.955 0 0 1-1.837-1.196 4.955 4.955 0 0 1-1.196-1.837c-.219-.563-.48-1.41-.55-2.969C2.898 20.778 2.882 20.271 2.882 16s.016-4.778.093-6.462c.071-1.56.332-2.406.55-2.969A4.955 4.955 0 0 1 4.72 4.732a4.955 4.955 0 0 1 1.838-1.197c.562-.218 1.409-.479 2.968-.55C11.222 2.898 11.729 2.882 16 2.882M16 0c-4.344 0-4.888.018-6.592.096-1.7.078-2.86.347-3.878.74a7.835 7.835 0 0 0-2.833 1.845A7.835 7.835 0 0 0 .852 5.514C.458 6.532.19 7.693.112 9.393.033 11.097 0 11.64 0 16s.018 4.903.096 6.607c.078 1.7.347 2.86.74 3.878a7.835 7.835 0 0 0 1.845 2.833 7.835 7.835 0 0 0 2.833 1.845c1.018.393 2.178.662 3.878.74C11.097 31.982 11.64 32 16 32s4.903-.018 6.607-.096c1.7-.078 2.86-.347 3.878-.74a7.835 7.835 0 0 0 2.833-1.845 7.835 7.835 0 0 0 1.845-2.833c.393-1.018.662-2.178.74-3.878C31.982 20.903 32 20.36 32 16s-.018-4.903-.096-6.607c-.078-1.7-.347-2.86-.74-3.878a7.835 7.835 0 0 0-1.845-2.833A7.835 7.835 0 0 0 26.486.852C25.468.458 24.307.19 22.607.112 20.903.033 20.36 0 16 0zm0 7.784a8.216 8.216 0 1 0 0 16.432 8.216 8.216 0 0 0 0-16.432zm0 13.549a5.333 5.333 0 1 1 0-10.666 5.333 5.333 0 0 1 0 10.666zm10.155-13.878a1.92 1.92 0 1 1-3.84 0 1.92 1.92 0 0 1 3.84 0z"/></svg>';
+const SVG_WA='<svg width="17" height="17" viewBox="0 0 32 32" fill="currentColor" style="flex-shrink:0;vertical-align:middle"><path d="M16 0C7.163 0 0 7.163 0 16c0 2.822.736 5.478 2.027 7.788L0 32l8.418-2.004A15.938 15.938 0 0 0 16 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.333a13.27 13.27 0 0 1-6.756-1.843l-.484-.287-5.002 1.191 1.234-4.867-.316-.5A13.267 13.267 0 0 1 2.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.27-9.778c-.398-.199-2.354-1.161-2.72-1.294-.365-.133-.631-.199-.897.2-.265.398-1.029 1.294-1.261 1.56-.232.265-.465.298-.863.1-.398-.2-1.682-.62-3.204-1.977-1.184-1.057-1.983-2.362-2.215-2.76-.232-.398-.025-.613.174-.811.179-.178.398-.465.597-.697.2-.232.266-.398.399-.664.133-.265.066-.497-.033-.696-.1-.199-.897-2.162-1.229-2.96-.324-.777-.652-.672-.897-.684l-.764-.013c-.266 0-.697.1-1.062.497-.365.398-1.395 1.362-1.395 3.32s1.428 3.85 1.627 4.116c.2.265 2.81 4.29 6.808 6.018.952.411 1.695.657 2.273.841.955.304 1.824.261 2.511.158.766-.114 2.354-.962 2.686-1.891.333-.93.333-1.727.233-1.892-.1-.164-.365-.265-.763-.464z"/></svg>';
+const CLIENTE_KEY='cb_cliente';
+const DIAS_ABREV=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const DIAS_NOME=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+const PASSOS=['Serviço','Data e hora','Confirmar'];
+
+/* ── Cliente lembrado no aparelho (nome e telefone) ── */
+function clienteSalvo(){ try{ return JSON.parse(localStorage.getItem(CLIENTE_KEY)||'{}')||{}; }catch(e){ return {}; } }
+function lembrarCliente(name,phone){ try{ localStorage.setItem(CLIENTE_KEY,JSON.stringify({name,phone})); }catch(e){} }
+
+function isoDia(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function somarDias(n){ const d=new Date(); d.setDate(d.getDate()+n); return isoDia(d); }
+function estrelas(n,sz){ let o=''; for(let i=1;i<=5;i++) o+='<span class="st'+(i<=Math.round(n)?' on':'')+'"'+(sz?' style="font-size:'+sz+'px"':'')+'>★</span>'; return o; }
+function fmtNota(n){ return Number(n).toFixed(1).replace('.',','); }
+
+/* ── CARREGAR ── */
 async function loadBooking(slug){
   if(!slug){ document.getElementById('app').innerHTML='<div class="loadscreen"><p style="color:var(--red);">Link inválido.</p></div>'; return; }
   try{
-    const [shops]=await Promise.all([
-      fetch(SUPABASE_URL+'/rest/v1/shops?select=*&slug=eq.'+encodeURIComponent(slug),{headers:{'apikey':REST_KEY,'Authorization':'Bearer '+REST_KEY}}).then(r=>r.json())
-    ]);
+    const shops=await dbGet('shops',{'select':'*','slug':'eq.'+slug});
     const shop=(shops&&shops[0])||null;
     if(!shop){ document.getElementById('app').innerHTML='<div class="loadscreen"><p style="color:var(--red);">Barbearia não encontrada.</p><button class="btn btn-g" style="margin-top:14px;" onclick="showLanding()" type="button">← Voltar</button></div>'; return; }
-    const [svcs,scheds]=await Promise.all([
+    const [svcs,scheds,avals]=await Promise.all([
       dbGet('services',{'shop_id':'eq.'+shop.id,'active':'eq.true','order':'sort_order','select':'*'}),
       dbGet('schedules',{'shop_id':'eq.'+shop.id,'order':'day_of_week','select':'*'}),
+      dbGet('avaliacoes',{'shop_id':'eq.'+shop.id,'oculta':'eq.false','order':'criado_em.desc','limit':50,'select':'nota,comentario,nome,criado_em'}).catch(()=>[]),
     ]);
-    S.bShop=shop; S.bSvcs=svcs||[]; S.bScheds=scheds||[]; S.sel=emptysel(); S.lastApptId=null;
+    S.bShop=shop; S.bSvcs=svcs||[]; S.bScheds=scheds||[]; S.bAvals=avals||[];
+    S.sel=emptysel(); S.lastApptId=null; S.remarcar=null;
     favSincronizar(shop);
+    registrarVisita(shop.id);
     document.title=shop.name+' — Agendamento online';
     if(!S.bSvcs.length){ document.getElementById('app').innerHTML='<div class="loadscreen"><p style="color:var(--muted);">Barbearia sem serviços cadastrados.</p></div>'; return; }
     bRender(1);
+    const avaliar=new URLSearchParams(location.search).get('avaliar');
+    if(avaliar) bAvaliar(avaliar);
   }catch(e){
     document.getElementById('app').innerHTML='<div class="loadscreen"><p style="color:var(--red);">Erro ao carregar: '+sanitize(e.message)+'</p><button class="btn btn-g" style="margin-top:14px;" onclick="location.reload()" type="button">Tentar novamente</button></div>';
   }
 }
 
+/* ── VITRINE ── */
+function resumoAvaliacoes(){
+  const l=S.bAvals||[]; if(!l.length) return null;
+  return {media:l.reduce((s,a)=>s+a.nota,0)/l.length,total:l.length};
+}
 function bHeroHTML(){
-  const sh=S.bShop;
+  const sh=S.bShop, r=resumoAvaliacoes(), fav=favTem(sh.slug);
   const items=[];
   if(sh.address) items.push('<div class="bshop-info-item">'+ic('pin',15)+' '+sanitize(sh.address)+'</div>');
-  if(sh.instagram){ const igHandle=sh.instagram.replace(/^@+/,'').trim(); items.push('<div class="bshop-info-item"><svg width="17" height="17" viewBox="0 0 32 32" fill="currentColor" style="flex-shrink:0;vertical-align:middle"><path d="M16 2.882c4.271 0 4.778.016 6.462.093 1.56.071 2.406.332 2.969.55a4.955 4.955 0 0 1 1.837 1.196 4.955 4.955 0 0 1 1.196 1.837c.219.563.48 1.41.55 2.969.078 1.684.094 2.19.094 6.462s-.016 4.778-.094 6.462c-.07 1.56-.331 2.406-.55 2.969a4.955 4.955 0 0 1-1.196 1.837 4.955 4.955 0 0 1-1.837 1.196c-.563.219-1.41.48-2.969.55-1.683.078-2.19.094-6.462.094s-4.778-.016-6.462-.094c-1.56-.07-2.406-.331-2.969-.55a4.955 4.955 0 0 1-1.837-1.196 4.955 4.955 0 0 1-1.196-1.837c-.219-.563-.48-1.41-.55-2.969C2.898 20.778 2.882 20.271 2.882 16s.016-4.778.093-6.462c.071-1.56.332-2.406.55-2.969A4.955 4.955 0 0 1 4.72 4.732a4.955 4.955 0 0 1 1.838-1.197c.562-.218 1.409-.479 2.968-.55C11.222 2.898 11.729 2.882 16 2.882M16 0c-4.344 0-4.888.018-6.592.096-1.7.078-2.86.347-3.878.74a7.835 7.835 0 0 0-2.833 1.845A7.835 7.835 0 0 0 .852 5.514C.458 6.532.19 7.693.112 9.393.033 11.097 0 11.64 0 16s.018 4.903.096 6.607c.078 1.7.347 2.86.74 3.878a7.835 7.835 0 0 0 1.845 2.833 7.835 7.835 0 0 0 2.833 1.845c1.018.393 2.178.662 3.878.74C11.097 31.982 11.64 32 16 32s4.903-.018 6.607-.096c1.7-.078 2.86-.347 3.878-.74a7.835 7.835 0 0 0 2.833-1.845 7.835 7.835 0 0 0 1.845-2.833c.393-1.018.662-2.178.74-3.878C31.982 20.903 32 20.36 32 16s-.018-4.903-.096-6.607c-.078-1.7-.347-2.86-.74-3.878a7.835 7.835 0 0 0-1.845-2.833A7.835 7.835 0 0 0 26.486.852C25.468.458 24.307.19 22.607.112 20.903.033 20.36 0 16 0zm0 7.784a8.216 8.216 0 1 0 0 16.432 8.216 8.216 0 0 0 0-16.432zm0 13.549a5.333 5.333 0 1 1 0-10.666 5.333 5.333 0 0 1 0 10.666zm10.155-13.878a1.92 1.92 0 1 1-3.84 0 1.92 1.92 0 0 1 3.84 0z"/></svg> <a href="https://www.instagram.com/'+igHandle+'" target="_blank" rel="noopener">@'+igHandle+'</a></div>'); }
-  if(sh.whatsapp) items.push('<div class="bshop-info-item"><svg width="17" height="17" viewBox="0 0 32 32" fill="currentColor" style="flex-shrink:0;vertical-align:middle"><path d="M16 0C7.163 0 0 7.163 0 16c0 2.822.736 5.478 2.027 7.788L0 32l8.418-2.004A15.938 15.938 0 0 0 16 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.333a13.27 13.27 0 0 1-6.756-1.843l-.484-.287-5.002 1.191 1.234-4.867-.316-.5A13.267 13.267 0 0 1 2.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.27-9.778c-.398-.199-2.354-1.161-2.72-1.294-.365-.133-.631-.199-.897.2-.265.398-1.029 1.294-1.261 1.56-.232.265-.465.298-.863.1-.398-.2-1.682-.62-3.204-1.977-1.184-1.057-1.983-2.362-2.215-2.76-.232-.398-.025-.613.174-.811.179-.178.398-.465.597-.697.2-.232.266-.398.399-.664.133-.265.066-.497-.033-.696-.1-.199-.897-2.162-1.229-2.96-.324-.777-.652-.672-.897-.684l-.764-.013c-.266 0-.697.1-1.062.497-.365.398-1.395 1.362-1.395 3.32s1.428 3.85 1.627 4.116c.2.265 2.81 4.29 6.808 6.018.952.411 1.695.657 2.273.841.955.304 1.824.261 2.511.158.766-.114 2.354-.962 2.686-1.891.333-.93.333-1.727.233-1.892-.1-.164-.365-.265-.763-.464z"/></svg> <a href="https://wa.me/'+fmtWA(sh.whatsapp)+'" target="_blank">'+sanitize(sh.whatsapp)+'</a></div>');
+  if(sh.instagram){ const h=sh.instagram.replace(/^@+/,'').trim(); items.push('<div class="bshop-info-item">'+SVG_IG+' <a href="https://www.instagram.com/'+encodeURIComponent(h)+'" target="_blank" rel="noopener">@'+sanitize(h)+'</a></div>'); }
+  if(sh.whatsapp) items.push('<div class="bshop-info-item">'+SVG_WA+' <a href="https://wa.me/'+fmtWA(sh.whatsapp)+'" target="_blank" rel="noopener">'+sanitize(sh.whatsapp)+'</a></div>');
+  const capa=sh.capa_url?' style="background-image:linear-gradient(180deg,rgba(10,22,16,.35) 0%,rgba(10,22,16,.92) 78%,var(--bg2) 100%),url(\''+encodeURI(sh.capa_url)+'\')"':'';
+  const gal=(Array.isArray(sh.galeria)?sh.galeria:[]).filter(Boolean);
   return '<div class="stripe"></div>'
-    +'<header class="bhero"><div class="bhero-inner">'
-    +'<div class="b-icon" style="width:60px;height:60px;"><img src="'+LOGO_B64+'" style="width:60px;height:60px;object-fit:contain;" alt="Central Barber"></div>'
+    +'<header class="bhero'+(sh.capa_url?' tem-capa':'')+'"'+capa+'><div class="bhero-inner">'
+    +(sh.capa_url?'':'<div class="b-icon" style="width:60px;height:60px;"><img src="'+LOGO_B64+'" style="width:60px;height:60px;object-fit:contain;" alt="Central Barber"></div>')
     +'<h1 class="bshop-name">'+sanitize(sh.name)+'</h1>'
     +'<p class="bshop-sub">BARBEARIA</p>'
     +(sh.barber_name?'<p class="bshop-barber">com '+sanitize(sh.barber_name)+'</p>':'')
+    +(r?'<button class="bshop-nota" type="button" onclick="bIrPara(\'vt-aval\')">'+estrelas(r.media,14)+' <b>'+fmtNota(r.media)+'</b> · '+r.total+' avaliaç'+(r.total>1?'ões':'ão')+'</button>':'')
     +(items.length?'<div class="bshop-info">'+items.join('')+'</div>':'')
     +'<div class="bshop-acoes">'
-      +'<button id="fav-btn" class="bshop-acao'+(favTem(sh.slug)?' on':'')+'" type="button" aria-pressed="'+(favTem(sh.slug)?'true':'false')+'" onclick="favAlternar()">'+ic('heart',15)+(favTem(sh.slug)?' Salva':' Salvar')+'</button>'
+      +'<button id="fav-btn" class="bshop-acao'+(fav?' on':'')+'" type="button" aria-pressed="'+fav+'" onclick="favAlternar()">'+ic('heart',15)+(fav?' Salva':' Salvar')+'</button>'
       +'<button class="bshop-acao" type="button" onclick="compartilhar(S.bShop)">'+ic('share',15)+' Compartilhar</button>'
     +'</div>'
-    +'</div><div style="text-align:center;padding:10px 0 4px;"><button onclick="showLanding()" type="button" style="background:none;border:none;color:rgba(255,255,255,.35);font-size:12.5px;cursor:pointer;touch-action:manipulation;padding:6px 12px;">&larr; Voltar ao in&iacute;cio</button></div></header>';
+    +'</div>'
+    +(gal.length?'<div class="vt-gal">'+gal.map((u,i)=>'<button type="button" class="vt-foto" onclick="bVerFoto('+i+')"><img src="'+encodeURI(u)+'" alt="Foto '+(i+1)+'" loading="lazy"></button>').join('')+'</div>':'')
+    +'<div style="text-align:center;padding:6px 0 4px;"><button onclick="showLanding()" type="button" class="bhome">&larr; Voltar ao in&iacute;cio</button></div></header>';
 }
+function bVerFoto(i){
+  const g=S.bShop.galeria||[]; if(!g[i]) return;
+  showModal('<img src="'+encodeURI(g[i])+'" alt="Foto" style="width:100%;border-radius:12px;display:block;">'
+    +'<div class="modal-footer">'+(g.length>1?'<button class="btn btn-g" type="button" onclick="bVerFoto('+((i+g.length-1)%g.length)+')">‹</button><button class="btn btn-g" type="button" onclick="bVerFoto('+((i+1)%g.length)+')">›</button>':'')
+    +'<button class="btn btn-p" type="button" onclick="closeModal()">Fechar</button></div>');
+}
+function horarioDoDia(dow){
+  const sh=S.bShop, sc=S.bScheds.find(s=>s.day_of_week===dow);
+  const fechados=(sh.closed_days||'').split(',').filter(Boolean).map(Number);
+  const aberto=sc?sc.is_open:!fechados.includes(dow);
+  return {aberto,abre:(sc&&sc.open_time)||sh.open_time||'09:00',fecha:(sc&&sc.close_time)||sh.close_time||'19:00',
+          almocoIni:(sc&&sc.lunch_start)||sh.lunch_start,almocoFim:(sc&&sc.lunch_end)||sh.lunch_end};
+}
+function bInfoHTML(){
+  const sh=S.bShop, hoje=new Date().getDay();
+  let html='';
+  if(sh.sobre) html+='<section class="vt-sec"><h3>'+ic('scissors',15)+' Sobre</h3><p class="vt-sobre">'+sanitize(sh.sobre).replace(/\n/g,'<br>')+'</p></section>';
+  html+='<section class="vt-sec"><h3>'+ic('clock',15)+' Horário de funcionamento</h3><div class="vt-horas">'
+    +[1,2,3,4,5,6,0].map(d=>{ const h=horarioDoDia(d);
+      return '<div class="'+(d===hoje?'hoje':'')+'"><span>'+DIAS_NOME[d]+'</span><span class="mono">'+(h.aberto?h.abre+' – '+h.fecha:'Fechado')+'</span></div>'; }).join('')
+    +'</div></section>';
+  if(sh.latitude!=null&&sh.longitude!=null){
+    const la=+sh.latitude, lo=+sh.longitude, d=0.004;
+    const emb='https://www.openstreetmap.org/export/embed.html?bbox='+(lo-d)+'%2C'+(la-d)+'%2C'+(lo+d)+'%2C'+(la+d)+'&layer=mapnik&marker='+la+'%2C'+lo;
+    html+='<section class="vt-sec"><h3>'+ic('pin',15)+' Como chegar</h3>'
+      +'<iframe class="vt-mapa" src="'+emb+'" loading="lazy" title="Mapa da barbearia"></iframe>'
+      +'<a class="btn btn-g btn-block" style="margin-top:10px;" href="https://www.google.com/maps/dir/?api=1&destination='+la+','+lo+'" target="_blank" rel="noopener">'+ic('nav',15)+' Traçar rota</a></section>';
+  }
+  const l=S.bAvals||[];
+  if(l.length){
+    const r=resumoAvaliacoes();
+    html+='<section class="vt-sec" id="vt-aval"><h3>'+ic('star',15)+' Avaliações</h3>'
+      +'<div class="vt-nota"><b>'+fmtNota(r.media)+'</b><div>'+estrelas(r.media,18)+'<small>'+r.total+' avaliaç'+(r.total>1?'ões':'ão')+'</small></div></div>'
+      +l.filter(a=>a.comentario).slice(0,10).map(a=>'<div class="vt-com"><div>'+estrelas(a.nota,12)+' <b>'+sanitize(a.nome||'Cliente')+'</b> <small>'+fDate(a.criado_em.slice(0,10)).split(' ')[0]+'</small></div><p>'+sanitize(a.comentario)+'</p></div>').join('')
+      +'</section>';
+  }
+  return html;
+}
+function bIrPara(id){ const el=$i(id); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); }
+
+/* ── ESTRUTURA DA PÁGINA ── */
 function bBar(cur){
-  return '<div class="steps-bar">'+['Serviço','Data','Horário','Dados','Confirmar'].map((_,i)=>{
-    const n=i+1, c=n===cur?'sdot on':n<cur?'sdot done':'sdot', l=n<5?'<div class="sline '+(n<cur?'done':'')+'"></div>':'';
-    return '<div class="sdot-wrap"><div class="'+c+'">'+n+'</div>'+l+'</div>';
+  return '<div class="steps-bar">'+PASSOS.map((nome,i)=>{
+    const n=i+1, c=n===cur?'sdot on':n<cur?'sdot done':'sdot', l=n<PASSOS.length?'<div class="sline '+(n<cur?'done':'')+'"></div>':'';
+    return '<div class="sdot-wrap"><div class="sdot-col"><div class="'+c+'">'+(n<cur?'✓':n)+'</div><span class="sdot-lbl">'+nome+'</span></div>'+l+'</div>';
   }).join('')+'</div>';
 }
 function bRender(step){
   clearOverlays();
-  document.getElementById('app').innerHTML='<div class="bwrap">'+bHeroHTML()+'<div id="bbar">'+bBar(step)+'</div><main class="bmain"><div id="bc"></div></main><div style="padding:8px 24px 28px;text-align:center;"><button onclick=\"bMyAppts()\" type=\"button\" style=\"background:none;border:none;color:var(--muted);font-size:13.5px;cursor:pointer;text-decoration:underline;padding:8px;touch-action:manipulation;\">&#9679; Ver meus agendamentos</button><div style=\"margin-top:6px;font-size:11px;color:var(--subtle);">Central Barber</div></div></div>';
-  bStep(step);
-}
-function bGoTo(step){ const bb=$i('bbar');if(bb)bb.innerHTML=bBar(step); bStep(step); window.scrollTo({top:0,behavior:'smooth'}); }
-function bStep(step){ const c=$i('bc');if(!c)return; if(step===1)b1(c);else if(step===2)b2(c);else if(step===3)b3(c);else if(step===4)b4(c);else b5(c); }
-
-function b1(c){
-  c.innerHTML='<h2 class="btitle">Escolha o serviço</h2><p class="bhint">Toque em um serviço para continuar.</p><div id="bsl"></div>'
-    +'<div style="margin-top:20px;padding-top:20px;border-top:1.5px solid var(--line);">'
-    +'<button onclick="bMyAppts()" type="button" style="width:100%;padding:14px 16px;border-radius:10px;border:1.5px solid var(--gold);background:transparent;color:var(--gold);font-family:Raleway,sans-serif;font-weight:700;font-size:14.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;touch-action:manipulation;">'
-    +ic('phone',15)+' Ver meus agendamentos</button>'
+  document.getElementById('app').innerHTML='<div class="bwrap">'+bHeroHTML()
+    +'<div id="bbar">'+bBar(step)+'</div><main class="bmain"><div id="bc"></div></main>'
+    +'<div class="bmain vt-info">'+bInfoHTML()+'</div>'
+    +'<div class="bfoot"><button onclick="bMyAppts()" type="button" class="bfoot-link">'+ic('calendar',14)+' Ver meus agendamentos</button><div class="bfoot-marca">Central Barber</div></div>'
+    +'<button id="b-fixo" class="b-fixo" type="button" onclick="bIrPara(\'bbar\')">'+ic('calendar',16)+' Agendar horário</button>'
     +'</div>';
+  bStep(step);
+  bObservarFixo();
+}
+/* Botão fixo "Agendar horário" aparece quando o agendamento sai da tela. */
+function bObservarFixo(){
+  const alvo=$i('bbar'), bt=$i('b-fixo'); if(!alvo||!bt||!('IntersectionObserver' in window)) return;
+  const io=new IntersectionObserver(es=>{ const e=es[0]; bt.classList.toggle('show',!e.isIntersecting&&e.boundingClientRect.top<0); });
+  io.observe(alvo);
+}
+function bGoTo(step){
+  const bb=$i('bbar'); if(bb){ bb.style.display=''; bb.innerHTML=bBar(step); }
+  bStep(step); bIrPara('bbar');
+}
+function bStep(step){ const c=$i('bc'); if(!c) return; if(step===1) b1(c); else if(step===2) b2(c); else b3(c); }
+function bRestoreBooking(){ S.remarcar=null; S.sel=emptysel(); bGoTo(1); }
+
+/* ── PASSO 1: SERVIÇO ── */
+function b1(c){
+  c.innerHTML='<h2 class="btitle">Escolha o serviço</h2><p class="bhint">Toque em um serviço para continuar.</p><div id="bsl"></div>';
   const list=$i('bsl');
   S.bSvcs.forEach(sv=>{
     const btn=document.createElement('button'); btn.className='svc-card'; btn.type='button';
     btn.innerHTML='<div><p class="scname">'+sanitize(sv.name)+'</p><p class="scmeta">'+sv.duration+' min</p></div><div class="scprice">'+fPrice(sv.price)+'</div>';
-    btn.onclick=()=>{S.sel.svcId=sv.id;S.sel.svc=sv;S.sel.date=null;S.sel.time=null;bGoTo(2);};
+    btn.onclick=()=>{ S.sel.svcId=sv.id; S.sel.svc=sv; S.sel.time=null; bGoTo(2); };
     list.appendChild(btn);
   });
 }
+
+/* ── PASSO 2: DATA E HORA (também usado para remarcar) ── */
 function b2(c){
-  const sh=S.bShop;
-  const closed=(sh.closed_days||'0,1').split(',').filter(Boolean).map(Number);
-  const dayNames=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
-  const info=closed.length?closed.map(d=>dayNames[d]).join(', '):'--';
-  const minD=today(), maxD=(()=>{const d=new Date();d.setDate(d.getDate()+60);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());})();
-  c.innerHTML='<button class="bback" onclick="bGoTo(1)" type="button">← Trocar serviço</button><h2 class="btitle">Escolha a data</h2><p class="bhint">Fechado: '+sanitize(info)+'.</p><div class="fld"><input type="date" id="b-date" min="'+minD+'" max="'+maxD+'" value="'+(S.sel.date||'')+'"></div><p id="bclosed" class="ferr" style="display:none;">Fechado nesse dia. Escolha outra data.</p>';
-  $i('b-date').onchange=()=>{
-    const val=$i('b-date').value; if(!val) return;
-    const dow=new Date(val+'T00:00:00').getDay();
-    const sched=S.bScheds.find(s=>s.day_of_week===dow);
-    const isOpen=sched?sched.is_open:!closed.includes(dow);
-    if(!isOpen){$i('bclosed').style.display='block';return;}
-    $i('bclosed').style.display='none'; S.sel.date=val; S.sel.time=null; bGoTo(3);
-  };
+  const rem=S.remarcar, sv=rem?{name:rem.service_name,duration:rem.duration||30}:S.sel.svc;
+  if(!sv){ bGoTo(1); return; }
+  const dias=[]; for(let i=0;i<21;i++){ const ds=somarDias(i); const dow=new Date(ds+'T00:00:00').getDay(); dias.push({ds,dow,aberto:horarioDoDia(dow).aberto}); }
+  if(!S.sel.date){ const p=dias.find(d=>d.aberto); S.sel.date=p?p.ds:today(); }
+  c.innerHTML=(rem
+      ?'<button class="bback" onclick="bMyAppts()" type="button">← Voltar</button><h2 class="btitle">Remarcar horário</h2><p class="bhint">'+sanitize(sv.name)+' · hoje marcado para '+fDate(rem.date)+' às '+sanitize(rem.time)+'</p>'
+      :'<button class="bback" onclick="bGoTo(1)" type="button">← Trocar serviço</button><h2 class="btitle">Escolha dia e horário</h2><p class="bhint">'+sanitize(sv.name)+' · '+sv.duration+' min · '+fPrice(sv.price)+'</p>')
+    +'<div class="dstrip" id="dstrip">'+dias.map((d,i)=>{
+      const lbl=i===0?'Hoje':i===1?'Amanhã':DIAS_ABREV[d.dow];
+      return '<button type="button" class="dchip'+(d.ds===S.sel.date?' on':'')+(d.aberto?'':' off')+'" data-ds="'+d.ds+'" '+(d.aberto?'onclick="bEscolherDia(\''+d.ds+'\')"':'disabled')+'><small>'+lbl+'</small><b>'+d.ds.slice(8,10)+'</b><small>'+(d.aberto?d.ds.slice(5,7)+'/'+d.ds.slice(2,4):'fechado')+'</small></button>';
+    }).join('')+'</div>'
+    +'<div class="d-outra"><label>'+ic('calendar',14)+' Outra data</label><input type="date" id="b-date" min="'+today()+'" max="'+somarDias(60)+'" value="'+S.sel.date+'" onchange="if(this.value)bEscolherDia(this.value)"></div>'
+    +'<div id="bsl"></div>';
+  const on=c.querySelector('.dchip.on'); if(on) on.scrollIntoView({inline:'center',block:'nearest'});
+  bCarregarHorarios();
 }
-async function b3(c){
-  const sv=S.sel.svc, sh=S.bShop;
-  c.innerHTML='<button class="bback" onclick="bGoTo(2)" type="button">← Trocar data</button><h2 class="btitle">Escolha o horário</h2><p class="bhint">'+fDate(S.sel.date)+' · '+sanitize(sv.name)+' ('+sv.duration+' min)</p><div id="bsl"><div class="mini-load"><div class="spinner"></div></div></div>';
+function bEscolherDia(ds){
+  S.sel.date=ds; S.sel.time=null;
+  document.querySelectorAll('.dchip').forEach(b=>b.classList.toggle('on',b.dataset.ds===ds));
+  const inp=$i('b-date'); if(inp) inp.value=ds;
+  bCarregarHorarios();
+}
+/* Horários livres de um dia para uma duração. */
+async function calcularHorarios(ds,dur){
+  const sh=S.bShop, dow=new Date(ds+'T00:00:00').getDay(), h=horarioDoDia(dow);
+  if(!h.aberto) return {fechado:true,slots:[]};
+  const [appts,blocks]=await Promise.all([
+    dbGet('public_busy_slots',{'shop_id':'eq.'+sh.id,'date':'eq.'+ds,'select':'time,duration'}),
+    dbGet('blocked_slots',{'shop_id':'eq.'+sh.id,'date':'eq.'+ds,'select':'time'}),
+  ]);
+  if((blocks||[]).some(b=>b.time===null)) return {fechado:true,slots:[]};
+  const openM=toMin(h.abre), closeM=toMin(h.fecha), lsM=h.almocoIni?toMin(h.almocoIni):-1, leM=h.almocoFim?toMin(h.almocoFim):-1;
+  const interval=sh.slot_interval||30, isToday=ds===today();
+  const nowM=new Date().getHours()*60+new Date().getMinutes()+15;
+  const blockedSet=new Set((blocks||[]).map(b=>b.time).filter(Boolean));
+  const slots=[];
+  for(let t=openM;t+dur<=closeM;t+=interval){
+    if(lsM>=0&&t<leM&&t+dur>lsM) continue;
+    if(isToday&&t<=nowM) continue;
+    if(blockedSet.has(fromMin(t))) continue;
+    const busy=(appts||[]).some(a=>{ const as=toMin(a.time), ae=as+a.duration; return t<ae&&(t+dur)>as; });
+    if(!busy) slots.push(fromMin(t));
+  }
+  return {fechado:false,slots};
+}
+async function bCarregarHorarios(){
+  const wrap=$i('bsl'); if(!wrap) return;
+  const ds=S.sel.date, dur=S.remarcar?(S.remarcar.duration||30):S.sel.svc.duration;
+  wrap.innerHTML='<div class="mini-load"><div class="spinner"></div></div>';
   try{
-    const dow=new Date(S.sel.date+'T00:00:00').getDay();
-    const sched=S.bScheds.find(s=>s.day_of_week===dow);
-    const openM=toMin(sched?sched.open_time:sh.open_time||'09:00');
-    const closeM=toMin(sched?sched.close_time:sh.close_time||'19:00');
-    const lsM=toMin(sched?sched.lunch_start:sh.lunch_start||'12:00');
-    const leM=toMin(sched?sched.lunch_end:sh.lunch_end||'13:30');
-    const interval=sh.slot_interval||30;
-    const isToday=S.sel.date===today();
-    const nowM=new Date().getHours()*60+new Date().getMinutes()+15;
-    const [appts,blocks]=await Promise.all([
-      dbGet('public_busy_slots',{'shop_id':'eq.'+sh.id,'date':'eq.'+S.sel.date,'select':'time,duration'}),
-      dbGet('blocked_slots',{'shop_id':'eq.'+sh.id,'date':'eq.'+S.sel.date,'select':'time'}),
-    ]);
-    const wrap=$i('bsl'); if(!wrap) return;
-    const fullBlock=(blocks||[]).some(b=>b.time===null);
-    if(fullBlock){wrap.innerHTML='<div class="empty">Sem atendimento nesse dia.<br><button class="btn btn-g" style="margin-top:12px;" onclick="bGoTo(2)" type="button">Escolher outra data</button></div>';return;}
-    const blockedSet=new Set((blocks||[]).map(b=>b.time).filter(Boolean));
-    const slots=[];
-    for(let t=openM;t+sv.duration<=closeM;t+=interval){
-      if(t<leM&&t+sv.duration>lsM) continue;
-      if(isToday&&t<=nowM) continue;
-      if(blockedSet.has(fromMin(t))) continue;
-      const busy=(appts||[]).some(a=>{const as=toMin(a.time),ae=as+a.duration;return t<ae&&(t+sv.duration)>as;});
-      if(!busy) slots.push(fromMin(t));
+    const r=await calcularHorarios(ds,dur);
+    if(S.sel.date!==ds||!$i('bsl')) return;
+    if(!r.slots.length){
+      wrap.innerHTML='<div class="empty">'+(r.fechado?'Sem atendimento em '+fDate(ds)+'.':'Todos os horários de '+fDate(ds)+' estão ocupados.')
+        +(r.fechado||S.remarcar?'':'<br><button class="btn btn-p btn-sm" style="margin-top:12px;" onclick="bListaEspera()" type="button">'+ic('bell',14)+' Entrar na lista de espera</button><div class="fhint">Avisamos pelo WhatsApp se um horário vagar.</div>')
+        +'</div>';
+      return;
     }
-    if(!slots.length){wrap.innerHTML='<div class="empty">Nenhum horário disponível nesse dia.<br><button class="btn btn-g" style="margin-top:12px;" onclick="bGoTo(2)" type="button">Escolher outra data</button></div>';return;}
-    const grid=document.createElement('div'); grid.className='slots-grid';
-    slots.forEach(t=>{
-      const btn=document.createElement('button'); btn.className='slot-btn mono'; btn.textContent=t; btn.type='button';
-      btn.onclick=()=>{S.sel.time=t;bGoTo(4);}; grid.appendChild(btn);
-    });
-    wrap.innerHTML=''; wrap.appendChild(grid);
+    const manha=r.slots.filter(t=>toMin(t)<720), tarde=r.slots.filter(t=>toMin(t)>=720&&toMin(t)<1080), noite=r.slots.filter(t=>toMin(t)>=1080);
+    const grupo=(nome,l)=>l.length?'<p class="slot-grupo">'+nome+'</p><div class="slots-grid">'+l.map(t=>'<button class="slot-btn mono" type="button" onclick="bEscolherHora(\''+t+'\')">'+t+'</button>').join('')+'</div>':'';
+    wrap.innerHTML=grupo('Manhã',manha)+grupo('Tarde',tarde)+grupo('Noite',noite);
   }catch(e){
-    const wrap=$i('bsl'); if(wrap) wrap.innerHTML='<div class="empty">'+ic('alert',15)+' Erro ao carregar horários: '+sanitize(e.message)+'<br><button class="btn btn-g" style="margin-top:12px;" onclick="bGoTo(2)" type="button">Voltar</button></div>';
+    wrap.innerHTML='<div class="empty">'+ic('alert',15)+' Erro ao carregar horários: '+sanitize(e.message)+'<br><button class="btn btn-g btn-sm" style="margin-top:12px;" onclick="bCarregarHorarios()" type="button">Tentar de novo</button></div>';
   }
 }
-function b4(c){
-  c.innerHTML='<button class="bback" onclick="bGoTo(3)" type="button">← Trocar horário</button><h2 class="btitle">Seus dados</h2><p class="bhint">Para confirmarmos seu horário.</p>'
-    +'<div class="fld"><label>Nome completo *</label><input id="b-name" type="text" placeholder="Seu nome completo" value="'+sanitize(S.sel.name)+'" autocomplete="name"></div>'
-    +'<div class="fld"><label>Telefone / WhatsApp *</label><input id="b-phone" type="tel" placeholder="(37) 99999-9999" value="'+sanitize(S.sel.phone)+'" autocomplete="tel"></div>'
-    +'<p id="b4err" class="ferr" style="min-height:18px;margin-bottom:10px;"></p>'
-    +'<button class="btn btn-p btn-block" onclick="b4next()" type="button">Revisar agendamento</button>';
+function bEscolherHora(t){
+  S.sel.time=t;
+  if(S.remarcar) return bConfirmarRemarcar();
+  bGoTo(3);
 }
-function b4next(){
-  const name=($i('b-name').value||'').trim(), phone=($i('b-phone').value||'').trim(), err=$i('b4err');
-  err.textContent='';
-  if(name.length<2){err.textContent='Digite seu nome completo.';return;}
-  if(phone.replace(/\D/g,'').length<10){err.textContent='Telefone inválido (mínimo 10 dígitos).';return;}
-  S.sel.name=name; S.sel.phone=phone; bGoTo(5);
-}
-function b5(c){
-  const sv=S.sel.svc;
-  c.innerHTML='<button class="bback" onclick="bGoTo(4)" type="button">← Editar dados</button><h2 class="btitle">Confirme</h2>'
-    +'<div class="sum-card">'
-    +'<div class="sum-row"><span>Serviço</span><span>'+sanitize(sv.name)+'</span></div>'
-    +'<div class="sum-row"><span>Data</span><span>'+fDate(S.sel.date)+'</span></div>'
-    +'<div class="sum-row"><span>Horário</span><span class="mono">'+S.sel.time+'</span></div>'
-    +'<div class="sum-row"><span>Duração</span><span class="mono">'+sv.duration+' min</span></div>'
-    +'<div class="sum-row"><span>Valor</span><span class="mono">'+fPrice(sv.price)+'</span></div>'
-    +'<div class="sum-row"><span>Nome</span><span>'+sanitize(S.sel.name)+'</span></div>'
-    +'<div class="sum-row"><span>Telefone</span><span>'+sanitize(S.sel.phone)+'</span></div>'
+
+/* ── PASSO 3: CONFIRMAR (com nome e telefone lembrados) ── */
+function b3(c){
+  const sv=S.sel.svc; if(!sv||!S.sel.date||!S.sel.time){ bGoTo(1); return; }
+  const cli=clienteSalvo();
+  if(!S.sel.name&&cli.name) S.sel.name=cli.name;
+  if(!S.sel.phone&&cli.phone) S.sel.phone=cli.phone;
+  c.innerHTML='<button class="bback" onclick="bGoTo(2)" type="button">← Trocar horário</button><h2 class="btitle">Confirme seu horário</h2>'
+    +'<div class="sum-card sum-destaque">'
+      +'<div class="sum-big"><span class="mono">'+S.sel.time+'</span><small>'+fDate(S.sel.date)+'</small></div>'
+      +'<div class="sum-row"><span>Serviço</span><span>'+sanitize(sv.name)+'</span></div>'
+      +'<div class="sum-row"><span>Duração</span><span class="mono">'+sv.duration+' min</span></div>'
+      +'<div class="sum-row"><span>Valor</span><span class="mono">'+fPrice(sv.price)+'</span></div>'
     +'</div>'
-    +'<p id="b5err" class="ferr" style="margin:10px 0;min-height:18px;"></p>'
+    +(cli.name?'<p class="fhint" style="margin:12px 0 2px;">'+ic('check',13)+' Usando seus dados salvos neste aparelho.</p>':'')
+    +'<div class="fld" style="margin-top:12px;"><label>Seu nome *</label><input id="b-name" type="text" placeholder="Nome e sobrenome" value="'+sanitize(S.sel.name)+'" autocomplete="name"></div>'
+    +'<div class="fld"><label>Telefone / WhatsApp *</label><input id="b-phone" type="tel" placeholder="(37) 99999-9999" value="'+sanitize(S.sel.phone)+'" autocomplete="tel"></div>'
+    +'<p id="b5err" class="ferr" style="margin:4px 0 10px;min-height:18px;"></p>'
     +'<button class="btn btn-p btn-block" id="b5btn" onclick="bConfirm()" type="button">Confirmar agendamento</button>';
 }
 async function bConfirm(){
   const btn=$i('b5btn'), err=$i('b5err');
-  btn.disabled=true; btn.textContent='Confirmando…'; err.textContent='';
+  const name=($i('b-name').value||'').trim(), phone=($i('b-phone').value||'').trim();
+  err.textContent='';
+  if(name.length<2){ err.textContent='Digite seu nome.'; return; }
+  if(phone.replace(/\D/g,'').length<10){ err.textContent='Telefone inválido (com DDD, mínimo 10 dígitos).'; return; }
+  S.sel.name=name; S.sel.phone=phone;
+  btn.disabled=true; btn.textContent='Confirmando…';
   try{
     const sh=S.bShop, sv=S.sel.svc;
-    /* Toda a validação (serviço, data, bloqueio, sobreposição) acontece no banco.
-       Isso elimina a corrida entre dois clientes no mesmo horário. */
+    /* Toda a validação (serviço, data, bloqueio, sobreposição) acontece no banco. */
     const r=await _db('POST','rpc/criar_agendamento',{},{
-      p_shop:sh.id, p_service:sv.id, p_date:S.sel.date,
-      p_time:S.sel.time, p_name:S.sel.name, p_phone:S.sel.phone
+      p_shop:sh.id, p_service:sv.id, p_date:S.sel.date, p_time:S.sel.time, p_name:name, p_phone:phone
     });
     const row=Array.isArray(r)?r[0]:r;
     if(!row||!row.id) throw new Error('Resposta inesperada do servidor.');
-    S.lastApptId=row.id;
-    S.maPhone=S.sel.phone;
+    S.lastApptId=row.id; S.maPhone=phone;
+    lembrarCliente(name,phone);
     bTicket(row.ticket_number);
   }catch(e){
     const m=String(e.message||'');
-    const amigavel=/ocupado/i.test(m)?'Horário ocupado. Escolha outro.'
+    err.textContent=/ocupado/i.test(m)?'Esse horário acabou de ser ocupado. Escolha outro.'
       :/bloqueado/i.test(m)?'Horário bloqueado. Escolha outro.'
       :/indisponivel|indisponível/i.test(m)?'Serviço indisponível. Recarregue a página.'
       :/periodo|período/i.test(m)?'Data fora do período permitido.'
-      :'Erro ao confirmar: '+sanitize(m);
-    err.textContent=amigavel;
+      :'Erro ao confirmar: '+m;
     btn.disabled=false; btn.textContent='Confirmar agendamento';
-    if(/ocupado|bloqueado/i.test(m)) setTimeout(()=>bGoTo(3),1600);
+    if(/ocupado|bloqueado/i.test(m)) setTimeout(()=>bGoTo(2),1600);
   }
 }
-function bTicket(ticket){
-  const sv=S.sel.svc, sh=S.bShop;
+function bTicket(ticket,titulo){
+  const sv=S.sel.svc||{name:S.remarcar&&S.remarcar.service_name,price:S.remarcar&&S.remarcar.price}, sh=S.bShop;
   const bb=$i('bbar'); if(bb) bb.style.display='none';
   const c=$i('bc'); if(!c) return;
-  const waMsg='Olá! Acabei de agendar um horário.\n\nNome: '+S.sel.name+'\nServiço: '+sv.name+'\nData: '+fDate(S.sel.date)+'\nHorário: '+S.sel.time+'\nValor: '+fPrice(sv.price)+'\n\nAguardo confirmação.';
+  const waMsg=(titulo?'Olá! Remarquei meu horário.':'Olá! Acabei de agendar um horário.')+'\n\nNome: '+S.sel.name+'\nServiço: '+sv.name+'\nData: '+fDate(S.sel.date)+'\nHorário: '+S.sel.time+'\nSenha: '+ticket;
   const waLink=sh.whatsapp?'https://wa.me/'+fmtWA(sh.whatsapp)+'?text='+encodeURIComponent(waMsg):null;
   c.innerHTML='<div style="margin-top:14px;">'
     +'<div class="ticket">'
-    +'<div class="ticket-m"><div class="tsuccess">'+ic('check',15)+' Confirmado</div><h3>'+sanitize(sv.name)+'</h3>'
+    +'<div class="ticket-m"><div class="tsuccess">'+ic('check',15)+' '+(titulo||'Confirmado')+'</div><h3>'+sanitize(sv.name)+'</h3>'
     +'<div class="sum-card" style="border:none;padding:0;">'
     +'<div class="sum-row"><span>Data</span><span>'+fDate(S.sel.date)+'</span></div>'
     +'<div class="sum-row"><span>Horário</span><span>'+S.sel.time+'</span></div>'
     +'<div class="sum-row"><span>Nome</span><span>'+sanitize(S.sel.name)+'</span></div>'
-    +'<div class="sum-row"><span>Valor</span><span>'+fPrice(sv.price)+'</span></div>'
+    +(sv.price!=null?'<div class="sum-row"><span>Valor</span><span>'+fPrice(sv.price)+'</span></div>':'')
     +'</div></div>'
     +'<div class="ticket-s"><div style="position:absolute;left:0;top:8px;bottom:8px;width:0;border-left:2px dashed rgba(242,233,214,.3);"></div><div class="tnl">SENHA</div><div class="tnum mono">'+sanitize(ticket)+'</div></div>'
     +'</div>'
     +'<div class="ticket-actions">'
-    +(waLink?'<a href="'+waLink+'" target="_blank" class="btn btn-wa btn-block"><svg width="17" height="17" viewBox="0 0 32 32" fill="currentColor" style="flex-shrink:0;vertical-align:middle"><path d="M16 0C7.163 0 0 7.163 0 16c0 2.822.736 5.478 2.027 7.788L0 32l8.418-2.004A15.938 15.938 0 0 0 16 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.333a13.27 13.27 0 0 1-6.756-1.843l-.484-.287-5.002 1.191 1.234-4.867-.316-.5A13.267 13.267 0 0 1 2.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.27-9.778c-.398-.199-2.354-1.161-2.72-1.294-.365-.133-.631-.199-.897.2-.265.398-1.029 1.294-1.261 1.56-.232.265-.465.298-.863.1-.398-.2-1.682-.62-3.204-1.977-1.184-1.057-1.983-2.362-2.215-2.76-.232-.398-.025-.613.174-.811.179-.178.398-.465.597-.697.2-.232.266-.398.399-.664.133-.265.066-.497-.033-.696-.1-.199-.897-2.162-1.229-2.96-.324-.777-.652-.672-.897-.684l-.764-.013c-.266 0-.697.1-1.062.497-.365.398-1.395 1.362-1.395 3.32s1.428 3.85 1.627 4.116c.2.265 2.81 4.29 6.808 6.018.952.411 1.695.657 2.273.841.955.304 1.824.261 2.511.158.766-.114 2.354-.962 2.686-1.891.333-.93.333-1.727.233-1.892-.1-.164-.365-.265-.763-.464z"/></svg> Confirmar no WhatsApp</a>':'')
-    +'<button class="btn btn-r btn-block" onclick="cancelBooking()" type="button">Cancelar agendamento</button>'
-    +'<button class="btn btn-g btn-block" onclick="S.sel=emptysel();S.lastApptId=null;const bb=$i(\'bbar\');if(bb){bb.style.display=\'\';bb.innerHTML=bBar(1);}bStep(1);" type="button">Fazer outro agendamento</button>'
+    +(waLink?'<a href="'+waLink+'" target="_blank" rel="noopener" class="btn btn-wa btn-block">'+SVG_WA+' Avisar a barbearia no WhatsApp</a>':'')
+    +(!favTem(sh.slug)?'<button class="btn btn-g btn-block" onclick="favAlternar();this.remove();" type="button">'+ic('heart',15)+' Salvar esta barbearia</button>':'')
+    +'<button class="btn btn-g btn-block" onclick="bMyAppts(true)" type="button">'+ic('calendar',15)+' Ver ou alterar meus agendamentos</button>'
+    +'<button class="btn btn-g btn-block" onclick="bRestoreBooking()" type="button">Fazer outro agendamento</button>'
     +'</div></div>';
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-function cancelBooking(){
-  if(!S.lastApptId){ toastErr('ID do agendamento não encontrado.'); return; }
-  showModal('<h3>Cancelar agendamento?</h3><p class="modal-sub">O horário será liberado e a ação não poderá ser desfeita.</p><div class="modal-footer"><button class="btn btn-g" onclick="closeModal()" type="button">Voltar</button><button class="btn btn-r" onclick="confirmCancelBooking()" type="button">Confirmar cancelamento</button></div>');
-}
-async function confirmCancelBooking(){
-  closeModal();
-  try{
-    var ok=await _db('POST','rpc/cancelar_agendamento',{},{p_id:S.lastApptId,p_phone:S.maPhone||S.sel.phone});
-    if(ok!==true){ toastErr('Não foi possível cancelar. Verifique o prazo permitido.'); return; }
-    S.lastApptId=null;
-    const c=$i('bc'); if(!c) return;
-    c.innerHTML='<div style="text-align:center;padding:40px 20px;">'
-      +'<div style="color:var(--green);margin-bottom:12px;">'+ic('check',44)+'</div>'
-      +'<h2 style="font-family:Archivo Black,sans-serif;font-size:24px;color:var(--text);font-weight:400;">Agendamento cancelado</h2>'
-      +'<p style="color:var(--muted);margin:10px 0 24px;font-size:14.5px;">Seu horário foi liberado com sucesso.</p>'
-      +'<button class="btn btn-p" onclick="S.sel=emptysel();const bb=$i(\'bbar\');if(bb){bb.style.display=\'\';bb.innerHTML=bBar(1);}bStep(1);" type="button">Fazer novo agendamento</button>'
-      +'</div>';
-    window.scrollTo({top:0,behavior:'smooth'});
-  }catch(e){ toastErr('Erro ao cancelar: '+e.message); }
+  bIrPara('bc');
 }
 
-/* -- MEUS AGENDAMENTOS -- */
-function bMyAppts(){
-  var bb=$i('bbar'); if(bb) bb.style.display='none';
-  var c=$i('bc'); if(!c) return;
-  c.innerHTML=
-    '<button class="bback" onclick="bRestoreBooking()" type="button">← Voltar</button>'
+/* ── LISTA DE ESPERA ── */
+function bListaEspera(){
+  const cli=clienteSalvo(), sv=S.sel.svc;
+  showModal('<h3>Lista de espera</h3><p class="modal-sub">'+fDate(S.sel.date)+(sv?' · '+sanitize(sv.name):'')+'<br>Se um horário vagar nesse dia, a barbearia te chama no WhatsApp.</p>'
+    +'<div class="fld"><label>Seu nome</label><input id="le-nome" type="text" value="'+sanitize(cli.name||S.sel.name||'')+'" autocomplete="name"></div>'
+    +'<div class="fld"><label>Telefone / WhatsApp</label><input id="le-tel" type="tel" value="'+sanitize(cli.phone||S.sel.phone||'')+'" autocomplete="tel"></div>'
+    +'<p id="le-err" class="ferr" style="min-height:18px;"></p>'
+    +'<div class="modal-footer"><button class="btn btn-g" type="button" onclick="closeModal()">Voltar</button><button class="btn btn-p" id="le-btn" type="button" onclick="bEntrarEspera()">Entrar na lista</button></div>');
+}
+async function bEntrarEspera(){
+  const nome=($i('le-nome').value||'').trim(), tel=($i('le-tel').value||'').trim(), err=$i('le-err'), btn=$i('le-btn');
+  err.textContent='';
+  if(nome.length<2){ err.textContent='Digite seu nome.'; return; }
+  if(tel.replace(/\D/g,'').length<10){ err.textContent='Telefone com DDD, mínimo 10 dígitos.'; return; }
+  btn.disabled=true;
+  try{
+    await _db('POST','rpc/entrar_lista_espera',{},{p_shop:S.bShop.id,p_date:S.sel.date,p_service:S.sel.svc?S.sel.svc.id:null,p_nome:nome,p_phone:tel});
+    lembrarCliente(nome,tel);
+    closeModal(); toastOk('Você está na lista de espera de '+fDate(S.sel.date).split(' ')[0]+'.');
+  }catch(e){ err.textContent=/cheia/i.test(e.message)?'A lista desse dia está cheia.':'Erro: '+e.message; btn.disabled=false; }
+}
+
+/* ── MEUS AGENDAMENTOS ── */
+function bMyAppts(auto){
+  S.remarcar=null;
+  const bb=$i('bbar'); if(bb) bb.style.display='none';
+  const c=$i('bc'); if(!c) return;
+  const tel=S.maPhone||clienteSalvo().phone||'';
+  c.innerHTML='<button class="bback" onclick="bRestoreBooking()" type="button">← Voltar</button>'
     +'<div class="card" style="margin:12px 0;">'
-      +'<h2 style="font-family:Archivo Black,sans-serif;font-size:20px;font-weight:400;color:var(--text);margin-bottom:6px;">'+ic('phone',18)+' Meus Agendamentos</h2>'
-      +'<p style="font-size:13.5px;color:var(--muted);margin-bottom:16px;">Digite o telefone que você usou no agendamento.</p>'
-      +'<div class="fld"><label>Telefone / WhatsApp</label>'
-        +'<input id="ma-phone" type="tel" placeholder="(37) 99999-9999" autocomplete="tel">'
-      +'</div>'
+      +'<h2 class="btitle" style="font-size:20px;">'+ic('calendar',18)+' Meus agendamentos</h2>'
+      +'<p class="bhint">Digite o telefone usado no agendamento para ver, remarcar ou cancelar.</p>'
+      +'<div class="fld"><label>Telefone / WhatsApp</label><input id="ma-phone" type="tel" placeholder="(37) 99999-9999" autocomplete="tel" value="'+sanitize(tel)+'"></div>'
       +'<p id="ma-err" class="ferr" style="min-height:18px;margin-bottom:10px;"></p>'
       +'<button class="btn btn-p btn-block" id="ma-btn" onclick="bMyApptsSearch()" type="button">Buscar meus agendamentos</button>'
     +'</div>';
-  window.scrollTo({top:0,behavior:'smooth'});
-  setTimeout(function(){var el=$i('ma-phone');if(el)el.focus();},150);
+  bIrPara('bc');
+  if(auto&&tel) bMyApptsSearch(); else setTimeout(()=>{ const el=$i('ma-phone'); if(el) el.focus(); },150);
 }
-
-function bRestoreBooking(){
-  var bb=$i('bbar'); if(bb) bb.style.display='';
-  bGoTo(1);
-}
-
 async function bMyApptsSearch(){
-  var raw=($i('ma-phone').value||'').trim();
-  var err=$i('ma-err'); err.textContent='';
-  var digits=raw.replace(/\D/g,'');
-  if(digits.length<8){err.textContent='Digite um telefone válido.';return;}
-  var btn=$i('ma-btn'); if(btn){btn.disabled=true;btn.textContent='Buscando…';}
+  const raw=($i('ma-phone').value||'').trim(), err=$i('ma-err');
+  err.textContent='';
+  if(raw.replace(/\D/g,'').length<8){ err.textContent='Digite um telefone válido.'; return; }
+  const btn=$i('ma-btn'); if(btn){ btn.disabled=true; btn.textContent='Buscando…'; }
   try{
-    /* O filtro por telefone acontece no banco: o navegador nunca recebe
-       agendamentos de outras pessoas. */
+    /* O filtro por telefone acontece no banco: o navegador nunca recebe agendamentos de outras pessoas. */
     S.maPhone=raw;
-    var appts=await _db('POST','rpc/buscar_agendamentos',{},{
-      p_shop:S.bShop.id, p_phone:raw
-    });
-    renderMyAppts(appts||[], raw);
+    const [appts,fid,aval]=await Promise.all([
+      _db('POST','rpc/buscar_agendamentos',{},{p_shop:S.bShop.id,p_phone:raw}),
+      _db('POST','rpc/fidelidade_cliente',{},{p_shop:S.bShop.id,p_phone:raw}).catch(()=>null),
+      _db('POST','rpc/buscar_para_avaliar',{},{p_shop:S.bShop.id,p_phone:raw}).catch(()=>[]),
+    ]);
+    renderMyAppts(appts||[],raw,fid,aval||[]);
   }catch(e){
-    err.textContent='Erro ao buscar: '+sanitize(e.message);
-  }finally{
-    if(btn){btn.disabled=false;btn.textContent='Buscar meus agendamentos';}
+    err.textContent='Erro ao buscar: '+e.message;
+    if(btn){ btn.disabled=false; btn.textContent='Buscar meus agendamentos'; }
   }
 }
-
-function renderMyAppts(appts, phone){
-  var c=$i('bc'); if(!c) return;
-  if(!appts.length){
-    c.innerHTML=
-      '<button class="bback" onclick="bMyAppts()" type="button">← Buscar outro telefone</button>'
-      +'<div class="mappts-empty">'
-        +'<div class="mappts-emoji" style="color:var(--subtle);">'+ic('calendar',44)+'</div>'
-        +'<h2 style="font-family:Archivo Black,sans-serif;font-size:22px;font-weight:400;color:var(--text);margin-bottom:8px;">Nenhum agendamento</h2>'
-        +'<p style="font-size:14px;color:var(--muted);line-height:1.6;">Não encontramos agendamentos futuros para o telefone <strong>'+sanitize(phone)+'</strong>.<br><br>Verifique se o número está correto ou faça um novo agendamento.</p>'
-        +'<button class="btn btn-g" style="margin-top:20px;" onclick="bMyAppts()" type="button">Tentar outro número</button>'
-        +'<button class="btn btn-p btn-block" style="margin-top:10px;" onclick="bRestoreBooking()" type="button">Fazer um agendamento</button>'
-      +'</div>';
-    window.scrollTo({top:0,behavior:'smooth'}); return;
-  }
-  var now=new Date(); var nowMin=now.getHours()*60+now.getMinutes();
-  var list=appts.map(function(a){
-    var isPast=(a.date<today())||(a.date===today()&&toMin(a.time)<nowMin);
-    var cancelHours=S.bShop&&S.bShop.cancel_hours!=null?S.bShop.cancel_hours:2;
-    var allowCancel=!isPast&&canCancel(a.date,a.time,cancelHours);
-    var cancelBtn=isPast
-      ?'<p style="font-size:12px;color:var(--muted);margin-top:8px;text-align:center;">Agendamento já realizado</p>'
-      :allowCancel
-        ?'<button class="btn btn-r btn-block" style="margin-top:12px;font-size:13.5px;" onclick="bCancelAppt(\''+a.id+'\',\''+sanitize(a.ticket_number)+'\',\''+a.date+'\',\''+a.time+'\')" type="button">Cancelar agendamento</button>'
-        :'<p style="font-size:12.5px;color:var(--red);margin-top:8px;text-align:center;">'+ic('alert',13)+' Cancelamento indisponível<br><span style="color:var(--muted);font-size:11.5px;">Prazo de '+cancelHours+'h já encerrado</span></p>';
+function fidelidadeHTML(f){
+  if(!f||!f.ativo) return '';
+  const meta=f.meta, saldo=Math.min(f.saldo,meta), falta=meta-saldo;
+  let selos=''; for(let i=1;i<=meta;i++) selos+='<span class="selo-f'+(i<=saldo?' on':'')+'">'+(i<=saldo?'✂':i)+'</span>';
+  return '<div class="fid-card"><div class="fid-hd">'+ic('star',16)+' Cartão fidelidade</div>'
+    +'<div class="fid-selos">'+selos+'</div>'
+    +'<p>'+(falta<=0?'<b>Parabéns! Você ganhou: '+sanitize(f.premio||'um prêmio')+'.</b> Avise o barbeiro no próximo atendimento.'
+      :'Faltam <b>'+falta+'</b> atendimento'+(falta>1?'s':'')+' para ganhar <b>'+sanitize(f.premio||'um prêmio')+'</b>.')+'</p></div>';
+}
+function renderMyAppts(appts,phone,fid,aval){
+  const c=$i('bc'); if(!c) return;
+  const ch=S.bShop.cancel_hours!=null?S.bShop.cancel_hours:2;
+  const cards=appts.map(a=>{
+    const pode=canCancel(a.date,a.time,ch);
     return '<div class="appt-card">'
-      +'<div class="appt-card-header">'
-        +'<span class="appt-card-name">'+sanitize(a.service_name)+'</span>'
-        +'<span class="appt-status">'+ic('check',13)+' Confirmado</span>'
-      +'</div>'
+      +'<div class="appt-card-header"><span class="appt-card-name">'+sanitize(a.service_name)+'</span><span class="appt-status">'+ic('check',13)+(a.remarcado_em?' Remarcado':' Confirmado')+'</span></div>'
       +'<div class="appt-card-row"><span>'+ic('calendar',15)+'</span><strong>'+fDate(a.date)+'</strong></div>'
       +'<div class="appt-card-row"><span>'+ic('clock',15)+'</span><strong class="mono">'+sanitize(a.time)+'</strong></div>'
-      +'<div class="appt-card-row"><span>'+ic('money',15)+'</span><span class="mono">'+fPrice(a.price)+'</span></div>'
       +'<div class="appt-card-row"><span>'+ic('ticket',15)+'</span><span>Senha: <strong class="mono">'+sanitize(a.ticket_number)+'</strong></span></div>'
-      +cancelBtn
+      +(pode
+        ?'<div class="appt-acoes"><button class="btn btn-g btn-sm" onclick="bIniciarRemarcar(\''+a.id+'\')" type="button">'+ic('refresh',14)+' Remarcar</button><button class="btn btn-r btn-sm" onclick="bCancelAppt(\''+a.id+'\')" type="button">Cancelar</button></div>'
+        :'<p class="appt-prazo">'+ic('alert',13)+' Alterações só até '+ch+'h antes. Fale com a barbearia.</p>')
       +'</div>';
   }).join('');
-  c.innerHTML=
-    '<button class="bback" onclick="bMyAppts()" type="button">← Buscar outro telefone</button>'
-    +'<div style="display:flex;justify-content:space-between;align-items:center;margin:14px 0 16px;">'
-      +'<h2 style="font-family:Archivo Black,sans-serif;font-size:20px;font-weight:400;color:var(--text);">Meus Agendamentos</h2>'
-      +'<span style="font-size:13px;color:var(--muted);">'+appts.length+' encontrado'+(appts.length>1?'s':'')+'</span>'
-    +'</div>'
-    +list
-    +'<button class="btn btn-g btn-block" style="margin-top:16px;" onclick="bRestoreBooking()" type="button">Fazer novo agendamento</button>';
-  window.scrollTo({top:0,behavior:'smooth'});
+  const avalHTML=aval.length?'<div class="card" style="margin-top:14px;"><p style="font-weight:700;margin-bottom:8px;">'+ic('star',15)+' Como foi seu atendimento?</p>'
+    +aval.map(a=>'<button class="aval-item" type="button" onclick="bAvaliar(\''+a.id+'\')"><span>'+sanitize(a.service_name)+' · '+fDate(a.date).split(' ')[0]+'</span><span class="aval-cta">Avaliar →</span></button>').join('')+'</div>':'';
+  S.maAppts=appts;
+  c.innerHTML='<button class="bback" onclick="bMyAppts()" type="button">← Buscar outro telefone</button>'
+    +fidelidadeHTML(fid)
+    +'<div class="ma-hd"><h2 class="btitle" style="font-size:20px;margin:0;">Próximos horários</h2><span>'+appts.length+'</span></div>'
+    +(cards||'<div class="empty">Nenhum agendamento futuro para <b>'+sanitize(phone)+'</b>.</div>')
+    +avalHTML
+    +'<button class="btn btn-p btn-block" style="margin-top:16px;" onclick="bRestoreBooking()" type="button">Fazer novo agendamento</button>';
+  bIrPara('bc');
 }
-
-function bCancelAppt(id, ticket, date, time){
-  const cancelHours=S.bShop&&S.bShop.cancel_hours!=null?S.bShop.cancel_hours:2;
-  if(!canCancel(date,time,cancelHours)){
-    showModal('<h3>Não é possível cancelar</h3><p class="modal-sub">O cancelamento só é permitido com pelo menos <strong>'+cancelHours+'h</strong> de antecedência.<br>Este agendamento está próximo demais.</p><div class="modal-footer"><button class="btn btn-p" onclick="closeModal()" type="button">Entendido</button></div>');
-    return;
-  }
-  showModal(
-    '<h3>Cancelar agendamento?</h3>'
-    +'<p class="modal-sub">Senha: <strong>'+sanitize(ticket)+'</strong><br>O horário será liberado. Esta ação não pode ser desfeita.</p>'
-    +'<div class="modal-footer">'
-      +'<button class="btn btn-g" onclick="closeModal()" type="button">Voltar</button>'
-      +'<button class="btn btn-r" onclick="bConfirmCancelAppt(\''+id+'\')" type="button">Confirmar cancelamento</button>'
-    +'</div>'
-  );
+function bCancelAppt(id){
+  const a=(S.maAppts||[]).find(x=>x.id===id); if(!a) return;
+  showModal('<h3>Cancelar agendamento?</h3><p class="modal-sub">'+sanitize(a.service_name)+' · '+fDate(a.date)+' às '+sanitize(a.time)+'<br>O horário será liberado. Esta ação não pode ser desfeita.</p>'
+    +'<div class="modal-footer"><button class="btn btn-g" onclick="closeModal()" type="button">Voltar</button><button class="btn btn-r" onclick="bConfirmCancelAppt(\''+id+'\')" type="button">Confirmar cancelamento</button></div>');
 }
-
 async function bConfirmCancelAppt(id){
   closeModal();
   try{
-    var ok=await _db('POST','rpc/cancelar_agendamento',{},{p_id:id,p_phone:S.maPhone||S.sel.phone});
+    const ok=await _db('POST','rpc/cancelar_agendamento',{},{p_id:id,p_phone:S.maPhone});
     if(ok!==true){ toastErr('Não foi possível cancelar. Verifique o prazo permitido.'); return; }
-    var c=$i('bc'); if(!c) return;
-    c.innerHTML=
-      '<div style="text-align:center;padding:40px 20px;">'
-        +'<div style="color:var(--green);margin-bottom:12px;">'+ic('check',48)+'</div>'
-        +'<h2 style="font-family:Archivo Black,sans-serif;font-size:24px;color:var(--green);font-weight:400;margin-bottom:10px;">Agendamento cancelado</h2>'
-        +'<p style="color:var(--muted);font-size:14.5px;line-height:1.6;margin-bottom:24px;">Seu horário foi liberado com sucesso.</p>'
-        +'<button class="btn btn-g" style="margin-bottom:10px;width:100%;justify-content:center;" onclick="bMyAppts()" type="button">Ver outros agendamentos</button>'
-        +'<button class="btn btn-p btn-block" onclick="bRestoreBooking()" type="button">Fazer novo agendamento</button>'
-      +'</div>';
-    window.scrollTo({top:0,behavior:'smooth'});
+    toastOk('Agendamento cancelado.');
+    bMyAppts(true);
+  }catch(e){ toastErr('Erro ao cancelar: '+e.message); }
+}
+
+/* ── REMARCAR ── */
+function bIniciarRemarcar(id){
+  const a=(S.maAppts||[]).find(x=>x.id===id); if(!a) return;
+  S.remarcar=a; S.sel=emptysel(); S.sel.date=a.date;
+  const bb=$i('bbar'); if(bb) bb.style.display='none';
+  b2($i('bc')); bIrPara('bc');
+}
+function bConfirmarRemarcar(){
+  const a=S.remarcar;
+  showModal('<h3>Remarcar para '+fDate(S.sel.date).split(' ')[0]+' às '+S.sel.time+'?</h3><p class="modal-sub">'+sanitize(a.service_name)+'<br>De: '+fDate(a.date)+' às '+sanitize(a.time)+'</p>'
+    +'<p id="rm-err" class="ferr" style="min-height:18px;"></p>'
+    +'<div class="modal-footer"><button class="btn btn-g" type="button" onclick="closeModal()">Escolher outro</button><button class="btn btn-p" id="rm-btn" type="button" onclick="bExecutarRemarcar()">Remarcar</button></div>');
+}
+async function bExecutarRemarcar(){
+  const a=S.remarcar, btn=$i('rm-btn'), err=$i('rm-err');
+  btn.disabled=true; btn.textContent='Remarcando…';
+  try{
+    const r=await _db('POST','rpc/remarcar_agendamento',{},{p_id:a.id,p_phone:S.maPhone,p_date:S.sel.date,p_time:S.sel.time});
+    closeModal();
+    S.sel.name=clienteSalvo().name||''; S.sel.svc={name:a.service_name,price:a.price};
+    S.remarcar=null;
+    bTicket(r.ticket_number,'Remarcado');
   }catch(e){
-    toastErr('Erro ao cancelar: '+e.message);
+    const m=String(e.message||'');
+    err.textContent=/ocupado/i.test(m)?'Esse horário acabou de ser ocupado.':/prazo/i.test(m)?'O prazo para remarcar já passou.':/bloqueado/i.test(m)?'Horário bloqueado.':'Erro: '+m;
+    btn.disabled=false; btn.textContent='Remarcar';
+    if(/ocupado|bloqueado/i.test(m)) bCarregarHorarios();
   }
 }
 
+/* ── AVALIAR ── */
+async function bAvaliar(id){
+  let a;
+  try{ a=await _db('POST','rpc/agendamento_para_avaliar',{},{p_appointment:id}); }catch(e){ a=null; }
+  if(!a||!a.id){ toastErr('Atendimento não encontrado.'); return; }
+  if(a.ja_avaliado){ showModal('<h3>Obrigado!</h3><p class="modal-sub">Esse atendimento já foi avaliado.</p><div class="modal-footer"><button class="btn btn-p" type="button" onclick="closeModal()">Fechar</button></div>'); return; }
+  if(!a.pode){ showModal('<h3>Avaliação indisponível</h3><p class="modal-sub">Dá para avaliar depois do atendimento, por até 60 dias.</p><div class="modal-footer"><button class="btn btn-p" type="button" onclick="closeModal()">Fechar</button></div>'); return; }
+  S.avNota=0;
+  showModal('<h3>Como foi seu atendimento?</h3><p class="modal-sub">'+sanitize(a.service_name)+' · '+fDate(a.date)+'</p>'
+    +'<div class="av-estrelas" id="av-est">'+[1,2,3,4,5].map(n=>'<button type="button" data-n="'+n+'" onclick="bNota('+n+')" aria-label="'+n+' estrela'+(n>1?'s':'')+'">★</button>').join('')+'</div>'
+    +'<div class="fld"><label>Comentário (opcional)</label><textarea id="av-com" maxlength="500" rows="3" placeholder="Conte como foi"></textarea></div>'
+    +'<p id="av-err" class="ferr" style="min-height:18px;"></p>'
+    +'<div class="modal-footer"><button class="btn btn-g" type="button" onclick="closeModal()">Agora não</button><button class="btn btn-p" id="av-btn" type="button" onclick="bEnviarAvaliacao(\''+a.id+'\')">Enviar</button></div>');
+}
+function bNota(n){ S.avNota=n; document.querySelectorAll('#av-est button').forEach(b=>b.classList.toggle('on',+b.dataset.n<=n)); }
+async function bEnviarAvaliacao(id){
+  const err=$i('av-err'), btn=$i('av-btn');
+  if(!S.avNota){ err.textContent='Escolha de 1 a 5 estrelas.'; return; }
+  btn.disabled=true;
+  try{
+    await _db('POST','rpc/avaliar',{},{p_appointment:id,p_nota:S.avNota,p_comentario:($i('av-com').value||'').trim()});
+    closeModal(); toastOk('Obrigado pela avaliação!');
+    try{ S.bAvals=await dbGet('avaliacoes',{'shop_id':'eq.'+S.bShop.id,'oculta':'eq.false','order':'criado_em.desc','limit':50,'select':'nota,comentario,nome,criado_em'})||[]; }catch(e){}
+    const info=document.querySelector('.vt-info'); if(info) info.innerHTML=bInfoHTML();
+  }catch(e){ err.textContent='Erro: '+e.message; btn.disabled=false; }
+}

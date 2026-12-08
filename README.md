@@ -17,6 +17,8 @@ assets/js/disponibilidade-relatorios.js  horários, bloqueios, relatórios e con
 assets/js/agendamento.js           agendamento do cliente e "Meus agendamentos"
 assets/js/descobrir.js             perto de mim, barbearias salvas e compartilhar
 assets/js/novidades.js             janela de novidades e avisos que levam o barbeiro até a tela certa
+assets/js/metricas.js              registra visitas na página e acessos ao painel (para o admin)
+assets/js/extras-painel.js         menu "Mais", avaliações, lista de espera, fidelidade, vitrine e aviso ao vivo
 assets/js/icones.js                ícones SVG
 assets/js/main.js                  checagem de versão e inicialização (carrega por último)
 sql/                               mudanças do banco, em ordem
@@ -39,9 +41,25 @@ mesmas variáveis globais (`S`, `db`, `sanitize`…). Não precisa de build.
   pronto para imprimir. O cliente também pode compartilhar pela página de
   agendamento.
 
+## Funcionalidades da v7.0
+
+- **Painel novo**: abre direto na Agenda; menu de baixo com Agenda, Resumo,
+  Clientes, Vendas e **Mais**; botão flutuante **+ Encaixe**.
+- **Vitrine**: foto de capa, galeria de cortes, texto "Sobre", horário de
+  funcionamento, mapa e avaliações na página da barbearia.
+- **Agendamento em 3 passos** (Serviço → Data e hora → Confirmar), com faixa de
+  dias, horários por turno e nome/telefone lembrados no aparelho.
+- **Remarcar** pelo próprio cliente em "Meus agendamentos".
+- **Cartão fidelidade**: o barbeiro define a meta e o prêmio; o cliente vê os carimbos.
+- **Avaliações**: o barbeiro pede pelo WhatsApp, o cliente dá nota e o barbeiro pode ocultar.
+- **Lista de espera**: dia lotado vira lista; quando alguém cancela, o barbeiro avisa com um toque.
+- **Aviso ao vivo**: som e notificação quando um cliente agenda pelo app (com o painel aberto).
+- **Admin → Uso**: mostra por barbearia quanto vem de clientes pelo app e quanto
+  o barbeiro lança no painel, visitas, último acesso e situação.
+
 ## Publicar uma nova versão
 
-1. Rode no Supabase os arquivos novos de `sql/`, em ordem (na v6.0: `001_localizacao.sql` e `002_seguranca.sql`).
+1. Rode no Supabase os arquivos novos de `sql/`, em ordem (na v7.0: `003` a `005`, já aplicados).
 2. Suba a versão em três lugares: `<meta name="app-version">` e os `?v=` dos
    arquivos no `index.html`, e `APP_VERSION` em `assets/js/core.js`.
    O `?v=` força o navegador a baixar CSS e JS novos; o `APP_VERSION` faz

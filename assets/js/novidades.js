@@ -1,18 +1,32 @@
 /* Novidades da versão e avisos que levam o barbeiro até onde precisa ir.
    - Janela "Novidades" aparece uma vez por aparelho a cada versão nova.
    - Faixa de aviso fica no painel enquanto a localização não estiver marcada.
-   - "Ir agora" abre Config, rola até o cartão certo e destaca ele. */
+   - "Ir agora" abre a tela certa e destaca o cartão.
+   Para a próxima versão: troque NOVIDADES_VERSAO e a lista NOVIDADES. */
 
-const NOVIDADES_VERSAO='6.0';
+const NOVIDADES_VERSAO='7.0';
 const NOVIDADES_KEY='cb_novidades_vistas';
+
+/* alvo: cartão em Config (geo, share, vitrine, fidelidade, avisos) ou uma aba (tab:nome). */
+const NOVIDADES=[
+  {ic:'calendar', titulo:'Agenda na tela principal',      texto:'O painel abre direto na agenda. Use o botão "+ Encaixe" para lançar um horário rápido. Serviços, Horários, Relatórios e Config ficam em "Mais".'},
+  {ic:'home',     titulo:'Sua página virou uma vitrine',  texto:'Coloque foto de capa, fotos dos cortes e um texto sobre a barbearia. Horários e mapa aparecem sozinhos.', alvo:'vitrine', botao:'Montar vitrine'},
+  {ic:'star',     titulo:'Cartão fidelidade',             texto:'Escolha quantos atendimentos valem um prêmio. O app conta sozinho e o cliente acompanha.', alvo:'fidelidade', botao:'Ativar fidelidade'},
+  {ic:'star',     titulo:'Avaliações dos clientes',       texto:'Na ficha do agendamento, toque em "Pedir avaliação". As notas aparecem na sua página.', alvo:'tab:avaliacoes', botao:'Ver avaliações'},
+  {ic:'bell',     titulo:'Lista de espera e aviso na hora',texto:'Dia lotado? O cliente entra na lista de espera, que aparece na sua agenda. Quando alguém agenda pelo app, o painel toca um bip.', alvo:'avisos', botao:'Ativar avisos'},
+  {ic:'refresh',  titulo:'Cliente remarca sozinho',       texto:'Em "Meus agendamentos" o cliente remarca ou cancela, respeitando o seu prazo mínimo.'},
+  {ic:'pin',      titulo:'Apareça em "perto de mim"',     texto:'Marque onde fica a barbearia para os clientes te acharem pelo GPS.', alvo:'geo', botao:'Marcar localização', feito:()=>temLocalizacao(), feitoTxt:'Localização já marcada'},
+];
 
 function temLocalizacao(){ return !!(S.shop&&S.shop.latitude!=null&&S.shop.longitude!=null); }
 function podeAvisar(){ return !!(S.shop&&S.session&&!S.opMode); }
 
-/* Abre a aba Config e destaca o cartão pedido. */
+/* Abre a tela certa e destaca o cartão pedido. */
 function irPara(alvo){
+  if(String(alvo).startsWith('tab:')){ switchTab(alvo.slice(4)); return; }
   switchTab('config');
-  const el=$i(alvo==='geo'?'geo-card':'share-card'); if(!el) return;
+  const ids={geo:'geo-card',share:'share-card',vitrine:'vitrine-card',fidelidade:'fid-card-cfg',avisos:'avisos-card'};
+  const el=$i(ids[alvo]||alvo); if(!el) return;
   setTimeout(()=>{
     el.scrollIntoView({behavior:'smooth',block:'center'});
     el.classList.remove('destaque'); void el.offsetWidth; el.classList.add('destaque');
@@ -20,7 +34,7 @@ function irPara(alvo){
   },60);
 }
 
-/* Faixa fixa no topo do painel + bolinha na aba Config. */
+/* Faixa fixa no topo do painel + bolinha no "Mais". */
 function atualizarAvisos(){
   const bar=$i('aviso-bar');
   const falta=podeAvisar()&&!temLocalizacao();
@@ -31,7 +45,7 @@ function atualizarAvisos(){
         +'<button type="button" onclick="irPara(\'geo\')">Marcar agora</button></div>'
       :'';
   }
-  const tab=document.querySelector('.nav-tab[data-tab="config"]');
+  const tab=document.querySelector('.nav-tab[data-tab="mais"]');
   if(tab) tab.classList.toggle('tem-aviso',falta);
 }
 
@@ -40,29 +54,18 @@ function mostrarNovidades(){
   let vista=''; try{ vista=localStorage.getItem(NOVIDADES_KEY)||''; }catch(e){}
   if(vista===NOVIDADES_VERSAO) return;
   try{ localStorage.setItem(NOVIDADES_KEY,NOVIDADES_VERSAO); }catch(e){}
-  const geoOk=temLocalizacao();
   showModal(
     '<div class="nov-badge">Versão '+NOVIDADES_VERSAO+'</div>'
     +'<h3>Novidades no Central Barber</h3>'
-    +'<p class="modal-sub">Três coisas novas para trazer mais clientes. Toque para ir direto.</p>'
-    +'<div class="nov-item">'
-      +'<div class="nov-ic">'+ic('pin',18)+'</div>'
-      +'<div class="nov-txt"><b>Apareça em "Barbearias perto de mim"</b>'
-      +'<span>Clientes agora acham barbearias pelo GPS. Marque onde fica a sua.</span>'
-      +(geoOk?'<span class="nov-ok">'+ic('check',13)+' Localização já marcada</span>'
-             :'<button class="btn btn-p btn-sm" type="button" onclick="irPara(\'geo\')">Marcar localização →</button>')
-      +'</div></div>'
-    +'<div class="nov-item">'
-      +'<div class="nov-ic">'+ic('qr',18)+'</div>'
-      +'<div class="nov-txt"><b>QR Code e link para compartilhar</b>'
-      +'<span>Imprima um cartaz com QR Code para o balcão e mande seu link pelo WhatsApp.</span>'
-      +'<button class="btn btn-g btn-sm" type="button" onclick="irPara(\'share\')">Ver opções →</button>'
-      +'</div></div>'
-    +'<div class="nov-item">'
-      +'<div class="nov-ic">'+ic('heart',18)+'</div>'
-      +'<div class="nov-txt"><b>Clientes podem salvar sua barbearia</b>'
-      +'<span>Com um toque ela fica na tela inicial do cliente para agendar de novo. Não precisa fazer nada.</span>'
-      +'</div></div>'
-    +'<div class="modal-footer"><button class="btn btn-g" type="button" onclick="closeModal()">Entendi</button></div>'
+    +'<p class="modal-sub">Toque em um item para ir direto.</p>'
+    +NOVIDADES.map(n=>{
+      const ok=n.feito&&n.feito();
+      return '<div class="nov-item"><div class="nov-ic">'+ic(n.ic,18)+'</div>'
+        +'<div class="nov-txt"><b>'+n.titulo+'</b><span>'+n.texto+'</span>'
+        +(ok?'<span class="nov-ok">'+ic('check',13)+' '+n.feitoTxt+'</span>'
+          :n.alvo?'<button class="btn btn-g btn-sm" type="button" onclick="irPara(\''+n.alvo+'\')">'+n.botao+' →</button>':'')
+        +'</div></div>';
+    }).join('')
+    +'<div class="modal-footer"><button class="btn btn-p" type="button" onclick="closeModal()">Entendi</button></div>'
   );
 }

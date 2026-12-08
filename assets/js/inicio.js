@@ -20,7 +20,7 @@ db.auth.onAuthStateChange(async(ev,session)=>{
   if(new URLSearchParams(location.search).get('shop')) return;
   const wasIn=!!S.session; S.session=session;
   if(ev==='PASSWORD_RECOVERY'){ showNewPassword(); return; }
-  if(ev==='SIGNED_OUT'&&wasIn){ S.shop=null;S.svcs=[];clearOverlays();showLanding(); }
+  if(ev==='SIGNED_OUT'&&wasIn){ pararAoVivo(); S.shop=null;S.svcs=[];clearOverlays();showLanding(); }
 });
 
 function routeAfterAuth(){
@@ -56,19 +56,19 @@ function showLanding(){
     +'<div class="lp-icon" style="width:96px;height:96px;"><img src="'+LOGO_B64+'" style="width:96px;height:96px;object-fit:contain;" alt="Central Barber"></div>'
     +'<div class="lp-badge">Agendamento Online</div>'
     +'<h1 class="lp-title">CENTRAL<br>BARBER</h1>'
-    +'<p class="lp-tagline">Sua barbearia, organizada!</p>'
+    +'<p class="lp-tagline">Encontre sua barbearia e agende em segundos.</p>'
+    +'<div class="lp-near" id="lp-favs"></div>'
+    +'<div class="lp-near">'
+      +'<button class="lp-near-btn" type="button" onclick="buscarPerto()">'+ic('nav',16)+' Barbearias perto de mim</button>'
+      +'<div id="lp-perto"></div>'
+    +'</div>'
     +'<div class="lp-search">'
-      +'<span class="lp-search-label">Nome da barbearia</span>'
+      +'<span class="lp-search-label">Ou busque pelo nome</span>'
       +'<div class="lp-input-wrap">'
         +'<input class="lp-name-input" id="lp-q" type="text" placeholder="Ex: Barbearia Sr. Avilla" autocomplete="off" oninput="onLpInput()">'
       +'</div>'
       +'<div id="lp-res"></div>'
     +'</div>'
-    +'<div class="lp-near">'
-      +'<button class="lp-near-btn" type="button" onclick="buscarPerto()">'+ic('nav',16)+' Barbearias perto de mim</button>'
-      +'<div id="lp-perto"></div>'
-    +'</div>'
-    +'<div class="lp-near" id="lp-favs"></div>'
     +'<div class="lp-div"><span>ou</span></div>'
     +'<button class="lp-barber-btn" onclick="showAuth(\'login\')">'+svgLock(16)+' Sou barbeiro — acessar painel</button>'
     +'<p class="lp-footer">CENTRAL BARBER · Sua barbearia, organizada!</p>'
