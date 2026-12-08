@@ -136,22 +136,58 @@ function geoCardHTML(){
     +'<p style="font-weight:700;margin-bottom:6px;font-size:14px;">'+ic('pin',15)+' Localização no mapa</p>'
     +'<p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Com a localização marcada, sua barbearia aparece para quem busca <b>barbearias perto de mim</b>.</p>'
     +'<div id="geo-status" class="geo-status '+(tem?'ok':'')+'">'+geoStatusHTML(tem?{lat:+sh.latitude,lng:+sh.longitude}:null,false)+'</div>'
+    +'<div class="geo-mapa-box"><div id="geo-mapa" class="geo-mapa"></div><div class="geo-pino" aria-hidden="true">'+ic('pin',30)+'</div></div>'
+    +'<p class="geo-dica">Arraste o mapa até o alfinete ficar na porta da barbearia. Use + e − para aproximar.</p>'
     +'<div class="geo-acoes">'
       +'<button class="btn btn-g btn-sm" type="button" onclick="geoUsarAtual()">'+ic('nav',14)+' Estou na barbearia agora</button>'
       +'<button class="btn btn-g btn-sm" type="button" onclick="geoPeloEndereco()">'+ic('search',14)+' Achar pelo endereço</button>'
     +'</div>'
     +'<p id="geo-err" class="ferr" style="min-height:18px;"></p>'
     +'<div id="geo-salvar"></div>'
-    +'</div>';
+    +'</div>'+(setTimeout(geoMapaIniciar,0),'');
+}
+
+/* Mapa arrastável: o alfinete fica parado no centro e o barbeiro move o mapa por baixo. */
+const LEAFLET='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/';
+let _leaflet=null;
+function carregarLeaflet(){
+  if(window.L) return Promise.resolve(window.L);
+  if(_leaflet) return _leaflet;
+  _leaflet=new Promise((ok,falha)=>{
+    const css=document.createElement('link'); css.rel='stylesheet'; css.href=LEAFLET+'leaflet.css'; document.head.appendChild(css);
+    const js=document.createElement('script'); js.src=LEAFLET+'leaflet.js';
+    js.onload=()=>ok(window.L); js.onerror=()=>{ _leaflet=null; falha(new Error('Não foi possível carregar o mapa.')); };
+    document.head.appendChild(js);
+  });
+  return _leaflet;
+}
+async function geoMapaIniciar(){
+  const el=$i('geo-mapa'); if(!el||el._mapa) return;
+  let L; try{ L=await carregarLeaflet(); }catch(e){ const box=el.parentNode; if(box) box.style.display='none'; return; }
+  if(!document.body.contains(el)||el._mapa) return;
+  const sh=S.shop||{}, tem=sh.latitude!=null&&sh.longitude!=null;
+  const ini=S.geoTmp||(tem?{lat:+sh.latitude,lng:+sh.longitude}:null);
+  const mapa=L.map(el,{zoomControl:true,attributionControl:true,scrollWheelZoom:'center',doubleClickZoom:'center',touchZoom:'center'})
+    .setView(ini?[ini.lat,ini.lng]:[-15.8,-47.9],ini?18:4);
+  const ruas=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(mapa);
+  const sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Imagens © Esri'});
+  L.control.layers({'Mapa':ruas,'Satélite':sat},null,{position:'topright'}).addTo(mapa);
+  mapa.on('dragend',()=>{ const c=mapa.getCenter(); geoPendente({lat:c.lat,lng:c.lng},true); });
+  el._mapa=mapa; S.geoMapa=mapa;
+}
+function geoMapaIr(p){
+  const m=S.geoMapa;
+  if(m&&m._container&&document.body.contains(m._container)) m.setView([p.lat,p.lng],Math.max(m.getZoom(),18));
 }
 function geoStatusHTML(p,pendente){
   if(!p) return 'Localização ainda não marcada.';
   const mapa='https://www.google.com/maps?q='+p.lat+','+p.lng;
-  return (pendente?'Nova localização encontrada. Confira no mapa e salve.':'Localização marcada.')
+  return (pendente?'Local novo marcado. Ajuste no mapa se precisar e salve.':'Localização marcada.')
     +' <a href="'+mapa+'" target="_blank" rel="noopener">Ver no mapa</a>';
 }
-function geoPendente(p){
+function geoPendente(p,doMapa){
   S.geoTmp=p;
+  if(!doMapa) geoMapaIr(p);
   const st=$i('geo-status'); if(st){ st.className='geo-status pend'; st.innerHTML=geoStatusHTML(p,true); }
   const sv=$i('geo-salvar');
   if(sv) sv.innerHTML='<button class="btn btn-p" id="geo-btn" type="button" onclick="geoSalvar()">Salvar localização</button>';
