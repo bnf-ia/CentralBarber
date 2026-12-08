@@ -1,6 +1,6 @@
 /* Configuração, estado global, utilitários e acesso ao banco. */
 /* ── CONFIG ── */
-const APP_VERSION   = 'v7.1';
+const APP_VERSION   = 'v7.2';
 const SUPABASE_URL  = 'https://gxhjceiuvvsumkedyyjl.supabase.co';
 const SUPABASE_ANON = 'sb_publishable_pi84w4wcglGi7os9aS2lIw_6AL03frM';
 const SUPABASE_JWT  = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd4aGpjZWl1dnZzdW1rZWR5eWpsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODIxMDU3MzQsImV4cCI6MjA5NzY4MTczNH0.vFPvzLMfa9NM5KF3U4B6XHgUlZDz54rd0pk4ALZdqEc';
