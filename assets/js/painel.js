@@ -129,13 +129,13 @@ async function renderDashboard(){
         if(isToday){
           weekList+='<div style="display:flex;align-items:center;gap:8px;margin:14px 0 8px;">'
             +'<span style="font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--gold);">'+fDate(date)+'</span>'
-            +'<span style="background:var(--gold);color:#0F1E17;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;">HOJE</span>'
+            +'<span style="background:var(--gold);color:var(--on-gold);font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;">HOJE</span>'
             +'</div>';
         } else {
           weekList+='<div style="font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);margin:14px 0 8px;">'+fDate(date)+'</div>';
         }
         byDate[date].forEach(a=>{
-          const brd=isToday?'background:rgba(199,154,74,.08);border-color:rgba(199,154,74,.4);':'';
+          const brd=isToday?'background:rgba(var(--gold-rgb),.08);border-color:rgba(var(--gold-rgb),.4);':'';
           const tc=isToday?'color:var(--gold);font-weight:700;':'';
           weekList+='<div class="appt-row" style="'+brd+'">'
             +'<div class="appt-info"><div><span class="appt-time" style="'+tc+'">'+sanitize(a.time)+'</span> &middot; <b>'+sanitize(a.service_name)+'</b></div>'
@@ -155,8 +155,8 @@ async function renderDashboard(){
       +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:28px;">'
       +'<div style="background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;"><div style="color:var(--muted);margin-bottom:10px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div style="font-size:26px;font-weight:800;color:var(--text);line-height:1;letter-spacing:-1px;font-variant-numeric:tabular-nums;">'+todC+'</div><div style="font-size:12px;color:var(--muted);margin-top:6px;font-weight:600;">Hoje</div><div style="font-size:13px;color:var(--gold);font-weight:700;margin-top:3px;">'+fPrice(todR+prodToday)+'</div></div>'
       +'<div style="background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;"><div style="color:var(--muted);margin-bottom:10px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div style="font-size:26px;font-weight:800;color:var(--text);line-height:1;letter-spacing:-1px;font-variant-numeric:tabular-nums;">'+occW+'%</div><div style="font-size:12px;color:var(--muted);margin-top:6px;font-weight:600;">Ocupação 7 dias</div><div class="mono" style="font-size:11px;color:var(--subtle);margin-top:3px;">'+(usedW/60).toFixed(1)+'h de '+(capW/60).toFixed(1)+'h</div><div class="occ-bar" style="margin-top:8px;"><i style="width:'+occW+'%"></i></div></div>'
-      +'<div style="background:rgba(199,154,74,.06);border:1.5px solid rgba(199,154,74,.25);border-radius:14px;padding:16px 18px;"><div style="color:var(--muted);margin-bottom:10px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div style="font-size:26px;font-weight:800;color:var(--gold);line-height:1;letter-spacing:-1px;font-variant-numeric:tabular-nums;">'+fPrice(monR+prodMonth)+'</div><div style="font-size:12px;color:var(--muted);margin-top:6px;font-weight:600;">Faturamento</div>'+(prodMonth?'<div style="font-size:11px;color:var(--subtle);margin-top:3px;">Serviços '+fPrice(monR)+' &middot; Produtos '+fPrice(prodMonth)+'</div>':'')
-      +(monFaltas.length?'<div style="font-size:11px;color:#E8746A;margin-top:4px;font-weight:700;">'+monFaltas.length+' falta'+(monFaltas.length===1?'':'s')+' &middot; '+fPrice(monPerda)+' perdidos</div>':'')+'</div>'
+      +'<div style="background:var(--card);border:1.5px solid var(--bd);border-radius:14px;padding:16px 18px;"><div style="color:var(--muted);margin-bottom:10px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div style="font-size:26px;font-weight:800;color:var(--gold);line-height:1;letter-spacing:-1px;font-variant-numeric:tabular-nums;">'+fPrice(monR+prodMonth)+'</div><div style="font-size:12px;color:var(--muted);margin-top:6px;font-weight:600;">Faturamento</div>'+(prodMonth?'<div style="font-size:11px;color:var(--subtle);margin-top:3px;">Serviços '+fPrice(monR)+' &middot; Produtos '+fPrice(prodMonth)+'</div>':'')
+      +(monFaltas.length?'<div style="font-size:11px;color:var(--bad);margin-top:4px;font-weight:700;">'+monFaltas.length+' falta'+(monFaltas.length===1?'':'s')+' &middot; '+fPrice(monPerda)+' perdidos</div>':'')+'</div>'
       +'<div style="background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;"><div style="color:var(--muted);margin-bottom:10px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div style="font-size:26px;font-weight:800;color:var(--text);line-height:1;letter-spacing:-1px;font-variant-numeric:tabular-nums;">'+uC+'</div><div style="font-size:12px;color:var(--muted);margin-top:6px;font-weight:600;">Clientes únicos</div></div>'
       +'</div>'
       +'<div class="dash-sec">Próximos agendamentos</div>'
@@ -200,7 +200,7 @@ function drawBarChart(data, labels, days){
   const bw = Math.max(6, Math.floor((VW - bGap*(n-1)) / n));
 
   /* apenas linha de base */
-  const baseline = '<line x1="0" y1="'+(H-PB)+'" x2="'+VW+'" y2="'+(H-PB)+'" stroke="#243D2E" stroke-width="1.5"/>';
+  const baseline = '<line x1="0" y1="'+(H-PB)+'" x2="'+VW+'" y2="'+(H-PB)+'" style="stroke:var(--line)" stroke-width="1.5"/>';
 
   const bars = data.map((v,i)=>{
     const bh = Math.round((v/max)*innerH);
@@ -209,16 +209,16 @@ function drawBarChart(data, labels, days){
     /* mostrar label a cada 2 dias para não sufocar */
     const showLbl = (n<=7) || (i%2===0);
     const lbl = showLbl
-      ? '<text x="'+(x+bw/2)+'" y="'+(H-PB+12)+'" text-anchor="middle" font-size="8.5" fill="#4A6E58">'+labels[i]+'</text>'
+      ? '<text x="'+(x+bw/2)+'" y="'+(H-PB+12)+'" text-anchor="middle" font-size="8.5" style="fill:var(--subtle)">'+labels[i]+'</text>'
       : '';
     const val = v>0
-      ? '<text x="'+(x+bw/2)+'" y="'+(y-4)+'" text-anchor="middle" font-size="9" font-weight="700" fill="#C79A4A">'+v+'</text>'
+      ? '<text x="'+(x+bw/2)+'" y="'+(y-4)+'" text-anchor="middle" font-size="9" font-weight="700" style="fill:var(--gold)">'+v+'</text>'
       : '';
     const isTop = (v===max && max>0);
-    const fill  = isTop ? 'url(#cGH)' : v>0 ? 'url(#cG)' : '#1C3527';
+    const fill  = isTop ? 'var(--gold)' : v>0 ? 'rgba(var(--gold-rgb),.55)' : 'var(--card2)';
     const ds    = days ? days[i] : '';
     const oc    = "openChartDayModal('"+ds+"','"+labels[i]+"',"+v+")";
-    return '<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+Math.max(bh,2)+'" fill="'+fill+'" rx="3"/>'
+    return '<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+Math.max(bh,2)+'" style="fill:'+fill+'" rx="3"/>'
           + lbl + val
           +'<rect x="'+x+'" y="'+PT+'" width="'+bw+'" height="'+innerH+'" fill="transparent" cursor="pointer" onclick="'+oc+'"/>';
   }).join('');
@@ -230,16 +230,6 @@ function drawBarChart(data, labels, days){
     +'</span></div>';
 
   const svg = '<svg width="100%" viewBox="0 0 '+VW+' '+H+'" preserveAspectRatio="none" style="display:block;">'
-    +'<defs>'
-      +'<linearGradient id="cG" x1="0" y1="0" x2="0" y2="1">'
-        +'<stop offset="0%" stop-color="#D4A84B" stop-opacity="0.95"/>'
-        +'<stop offset="100%" stop-color="#C79A4A" stop-opacity="0.55"/>'
-      +'</linearGradient>'
-      +'<linearGradient id="cGH" x1="0" y1="0" x2="0" y2="1">'
-        +'<stop offset="0%" stop-color="#FFE499"/>'
-        +'<stop offset="100%" stop-color="#D4A84B"/>'
-      +'</linearGradient>'
-    +'</defs>'
     + baseline + bars
   +'</svg>';
 
@@ -589,7 +579,7 @@ function openApptTicket(id){
     +'<div class="tk-log" id="tk-log">'
       +'<div>'+ic('calendar',14)+' Agendado para '+fDate(dateStr)+' às <span class="mono">'+sanitize(a.time)+'</span></div>'
       +'<div>'+ic('clock',14)+' Duração de <span class="mono">'+(a.duration||30)+' min</span></div>'
-      +(isCan&&a.cancelled_at?'<div style="color:#E8746A;">'+ic('ban',14)+' Cancelado em '+new Date(a.cancelled_at).toLocaleString('pt-BR')+'</div>':'')
+      +(isCan&&a.cancelled_at?'<div style="color:var(--bad);">'+ic('ban',14)+' Cancelado em '+new Date(a.cancelled_at).toLocaleString('pt-BR')+'</div>':'')
       +'<div id="tk-hist" style="color:var(--subtle);">'+ic('refresh',14)+' Carregando histórico…</div>'
       +'<div id="tk-prod" style="display:none;"></div>'
     +'</div>'
@@ -618,7 +608,7 @@ async function loadApptHistory(a){
     const h=await _db('POST','rpc/cliente_historico',{},{p_shop_id:S.shop.id,p_phone:a.phone},tok());
     const el2=$i('tk-hist'); if(!el2) return;
     const done=Number(h?.visitas||0), canc=Number(h?.cancelamentos||0), falt=Number(h?.faltas||0);
-    el2.style.color=(canc+falt)>=3?'#E8746A':'var(--muted)';
+    el2.style.color=(canc+falt)>=3?'var(--bad)':'var(--muted)';
     el2.innerHTML=ic('user',14)+' '+done+' visita'+(done===1?'':'s')+' anterior'+(done===1?'':'es')
       +(canc?' &middot; <b>'+canc+' cancelamento'+(canc===1?'':'s')+'</b>':'')
       +(falt?' &middot; <b>'+falt+' falta'+(falt===1?'':'s')+'</b>':'');
@@ -931,7 +921,7 @@ function openClientModal(c){
   const faltaRate=tot?Math.round(no/tot*100):0;
   const cancelRate=tot?Math.round(canc/tot*100):0;
   const linhas=[];
-  if(no) linhas.push('<span style="color:#E8746A;font-weight:700;">'+no+' falta'+(no===1?'':'s')+' ('+faltaRate+'%)</span>');
+  if(no) linhas.push('<span style="color:var(--bad);font-weight:700;">'+no+' falta'+(no===1?'':'s')+' ('+faltaRate+'%)</span>');
   if(canc) linhas.push('<span style="color:var(--red);font-weight:700;">'+canc+' cancelamento'+(canc===1?'':'s')+' ('+cancelRate+'%)</span>');
   const statLine=linhas.length?'<div style="margin-bottom:12px;font-size:13px;display:flex;gap:12px;flex-wrap:wrap;">'+linhas.join('')+'</div>':'';
   const wa=c.phone?'<a href="https://wa.me/'+fmtWA(c.phone)+'" target="_blank" class="btn btn-wa btn-block" style="margin-top:16px;">'+ic('message',16)+' Enviar mensagem no WhatsApp</a>':'';

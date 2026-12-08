@@ -49,29 +49,51 @@ function resumoAvaliacoes(){
   const l=S.bAvals||[]; if(!l.length) return null;
   return {media:l.reduce((s,a)=>s+a.nota,0)/l.length,total:l.length};
 }
+function statusHoje(){
+  const h=horarioDoDia(new Date().getDay());
+  if(!h.aberto) return '<span class="vt-fech">Fechado hoje</span>';
+  const agora=new Date().getHours()*60+new Date().getMinutes(), fmt=t=>String(t).slice(0,5).replace(/:00$/,'h');
+  if(agora<toMin(h.abre)) return '<span class="vt-fech">Abre às '+fmt(h.abre)+'</span>';
+  if(agora>=toMin(h.fecha)) return '<span class="vt-fech">Fechado agora</span>';
+  return '<span class="vt-aberto">Aberto até '+fmt(h.fecha)+'</span>';
+}
+/* Último serviço agendado em cada barbearia, guardado no aparelho ("Repetir"). */
+const ULTIMO_KEY='cb_ultimo';
+function ultimoServico(slug){ try{ return (JSON.parse(localStorage.getItem(ULTIMO_KEY)||'{}')||{})[slug]||null; }catch(e){ return null; } }
+function lembrarUltimo(slug,svcId,data){ try{ const m=JSON.parse(localStorage.getItem(ULTIMO_KEY)||'{}')||{}; m[slug]={svc:svcId,data}; localStorage.setItem(ULTIMO_KEY,JSON.stringify(m)); }catch(e){} }
+function bRepetir(){
+  const u=ultimoServico(S.bShop.slug), sv=u&&S.bSvcs.find(s=>s.id===u.svc); if(!sv) return;
+  S.remarcar=null; S.sel=emptysel(); S.sel.svcId=sv.id; S.sel.svc=sv; bGoTo(2);
+}
 function bHeroHTML(){
   const sh=S.bShop, r=resumoAvaliacoes(), fav=favTem(sh.slug);
-  const items=[];
-  if(sh.address) items.push('<div class="bshop-info-item">'+ic('pin',15)+' '+sanitize(sh.address)+'</div>');
-  if(sh.instagram){ const h=sh.instagram.replace(/^@+/,'').trim(); items.push('<div class="bshop-info-item">'+SVG_IG+' <a href="https://www.instagram.com/'+encodeURIComponent(h)+'" target="_blank" rel="noopener">@'+sanitize(h)+'</a></div>'); }
-  if(sh.whatsapp) items.push('<div class="bshop-info-item">'+SVG_WA+' <a href="https://wa.me/'+fmtWA(sh.whatsapp)+'" target="_blank" rel="noopener">'+sanitize(sh.whatsapp)+'</a></div>');
-  const capa=sh.capa_url?' style="background-image:linear-gradient(180deg,rgba(10,22,16,.35) 0%,rgba(10,22,16,.92) 78%,var(--bg2) 100%),url(\''+encodeURI(sh.capa_url)+'\')"':'';
+  const igh=sh.instagram?sh.instagram.replace(/^@+/,'').trim():'';
   const gal=(Array.isArray(sh.galeria)?sh.galeria:[]).filter(Boolean);
-  return '<div class="stripe"></div>'
-    +'<header class="bhero'+(sh.capa_url?' tem-capa':'')+'"'+capa+'><div class="bhero-inner">'
-    +(sh.capa_url?'':'<div class="b-icon" style="width:60px;height:60px;"><img src="'+LOGO_B64+'" style="width:60px;height:60px;object-fit:contain;" alt="Central Barber"></div>')
-    +'<h1 class="bshop-name">'+sanitize(sh.name)+'</h1>'
-    +'<p class="bshop-sub">BARBEARIA</p>'
-    +(sh.barber_name?'<p class="bshop-barber">com '+sanitize(sh.barber_name)+'</p>':'')
-    +(r?'<button class="bshop-nota" type="button" onclick="bIrPara(\'vt-aval\')">'+estrelas(r.media,14)+' <b>'+fmtNota(r.media)+'</b> · '+r.total+' avaliaç'+(r.total>1?'ões':'ão')+'</button>':'')
-    +(items.length?'<div class="bshop-info">'+items.join('')+'</div>':'')
-    +'<div class="bshop-acoes">'
-      +'<button id="fav-btn" class="bshop-acao'+(fav?' on':'')+'" type="button" aria-pressed="'+fav+'" onclick="favAlternar()">'+ic('heart',15)+(fav?' Salva':' Salvar')+'</button>'
-      +'<button class="bshop-acao" type="button" onclick="compartilhar(S.bShop)">'+ic('share',15)+' Compartilhar</button>'
+  const u=ultimoServico(sh.slug), usv=u&&S.bSvcs.find(s=>s.id===u.svc);
+  const sub=[sh.barber_name?'com '+sanitize(sh.barber_name):'',sh.address?sanitize(sh.address):''].filter(Boolean).join(' · ');
+  return '<header class="vt-hero'+(sh.capa_url?' tem-capa':'')+'">'
+    +(sh.capa_url?'<div class="vt-capa"><img src="'+encodeURI(sh.capa_url)+'" alt=""></div>':'')
+    +'<div class="vt-topo">'
+      +'<button class="vt-ib" type="button" aria-label="Voltar ao início" onclick="showLanding()">'+ic('back',20)+'</button><span style="flex:1"></span>'
+      +'<button id="fav-btn" class="vt-ib'+(fav?' on':'')+'" type="button" aria-label="'+(fav?'Barbearia salva':'Salvar barbearia')+'" aria-pressed="'+fav+'" onclick="favAlternar()">'+ic('heart',20)+'</button>'
+      +'<button class="vt-ib" type="button" aria-label="Compartilhar" onclick="compartilhar(S.bShop)">'+ic('share',20)+'</button>'
     +'</div>'
+    +'<div class="vt-cab">'
+      +(sh.capa_url?'':'<img class="vt-logo" src="'+LOGO_B64+'" alt="">')
+      +'<h1 class="bshop-name">'+sanitize(sh.name)+'</h1>'
+      +(sub?'<p class="bshop-barber">'+sub+'</p>':'')
+      +'<div class="vt-meta">'
+        +(r?'<button class="vt-nota-mini" type="button" onclick="bIrPara(\'vt-aval\')">'+ic('star',15)+'<b>'+fmtNota(r.media)+'</b><span>'+r.total+' avaliaç'+(r.total>1?'ões':'ão')+'</span></button><span class="vt-sep">·</span>':'')
+        +statusHoje()
+      +'</div>'
+      +'<div class="vt-cta"><button class="btn btn-p" type="button" onclick="bIrPara(\'bbar\')">Agendar horário</button>'
+        +(sh.whatsapp?'<a class="vt-ib2" href="https://wa.me/'+fmtWA(sh.whatsapp)+'" target="_blank" rel="noopener" aria-label="WhatsApp">'+SVG_WA+'</a>':'')
+        +(igh?'<a class="vt-ib2" href="https://www.instagram.com/'+encodeURIComponent(igh)+'" target="_blank" rel="noopener" aria-label="Instagram">'+SVG_IG+'</a>':'')
+      +'</div>'
+      +(usv?'<div class="vt-repetir"><div><small>Seu último corte aqui</small><b>'+sanitize(usv.name)+(u.data?' · '+u.data.slice(8,10)+'/'+u.data.slice(5,7):'')+'</b></div><button class="btn btn-g btn-sm" type="button" onclick="bRepetir()">Repetir</button></div>':'')
     +'</div>'
     +(gal.length?'<div class="vt-gal">'+gal.map((u,i)=>'<button type="button" class="vt-foto" onclick="bVerFoto('+i+')"><img src="'+encodeURI(u)+'" alt="Foto '+(i+1)+'" loading="lazy"></button>').join('')+'</div>':'')
-    +'<div style="text-align:center;padding:6px 0 4px;"><button onclick="showLanding()" type="button" class="bhome">&larr; Voltar ao in&iacute;cio</button></div></header>';
+    +'</header>';
 }
 function bVerFoto(i){
   const g=S.bShop.galeria||[]; if(!g[i]) return;
@@ -115,10 +137,8 @@ function bIrPara(id){ const el=$i(id); if(el) el.scrollIntoView({behavior:'smoot
 
 /* ── ESTRUTURA DA PÁGINA ── */
 function bBar(cur){
-  return '<div class="steps-bar">'+PASSOS.map((nome,i)=>{
-    const n=i+1, c=n===cur?'sdot on':n<cur?'sdot done':'sdot', l=n<PASSOS.length?'<div class="sline '+(n<cur?'done':'')+'"></div>':'';
-    return '<div class="sdot-wrap"><div class="sdot-col"><div class="'+c+'">'+(n<cur?'✓':n)+'</div><span class="sdot-lbl">'+nome+'</span></div>'+l+'</div>';
-  }).join('')+'</div>';
+  return '<div class="steps-bar"><span>Passo '+cur+' de '+PASSOS.length+' · <b>'+PASSOS[cur-1]+'</b></span><div class="steps-seg">'
+    +PASSOS.map((n,i)=>'<i class="'+(i<cur?'on':'')+'"></i>').join('')+'</div></div>';
 }
 function bRender(step){
   clearOverlays();
@@ -126,7 +146,7 @@ function bRender(step){
     +'<div id="bbar">'+bBar(step)+'</div><main class="bmain"><div id="bc"></div></main>'
     +'<div class="bmain vt-info">'+bInfoHTML()+'</div>'
     +'<div class="bfoot"><button onclick="bMyAppts()" type="button" class="bfoot-link">'+ic('calendar',14)+' Ver meus agendamentos</button><div class="bfoot-marca">Central Barber</div></div>'
-    +'<button id="b-fixo" class="b-fixo" type="button" onclick="bIrPara(\'bbar\')">'+ic('calendar',16)+' Agendar horário</button>'
+    +'<div id="b-fixo" class="b-fixo"><div><small>a partir de</small><b>'+fPrice(Math.min(...S.bSvcs.map(v=>+v.price||0)))+'</b></div><button class="btn btn-p" type="button" onclick="bIrPara(\'bbar\')">Agendar</button></div>'
     +'</div>';
   bStep(step);
   bObservarFixo();
@@ -266,6 +286,7 @@ async function bConfirm(){
     if(!row||!row.id) throw new Error('Resposta inesperada do servidor.');
     S.lastApptId=row.id; S.maPhone=phone;
     lembrarCliente(name,phone);
+    lembrarUltimo(sh.slug,sv.id,S.sel.date);
     bTicket(row.ticket_number);
   }catch(e){
     const m=String(e.message||'');
@@ -293,7 +314,7 @@ function bTicket(ticket,titulo){
     +'<div class="sum-row"><span>Nome</span><span>'+sanitize(S.sel.name)+'</span></div>'
     +(sv.price!=null?'<div class="sum-row"><span>Valor</span><span>'+fPrice(sv.price)+'</span></div>':'')
     +'</div></div>'
-    +'<div class="ticket-s"><div style="position:absolute;left:0;top:8px;bottom:8px;width:0;border-left:2px dashed rgba(242,233,214,.3);"></div><div class="tnl">SENHA</div><div class="tnum mono">'+sanitize(ticket)+'</div></div>'
+    +'<div class="ticket-s"><div style="position:absolute;left:0;top:8px;bottom:8px;width:0;border-left:2px dashed rgba(0,0,0,.25);"></div><div class="tnl">SENHA</div><div class="tnum mono">'+sanitize(ticket)+'</div></div>'
     +'</div>'
     +'<div class="ticket-actions">'
     +(waLink?'<a href="'+waLink+'" target="_blank" rel="noopener" class="btn btn-wa btn-block">'+SVG_WA+' Avisar a barbearia no WhatsApp</a>':'')

@@ -47,7 +47,7 @@ function favAtualizarBotao(){
   const on=favTem(S.bShop.slug);
   b.classList.toggle('on',on);
   b.setAttribute('aria-pressed',on?'true':'false');
-  b.innerHTML=ic('heart',15)+(on?' Salva':' Salvar');
+  b.setAttribute('aria-label',on?'Barbearia salva':'Salvar barbearia');
 }
 
 function renderFavoritasLanding(){
@@ -247,27 +247,27 @@ function desenharCartazQR(shop){
   const W=1080, H=1350, n=q.getModuleCount();
   const cv=document.createElement('canvas'); cv.width=W; cv.height=H;
   const g=cv.getContext('2d');
-  g.fillStyle='#0F1E17'; g.fillRect(0,0,W,H);
-  g.fillStyle='#C79A4A'; g.fillRect(0,0,W,14);
+  g.fillStyle='#141312'; g.fillRect(0,0,W,H);
+  g.fillStyle='#C9A45C'; g.fillRect(0,0,W,14);
   g.textAlign='center';
-  g.fillStyle='#C79A4A'; g.font='700 30px Raleway, sans-serif';
+  g.fillStyle='#C9A45C'; g.font='700 30px Inter, sans-serif';
   g.fillText('AGENDE SEU HORÁRIO',W/2,120);
-  g.fillStyle='#E8DEC4';
-  let fs=78; g.font=fs+'px "Archivo Black", sans-serif';
-  while(g.measureText(shop.name).width>W-120&&fs>36){ fs-=4; g.font=fs+'px "Archivo Black", sans-serif'; }
+  g.fillStyle='#F4F1EA';
+  let fs=78; g.font=fs+'px "DM Serif Display", serif';
+  while(g.measureText(shop.name).width>W-120&&fs>36){ fs-=4; g.font=fs+'px "DM Serif Display", serif'; }
   g.fillText(shop.name,W/2,225);
   const box=760, x0=(W-box)/2, y0=290;
   g.fillStyle='#FFFFFF';
   if(g.roundRect){ g.beginPath(); g.roundRect(x0,y0,box,box,28); g.fill(); } else g.fillRect(x0,y0,box,box);
   const pad=48, cell=Math.floor((box-pad*2)/n), off=(box-cell*n)/2;
-  g.fillStyle='#0F1E17';
+  g.fillStyle='#141312';
   for(let r=0;r<n;r++) for(let c=0;c<n;c++) if(q.isDark(r,c)) g.fillRect(x0+off+c*cell,y0+off+r*cell,cell,cell);
-  g.fillStyle='#E8DEC4'; g.font='600 34px Raleway, sans-serif';
+  g.fillStyle='#F4F1EA'; g.font='600 34px Inter, sans-serif';
   g.fillText('Aponte a câmera do celular',W/2,y0+box+80);
-  g.fillStyle='#7A9E87'; g.font='500 26px "JetBrains Mono", monospace';
+  g.fillStyle='#ABA49A'; g.font='500 26px Inter, sans-serif';
   const lk=linkDaBarbearia(shop.slug).replace(/^https?:\/\//,'');
   g.fillText(lk.length>52?lk.slice(0,50)+'…':lk,W/2,y0+box+130);
-  g.fillStyle='#C79A4A'; g.font='22px "Archivo Black", sans-serif';
+  g.fillStyle='#C9A45C'; g.font='700 22px Inter, sans-serif';
   g.fillText('CENTRAL BARBER',W/2,H-40);
   return cv;
 }

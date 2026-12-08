@@ -4,11 +4,12 @@
    - "Ir agora" abre a tela certa e destaca o cartão.
    Para a próxima versão: troque NOVIDADES_VERSAO e a lista NOVIDADES. */
 
-const NOVIDADES_VERSAO='7.0';
+const NOVIDADES_VERSAO='7.1';
 const NOVIDADES_KEY='cb_novidades_vistas';
 
 /* alvo: cartão em Config (geo, share, vitrine, fidelidade, avisos) ou uma aba (tab:nome). */
 const NOVIDADES=[
+  {ic:'home',     titulo:'Visual novo, claro ou escuro',  texto:'O app agora segue o tema do celular: se ele troca sozinho entre claro e escuro, o app troca junto. Sua página ganhou foto de capa grande e o botão "Repetir" para o cliente marcar o mesmo serviço de novo.'},
   {ic:'calendar', titulo:'Agenda na tela principal',      texto:'O painel abre direto na agenda. Use o botão "+ Encaixe" para lançar um horário rápido. Serviços, Horários, Relatórios e Config ficam em "Mais".'},
   {ic:'home',     titulo:'Sua página virou uma vitrine',  texto:'Coloque foto de capa, fotos dos cortes e um texto sobre a barbearia. Horários e mapa aparecem sozinhos.', alvo:'vitrine', botao:'Montar vitrine'},
   {ic:'star',     titulo:'Cartão fidelidade',             texto:'Escolha quantos atendimentos valem um prêmio. O app conta sozinho e o cliente acompanha.', alvo:'fidelidade', botao:'Ativar fidelidade'},

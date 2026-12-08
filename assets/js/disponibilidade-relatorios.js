@@ -364,7 +364,7 @@ function buildAnalise(cur,prev,year,month,mStart,mEnd,sales,prevSales,ctx){
     return '<span style="font-size:11px;color:'+color+';font-weight:700;margin-left:6px;">'+arrow+' '+sign+pct+'% '+cmpLbl+'</span>';
   }
   function card(icon,label,value,sub,trend,highlight){
-    return '<div style="background:var(--card'+(highlight?'2':'')+');border:1.5px solid '+(highlight?'rgba(199,154,74,.3)':'var(--line)')+';border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:4px;">'+
+    return '<div style="background:var(--card'+(highlight?'2':'')+');border:1.5px solid '+(highlight?'rgba(var(--gold-rgb),.3)':'var(--line)')+';border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:4px;">'+
       '<div style="font-size:18px;margin-bottom:2px;">'+icon+'</div>'+
       '<div style="font-size:22px;font-weight:800;color:var(--text);line-height:1.1;">'+value+'</div>'+
       (trend||'')+

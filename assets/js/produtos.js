@@ -86,7 +86,7 @@ async function renderProducts(){
 
   b.innerHTML=
     '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px;">'
-      +'<div style="background:rgba(199,154,74,.06);border:1.5px solid rgba(199,154,74,.25);border-radius:14px;padding:16px 18px;">'
+      +'<div style="background:var(--card);border:1.5px solid var(--bd);border-radius:14px;padding:16px 18px;">'
         +'<div style="color:var(--muted);margin-bottom:10px;">'+ic('cart',16)+'</div>'
         +'<div style="font-size:24px;font-weight:800;color:var(--gold);line-height:1;letter-spacing:-.8px;font-variant-numeric:tabular-nums;">'+fPrice(hojeR)+'</div>'
         +'<div style="font-size:12px;color:var(--muted);margin-top:6px;font-weight:600;">Vendido hoje</div>'
@@ -100,7 +100,7 @@ async function renderProducts(){
       +'</div>'
     +'</div>'
     +(S.opMode?'':'<button class="btn btn-p btn-block" style="margin-bottom:16px;" onclick="openVendaModal({})" type="button">'+ic('cart',16)+' Registrar venda de balcão</button>')
-    +(alerta.length?'<div style="display:flex;align-items:flex-start;gap:10px;background:rgba(192,57,43,.08);border:1.5px solid rgba(192,57,43,.3);border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:13px;color:var(--text);">'
+    +(alerta.length?'<div style="display:flex;align-items:flex-start;gap:10px;background:rgba(var(--red-rgb),.08);border:1.5px solid rgba(var(--red-rgb),.3);border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:13px;color:var(--text);">'
         +ic('alert',16)+'<span>Estoque baixo: <b>'+alerta.map(p=>sanitize(p.name)+' ('+p.stock+')').join(', ')+'</b></span></div>':'')
     +'<div class="dash-sec">Catálogo</div>'
     +list
