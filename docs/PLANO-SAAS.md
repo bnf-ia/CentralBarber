@@ -44,6 +44,10 @@ Hoje o barbeiro já se cadastra sozinho e usa tudo de graça. Para vender falta:
 
 ## Fase 2: página de vendas
 
+> **Feito na v7.4**: `barbeiro.html` (preço, dias de teste e WhatsApp vêm do admin pela
+> função `plataforma_publica`, sql/007). Links: "Tem uma barbearia?" na tela inicial e
+> "Agenda online por Central Barber" no rodapé de cada barbearia. Falta: depoimento real.
+
 - `centralbarber.com.br/barbeiro` (ou subdomínio): o que é, prints, preço, perguntas
   frequentes, depoimento de quem já usa, botão **"Testar grátis"**.
 - A tela inicial continua sendo do cliente (buscar barbearia); o link para a página de

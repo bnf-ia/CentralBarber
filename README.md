@@ -73,6 +73,13 @@ mesmas variáveis globais (`S`, `db`, `sanitize`…). Não precisa de build.
   - O Sr. Ávila é cortesia (grátis para sempre). As barbearias de teste também.
   - Por enquanto o pagamento é confirmado à mão no admin.
 
+## Página de vendas (v7.4)
+
+- `barbeiro.html`: página para barbeiros, com prints do app, recursos, preço e perguntas.
+- Preço, dias de teste e WhatsApp do suporte vêm de Admin → Assinaturas
+  (função pública `plataforma_publica`, `sql/007_plataforma_publica.sql`).
+- `index.html?cadastro=1` abre o cadastro direto; `?entrar=1` abre o login.
+
 ## Publicar uma nova versão
 
 1. Rode no Supabase os arquivos novos de `sql/`, em ordem (na v7.0: `003` a `005`, já aplicados).

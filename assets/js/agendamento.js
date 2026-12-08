@@ -155,7 +155,7 @@ function bRender(step){
   document.getElementById('app').innerHTML='<div class="bwrap">'+bHeroHTML()
     +(S.bOnline===false?bPausadoHTML():'<div id="bbar">'+bBar(step)+'</div><main class="bmain"><div id="bc"></div></main>')
     +'<div class="bmain vt-info">'+bInfoHTML()+'</div>'
-    +'<div class="bfoot"><button onclick="bMyAppts()" type="button" class="bfoot-link">'+ic('calendar',14)+' Ver meus agendamentos</button><div class="bfoot-marca">Central Barber</div></div>'
+    +'<div class="bfoot"><button onclick="bMyAppts()" type="button" class="bfoot-link">'+ic('calendar',14)+' Ver meus agendamentos</button><a class="bfoot-marca" href="barbeiro.html">Agenda online por <b>Central Barber</b></a></div>'
     +'<div id="b-fixo" class="b-fixo"><div><small>a partir de</small><b>'+fPrice(Math.min(...S.bSvcs.map(v=>+v.price||0)))+'</b></div><button class="btn btn-p" type="button" onclick="bIrPara(\'bbar\')">Agendar</button></div>'
     +'</div>';
   if(S.bOnline===false){ const f=$i('b-fixo'); if(f) f.remove(); return; }

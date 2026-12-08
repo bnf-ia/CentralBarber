@@ -14,6 +14,10 @@ async function init(){
     if(slug) return loadBooking(slug);
   }
   showLanding();
+  /* Vindo da página de vendas (barbeiro.html): abre direto o cadastro ou o login. */
+  const qp=new URLSearchParams(location.search);
+  if(qp.has('cadastro')) showAuth('signup');
+  else if(qp.has('entrar')) showAuth('login');
 }
 
 db.auth.onAuthStateChange(async(ev,session)=>{
@@ -71,6 +75,7 @@ function showLanding(){
     +'</div>'
     +'<div class="lp-div"><span>ou</span></div>'
     +'<button class="lp-barber-btn" onclick="showAuth(\'login\')">'+svgLock(16)+' Sou barbeiro — acessar painel</button>'
+    +'<a class="lp-vender" href="barbeiro.html">Tem uma barbearia? <b>Conheça o Central Barber e teste grátis</b></a>'
     +'<p class="lp-footer">CENTRAL BARBER · Sua barbearia, organizada!</p>'
     +'</div>';
   renderFavoritasLanding();
