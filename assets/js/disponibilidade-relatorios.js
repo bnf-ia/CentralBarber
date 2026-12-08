@@ -391,7 +391,7 @@ function buildAnalise(cur,prev,year,month,mStart,mEnd,sales,prevSales,ctx){
     '<h3 style="font-family:var(--font-display);font-size:17px;color:var(--gold);margin-bottom:16px;">'+months_pt[month-1]+' '+year+(ctx.isCurrent?' <span style="font-family:var(--font-body);font-size:12px;color:var(--muted);font-weight:600;letter-spacing:0;">&middot; até o dia '+ctx.cutDay+'</span>':'')+'</h3>'+
 
     /* Cards principais */
-    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">'+
+    '<div class="kpi-grid kpi-6" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">'+
       card(ic('chart',16),'Agendamentos',total,prevTotal?antLbl+prevTotal:null,delta(total,prevTotal))+
       card(ic('money',16),'Faturamento',fPrice(revTot),prodRev?'Serviços '+fPrice(revenue)+' &middot; Produtos '+fPrice(prodRev):(prevRevTot?antLbl+fPrice(prevRevTot):null),delta(revTot,prevRevTot),true)+
       card(ic('ticket',16),'Ticket médio',fPrice(ticket),prevTicket?antLbl+fPrice(prevTicket):null,delta(ticket,prevTicket))+
@@ -401,7 +401,7 @@ function buildAnalise(cur,prev,year,month,mStart,mEnd,sales,prevSales,ctx){
     '</div>'+
 
     /* Insights */
-    '<div style="display:flex;flex-direction:column;gap:8px;">'+
+    '<div class="ins-grid" style="display:flex;flex-direction:column;gap:8px;">'+
       (ctx.isCurrent?insight(ic('clock',16),'Mês em andamento: os números vão até <b>o dia '+ctx.cutDay+'</b> e a comparação usa <b>1 a '+ctx.cutDay+'</b> do mês passado.','var(--muted)'):'')+
       insight(trendIcon,trendText)+
       (futuros.length?insight(ic('calendar',16),'<b>'+futuros.length+'</b> agendamento'+(futuros.length>1?'s':'')+' já marcado'+(futuros.length>1?'s':'')+' para o resto do mês, somando <b>'+fPrice(futRev)+'</b> a receber.'):'')+
