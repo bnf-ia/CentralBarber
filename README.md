@@ -16,6 +16,7 @@ assets/js/produtos.js              produtos, estoque e vendas
 assets/js/disponibilidade-relatorios.js  horários, bloqueios, relatórios e configurações
 assets/js/agendamento.js           agendamento do cliente e "Meus agendamentos"
 assets/js/descobrir.js             perto de mim, barbearias salvas e compartilhar
+assets/js/novidades.js             janela de novidades e avisos que levam o barbeiro até a tela certa
 assets/js/icones.js                ícones SVG
 assets/js/main.js                  checagem de versão e inicialização (carrega por último)
 sql/                               mudanças do banco, em ordem

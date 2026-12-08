@@ -188,6 +188,7 @@ async function geoSalvar(){
     const st=$i('geo-status'); if(st){ st.className='geo-status ok'; st.innerHTML=geoStatusHTML({lat:upd.latitude,lng:upd.longitude},false); }
     const sv=$i('geo-salvar'); if(sv) sv.innerHTML='';
     toastOk('Localização salva!');
+    atualizarAvisos();
   }catch(e){
     if(err) err.textContent=colunaLocalizacaoFaltando(e.message)
       ?'O banco ainda não tem os campos de localização. Rode o arquivo sql/001_localizacao.sql no Supabase.'
@@ -201,7 +202,7 @@ function textoConvite(shop){ return 'Agende seu horário na '+shop.name+' pelo C
 
 function compartilharCardHTML(){
   const link=linkDaBarbearia(S.shop.slug);
-  return '<div class="card" style="margin-bottom:14px;">'
+  return '<div class="card" style="margin-bottom:14px;" id="share-card">'
     +'<p style="font-weight:700;margin-bottom:6px;font-size:14px;">'+ic('share',15)+' Compartilhar barbearia</p>'
     +'<p style="font-size:13px;color:var(--muted);">Mande o link para os clientes ou imprima o QR Code para deixar no balcão.</p>'
     +'<div class="link-box">'+sanitize(link)+'</div>'

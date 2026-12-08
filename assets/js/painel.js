@@ -26,11 +26,14 @@ function showAdmin(){
     +'<div class="admin-col">'
       +(S.opMode?'<div class="op-bar">'+ic('lock',14)+'<span>Modo operador &middot; <b>'+sanitize(S.shop.name)+'</b> &middot; somente leitura</span><button type="button" onclick="opExit()">sair</button></div>':'')
       +'<div class="gs-hold"><div class="gs-wrap">'+ic('search',17)+'<input type="text" id="gsq" placeholder="Buscar por senha, nome ou telefone" autocomplete="off" oninput="gsInput()"><div id="gsr"></div></div></div>'
+      +'<div id="aviso-bar"></div>'
       +'<div class="admin-body" id="admin-body"></div>'
     +'</div>'
     +'</div>'
     +'</div>';
   S.tab='dashboard'; renderTab();
+  atualizarAvisos();
+  mostrarNovidades();
 }
 function switchTab(tab){
   S.tab=tab;
