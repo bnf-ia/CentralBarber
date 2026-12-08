@@ -184,6 +184,19 @@ tr:last-child td{border-bottom:none;}
 .uso-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-bottom:22px;}
 .uso-card{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:16px;}
 .uso-card.teste{opacity:.55;}
+.ass-resumo{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-bottom:18px;}
+.ass-num{background:var(--surface);border-radius:14px;padding:14px 16px;}
+.ass-num b{display:block;font-size:22px;font-weight:800;color:var(--text);}
+.ass-num span{font-size:12.5px;color:var(--muted);}
+.ass-linhas{display:flex;flex-direction:column;gap:5px;font-size:13.5px;color:var(--muted);margin:10px 0 12px;}
+.ass-linhas b{color:var(--text);}
+.ass-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px;}
+.ass-form .ass-span{grid-column:span 3;}
+@media(max-width:700px){ .ass-form{grid-template-columns:1fr;} .ass-form .ass-span{grid-column:auto;} }
+.ass-hint{font-size:12.5px;color:var(--muted);line-height:1.5;}
+.ass-chk{display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:14px;cursor:pointer;}
+.ass-chk input{width:18px;height:18px;accent-color:var(--gold);}
+.btn-gold{border-color:var(--gold) !important;color:var(--gold) !important;}
 .uso-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px;}
 .uso-nome{font-weight:700;font-size:15px;}
 .uso-slug{font-family:var(--font-mono);font-size:11px;color:var(--subtle);margin-top:2px;}
@@ -244,6 +257,7 @@ tr:last-child td{border-bottom:none;}
   <div class="main">
     <div class="tabs">
       <button class="tab active" onclick="switchTab('uso',this)">Uso</button>
+      <button class="tab" onclick="switchTab('assin',this)">Assinaturas</button>
       <button class="tab" onclick="switchTab('overview',this)">Geral</button>
       <button class="tab" onclick="switchTab('shops',this)">Barbearias</button>
       <button class="tab" onclick="switchTab('appointments',this)">Agendamentos</button>
@@ -267,6 +281,15 @@ tr:last-child td{border-bottom:none;}
       <div class="uso-grid" id="uso-grid"><div class="lc"><span class="spin"></span></div></div>
       <div class="sec-hd"><span class="sec-title">Agendamentos por semana</span><span class="badge">12 semanas</span></div>
       <div class="chart-box" id="uso-semanas"><div class="lc"><span class="spin"></span></div></div>
+    </div>
+
+    <!-- ASSINATURAS -->
+    <div id="tab-assin" style="display:none">
+      <div class="ass-resumo" id="ass-resumo"><div class="lc"><span class="spin"></span></div></div>
+      <div class="sec-hd"><span class="sec-title">Barbearias</span><span class="badge" id="ass-badge">—</span></div>
+      <div class="uso-grid" id="ass-grid"></div>
+      <div class="sec-hd"><span class="sec-title">Configuração da cobrança</span></div>
+      <div class="uso-card ass-cfg" id="ass-cfg"></div>
     </div>
 
     <!-- OVERVIEW -->
@@ -325,6 +348,17 @@ tr:last-child td{border-bottom:none;}
         <tbody id="appts-tbody"><tr><td colspan="8"><div class="lc"><span class="spin"></span></div></td></tr></tbody></table>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- MODAL ASSINATURA -->
+<div class="modal-overlay" id="ass-modal" onclick="if(event.target===this)fecharAss()">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title" id="ass-modal-title">Assinatura</div>
+      <button class="modal-close" onclick="fecharAss()" aria-label="Fechar">✕</button>
+    </div>
+    <div class="modal-body" id="ass-modal-body"></div>
   </div>
 </div>
 
@@ -401,18 +435,18 @@ document.getElementById('inp-email').addEventListener('keydown',e=>{ if(e.key===
 
 // ── TABS ──
 function switchTab(name,el){
-  ['uso','overview','shops','appointments'].forEach(t=>document.getElementById('tab-'+t).style.display=t===name?'block':'none');
+  ['uso','assin','overview','shops','appointments'].forEach(t=>document.getElementById('tab-'+t).style.display=t===name?'block':'none');
   document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
   el.classList.add('active');
 }
 
 // ── LOAD ──
 async function loadAll(){
-  await Promise.all([loadShops(), loadAppts(), loadUso()]);
+  await Promise.all([loadShops(), loadAppts(), loadUso(), loadAssin()]);
   /* Barbearias de teste ficam fora dos números gerais. */
   const teste=new Set(ALL_SHOPS.filter(s=>s.teste).map(s=>s.id));
   ALL_APPTS=ALL_APPTS.filter(a=>!teste.has(a.shop_id));
-  renderUso(); renderOverview(); renderShopsTable(); renderAppts();
+  renderUso(); renderAssin(); renderOverview(); renderShopsTable(); renderAppts();
   const now=new Date();
   document.getElementById('last-upd').textContent=now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
 }
@@ -692,6 +726,104 @@ function pillOrigem(o){
   if(o==='app') return '<span class="origem app">App</span>';
   if(o==='painel') return '<span class="origem painel">Painel</span>';
   return '<span class="origem desc">—</span>';
+}
+
+// ── ASSINATURAS ──
+let ASS=null;
+const SIT_ROT={cortesia:'🎁 Cortesia',teste:'⏳ Em teste',ativa:'✅ Pagando',vencida:'🟡 Vencida',pausada:'🔴 Pausada'};
+const SIT_CLS={cortesia:'',teste:'agenda',ativa:'ok',vencida:'agenda',pausada:'parada'};
+const brl=v=>'R$ '+Number(v||0).toFixed(2).replace('.',',');
+const hojeISO=()=>{ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+const difDias=ds=>ds?Math.round((new Date(ds+'T00:00:00')-new Date(hojeISO()+'T00:00:00'))/86400000):null;
+async function loadAssin(){
+  const { data, error } = await db.rpc('admin_assinaturas');
+  ASS=error?null:data;
+  if(error) console.warn('assinaturas:',error.message);
+}
+function renderAssin(){
+  const box=document.getElementById('ass-grid'), res=document.getElementById('ass-resumo'), cfg=document.getElementById('ass-cfg');
+  if(!ASS){ res.innerHTML='<div class="empty">Não foi possível carregar as assinaturas.</div>'; box.innerHTML=''; cfg.innerHTML=''; return; }
+  const l=(ASS.barbearias||[]).filter(b=>!b.teste), P=ASS.plataforma||{};
+  const conta=s=>l.filter(b=>b.situacao===s).length;
+  const mrr=l.filter(b=>b.situacao==='ativa'||b.situacao==='vencida').reduce((t,b)=>t+Number(b.valor_efetivo||0),0);
+  const recebido=l.reduce((t,b)=>t+Number(b.total_pago||0),0);
+  res.innerHTML=[['Pagando',conta('ativa')],['Em teste',conta('teste')],['Vencidas',conta('vencida')],['Pausadas',conta('pausada')],['Cortesia',conta('cortesia')],['Por mês',brl(mrr)],['Já recebido',brl(recebido)]]
+    .map(([k,v])=>'<div class="ass-num"><b>'+v+'</b><span>'+k+'</span></div>').join('');
+  document.getElementById('ass-badge').textContent=l.length+' barbearia'+(l.length===1?'':'s');
+  box.innerHTML=(ASS.barbearias||[]).map(b=>{
+    const dt=b.situacao==='teste'?difDias(b.teste_ate):null;
+    const linhas=[
+      b.cortesia?'Grátis para sempre':null,
+      b.teste_ate&&!b.cortesia?'Teste até <b>'+fmtShort(b.teste_ate)+'</b>'+(dt!=null&&dt>=0?' ('+dt+' dia'+(dt===1?'':'s')+')':''):null,
+      b.pago_ate?'Pago até <b>'+fmtShort(b.pago_ate)+'</b>':null,
+      !b.cortesia?'Mensalidade <b>'+brl(b.valor_efetivo)+'</b>'+(b.valor!=null?' (combinado)':''):null,
+      b.ultimo_pagamento?'Último pagamento '+fmtShort(String(b.ultimo_pagamento).slice(0,10))+' · total '+brl(b.total_pago):null,
+      b.obs?'<i>'+esc(b.obs)+'</i>':null,
+    ].filter(Boolean);
+    return '<div class="uso-card'+(b.teste?' teste':'')+'">'
+      +'<div class="uso-hd"><div><div class="uso-nome">'+esc(b.nome)+'</div><div class="uso-sub">'+esc(b.slug)+' · desde '+fmtShort((b.criada_em||'').slice(0,10))+'</div></div>'
+      +'<span class="selo '+(SIT_CLS[b.situacao]||'')+'">'+(b.teste?'Teste':SIT_ROT[b.situacao]||b.situacao)+'</span></div>'
+      +'<div class="ass-linhas">'+linhas.map(x=>'<div>'+x+'</div>').join('')+'</div>'
+      +'<div class="uso-acoes">'
+        +(b.cortesia?'':'<button class="btn-sm btn-gold" onclick="abrirPagamento(\''+b.id+'\')">Registrar pagamento</button>')
+        +'<button class="btn-sm" onclick="abrirEditarAss(\''+b.id+'\')">Editar</button>'
+        +'<a class="btn-sm" href="index.html?shop='+encodeURIComponent(b.slug)+'" target="_blank" rel="noopener">Abrir página</a>'
+      +'</div></div>';
+  }).join('')||'<div class="empty">Nenhuma barbearia.</div>';
+  cfg.innerHTML='<div class="ass-form">'
+    +'<div class="fld"><label>Mensalidade padrão (R$)</label><input id="pf-preco" type="number" step="0.01" min="0" value="'+(P.preco_mensal??'')+'"></div>'
+    +'<div class="fld"><label>Dias de teste grátis</label><input id="pf-teste" type="number" min="0" max="90" value="'+(P.dias_teste??14)+'"></div>'
+    +'<div class="fld"><label>Dias de tolerância antes de pausar</label><input id="pf-tol" type="number" min="0" max="60" value="'+(P.dias_tolerancia??7)+'"></div>'
+    +'<div class="fld ass-span"><label>Link de pagamento (InfinitePay, Mercado Pago…)</label><input id="pf-link" type="url" placeholder="https://..." value="'+esc(P.link_pagamento||'')+'"></div>'
+    +'<div class="fld ass-span"><label>WhatsApp do suporte</label><input id="pf-whats" type="tel" placeholder="(37) 99999-9999" value="'+esc(P.whatsapp_suporte||'')+'"></div>'
+    +'</div><div class="ass-hint">O link e o WhatsApp aparecem para o barbeiro em <b>Mais → Meu plano</b>. Mudar os dias de teste só vale para cadastros novos.</div>'
+    +'<button class="btn-sm btn-gold" style="margin-top:12px" onclick="salvarPlataforma()">Salvar configuração</button>';
+}
+function assPorId(id){ return (ASS&&ASS.barbearias||[]).find(b=>b.id===id); }
+function abrirAss(titulo,html){ document.getElementById('ass-modal-title').textContent=titulo; document.getElementById('ass-modal-body').innerHTML=html; document.getElementById('ass-modal').classList.add('open'); }
+function fecharAss(){ document.getElementById('ass-modal').classList.remove('open'); }
+function abrirPagamento(id){
+  const b=assPorId(id); if(!b) return;
+  abrirAss('Pagamento · '+b.nome,
+    '<div class="fld"><label>Valor recebido (R$)</label><input id="pg-valor" type="number" step="0.01" min="0" value="'+Number(b.valor_efetivo||0).toFixed(2)+'"></div>'
+    +'<div class="fld"><label>Meses pagos</label><input id="pg-meses" type="number" min="1" max="24" value="1"></div>'
+    +'<div class="fld"><label>Forma</label><input id="pg-forma" type="text" value="InfinitePay" placeholder="InfinitePay, Pix, dinheiro…"></div>'
+    +'<div class="fld"><label>Observação</label><input id="pg-obs" type="text" placeholder="opcional"></div>'
+    +'<div class="ass-hint">O "pago até" avança a partir do que for mais tarde: hoje, o fim do teste ou o pago até atual.</div>'
+    +'<button class="btn-login" style="margin-top:12px" id="pg-btn" onclick="confirmarPagamento(\''+id+'\')">Registrar</button>');
+}
+async function confirmarPagamento(id){
+  const btn=document.getElementById('pg-btn'); btn.disabled=true;
+  const { data, error } = await db.rpc('admin_registrar_pagamento',{ p_shop:id, p_valor:Number(document.getElementById('pg-valor').value||0),
+    p_meses:parseInt(document.getElementById('pg-meses').value||'1',10), p_forma:document.getElementById('pg-forma').value, p_obs:document.getElementById('pg-obs').value });
+  if(error){ alert('Erro: '+error.message); btn.disabled=false; return; }
+  fecharAss(); await loadAssin(); renderAssin();
+  alert('Pagamento registrado. Pago até '+fmtShort(data)+'.');
+}
+function abrirEditarAss(id){
+  const b=assPorId(id); if(!b) return;
+  abrirAss('Editar · '+b.nome,
+    '<label class="ass-chk"><input type="checkbox" id="ed-cortesia"'+(b.cortesia?' checked':'')+'> Cortesia (grátis para sempre)</label>'
+    +'<div class="fld"><label>Teste grátis até</label><input id="ed-teste" type="date" value="'+(b.teste_ate||'')+'"></div>'
+    +'<div class="fld"><label>Pago até</label><input id="ed-pago" type="date" value="'+(b.pago_ate||'')+'"></div>'
+    +'<div class="fld"><label>Mensalidade combinada (R$) · vazio = padrão</label><input id="ed-valor" type="number" step="0.01" min="0" value="'+(b.valor??'')+'"></div>'
+    +'<div class="fld"><label>Observação</label><input id="ed-obs" type="text" value="'+esc(b.obs||'')+'"></div>'
+    +'<button class="btn-login" style="margin-top:6px" onclick="salvarEditarAss(\''+id+'\')">Salvar</button>');
+}
+async function salvarEditarAss(id){
+  const v=document.getElementById('ed-valor').value;
+  const { error } = await db.rpc('admin_assinatura_salvar',{ p_shop:id, p_cortesia:document.getElementById('ed-cortesia').checked,
+    p_teste_ate:document.getElementById('ed-teste').value||null, p_pago_ate:document.getElementById('ed-pago').value||null,
+    p_valor:v===''?null:Number(v), p_obs:document.getElementById('ed-obs').value });
+  if(error){ alert('Erro: '+error.message); return; }
+  fecharAss(); await loadAssin(); renderAssin();
+}
+async function salvarPlataforma(){
+  const { error } = await db.rpc('admin_plataforma_salvar',{ p_preco:Number(document.getElementById('pf-preco').value||0),
+    p_dias_teste:parseInt(document.getElementById('pf-teste').value||'14',10), p_tolerancia:parseInt(document.getElementById('pf-tol').value||'7',10),
+    p_link:document.getElementById('pf-link').value, p_whatsapp:document.getElementById('pf-whats').value });
+  if(error){ alert('Erro: '+error.message); return; }
+  await loadAssin(); renderAssin(); alert('Configuração salva.');
 }
 
 // ── UTILS ──

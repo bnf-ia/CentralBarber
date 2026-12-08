@@ -57,6 +57,22 @@ mesmas variáveis globais (`S`, `db`, `sanitize`…). Não precisa de build.
 - **Admin → Uso**: mostra por barbearia quanto vem de clientes pelo app e quanto
   o barbeiro lança no painel, visitas, último acesso e situação.
 
+## Funcionalidades da v7.1
+
+- **Visual novo** (carvão + latão), que segue o tema claro ou escuro do aparelho.
+- **Página do cliente** com capa grande, "Repetir último corte" e barra fixa de agendar.
+- **Assinaturas** (`sql/006_assinaturas.sql`, `assets/js/assinatura.js`):
+  - Todo cadastro novo ganha teste grátis (14 dias, configurável).
+  - Situações: cortesia, teste, ativa, vencida (ainda funciona, com aviso) e pausada.
+  - Pausada: o barbeiro continua usando o painel, mas os clientes não agendam pela
+    página (ela mostra o WhatsApp). Nenhum dado é apagado.
+  - **Mais → Meu plano** no painel: situação, botão de pagar e histórico.
+  - **Admin → Assinaturas**: resumo (pagando, em teste, por mês), registrar pagamento,
+    marcar cortesia, valor combinado e a configuração de preço, link de pagamento e
+    WhatsApp do suporte.
+  - O Sr. Ávila é cortesia (grátis para sempre). As barbearias de teste também.
+  - Por enquanto o pagamento é confirmado à mão no admin.
+
 ## Publicar uma nova versão
 
 1. Rode no Supabase os arquivos novos de `sql/`, em ordem (na v7.0: `003` a `005`, já aplicados).

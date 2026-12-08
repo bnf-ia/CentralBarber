@@ -25,11 +25,13 @@ async function loadBooking(slug){
     const shops=await dbGet('shops',{'select':'*','slug':'eq.'+slug});
     const shop=(shops&&shops[0])||null;
     if(!shop){ document.getElementById('app').innerHTML='<div class="loadscreen"><p style="color:var(--red);">Barbearia não encontrada.</p><button class="btn btn-g" style="margin-top:14px;" onclick="showLanding()" type="button">← Voltar</button></div>'; return; }
-    const [svcs,scheds,avals]=await Promise.all([
+    const [svcs,scheds,avals,online]=await Promise.all([
       dbGet('services',{'shop_id':'eq.'+shop.id,'active':'eq.true','order':'sort_order','select':'*'}),
       dbGet('schedules',{'shop_id':'eq.'+shop.id,'order':'day_of_week','select':'*'}),
       dbGet('avaliacoes',{'shop_id':'eq.'+shop.id,'oculta':'eq.false','order':'criado_em.desc','limit':50,'select':'nota,comentario,nome,criado_em'}).catch(()=>[]),
+      _db('POST','rpc/agendamento_online_ativo',{},{p_shop:shop.id}).catch(()=>true),
     ]);
+    S.bOnline=online!==false;
     S.bShop=shop; S.bSvcs=svcs||[]; S.bScheds=scheds||[]; S.bAvals=avals||[];
     S.sel=emptysel(); S.lastApptId=null; S.remarcar=null;
     favSincronizar(shop);
@@ -135,6 +137,14 @@ function bInfoHTML(){
 }
 function bIrPara(id){ const el=$i(id); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); }
 
+/* Barbearia com a agenda online pausada: a vitrine aparece, mas o cliente marca pelo WhatsApp. */
+function bPausadoHTML(){
+  const sh=S.bShop;
+  return '<div class="bmain" id="bbar"><div class="empty" style="margin-top:14px;">'+ic('clock',18)+'<br><b>Agendamento online indisponível no momento.</b><br>Fale com a barbearia para marcar seu horário.'
+    +(sh.whatsapp?'<br><a class="btn btn-wa" style="margin-top:14px;" target="_blank" rel="noopener" href="https://wa.me/'+fmtWA(sh.whatsapp)+'">'+SVG_WA+' Chamar no WhatsApp</a>':'')
+    +'</div></div><main class="bmain"><div id="bc"></div></main>';
+}
+
 /* ── ESTRUTURA DA PÁGINA ── */
 function bBar(cur){
   return '<div class="steps-bar"><span>Passo '+cur+' de '+PASSOS.length+' · <b>'+PASSOS[cur-1]+'</b></span><div class="steps-seg">'
@@ -143,11 +153,12 @@ function bBar(cur){
 function bRender(step){
   clearOverlays();
   document.getElementById('app').innerHTML='<div class="bwrap">'+bHeroHTML()
-    +'<div id="bbar">'+bBar(step)+'</div><main class="bmain"><div id="bc"></div></main>'
+    +(S.bOnline===false?bPausadoHTML():'<div id="bbar">'+bBar(step)+'</div><main class="bmain"><div id="bc"></div></main>')
     +'<div class="bmain vt-info">'+bInfoHTML()+'</div>'
     +'<div class="bfoot"><button onclick="bMyAppts()" type="button" class="bfoot-link">'+ic('calendar',14)+' Ver meus agendamentos</button><div class="bfoot-marca">Central Barber</div></div>'
     +'<div id="b-fixo" class="b-fixo"><div><small>a partir de</small><b>'+fPrice(Math.min(...S.bSvcs.map(v=>+v.price||0)))+'</b></div><button class="btn btn-p" type="button" onclick="bIrPara(\'bbar\')">Agendar</button></div>'
     +'</div>';
+  if(S.bOnline===false){ const f=$i('b-fixo'); if(f) f.remove(); return; }
   bStep(step);
   bObservarFixo();
 }
@@ -158,6 +169,7 @@ function bObservarFixo(){
   io.observe(alvo);
 }
 function bGoTo(step){
+  if(S.bOnline===false&&!S.remarcar){ const bb=$i('bbar'), c=$i('bc'); if(bb) bb.style.display=''; if(c) c.innerHTML=''; bIrPara('bbar'); return; }
   const bb=$i('bbar'); if(bb){ bb.style.display=''; bb.innerHTML=bBar(step); }
   bStep(step); bIrPara('bbar');
 }
@@ -290,7 +302,8 @@ async function bConfirm(){
     bTicket(row.ticket_number);
   }catch(e){
     const m=String(e.message||'');
-    err.textContent=/ocupado/i.test(m)?'Esse horário acabou de ser ocupado. Escolha outro.'
+    err.textContent=/pausado/i.test(m)?'Agendamento online indisponível no momento. Fale com a barbearia pelo WhatsApp.'
+      :/ocupado/i.test(m)?'Esse horário acabou de ser ocupado. Escolha outro.'
       :/bloqueado/i.test(m)?'Horário bloqueado. Escolha outro.'
       :/indisponivel|indisponível/i.test(m)?'Serviço indisponível. Recarregue a página.'
       :/periodo|período/i.test(m)?'Data fora do período permitido.'

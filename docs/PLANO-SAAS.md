@@ -15,6 +15,12 @@ Hoje o barbeiro já se cadastra sozinho e usa tudo de graça. Para vender falta:
 
 ## Fase 1: produto vendável
 
+> **Feito na v7.1** (itens 1, 3, 4 e 6, com pagamento confirmado à mão):
+> tabelas `plataforma`, `assinaturas` e `pagamentos`; teste grátis automático;
+> situações cortesia / teste / ativa / vencida / pausada; página pausada; tela
+> "Meu plano"; aba Admin → Assinaturas. Sr. Ávila ficou como cortesia.
+> Falta: cobrança automática por webhook (item 2) e o checklist de ativação (item 5).
+
 1. **Planos e teste grátis**
    - Tabela `assinaturas` (barbearia, plano, situação, fim do teste, próximo vencimento, ids do gateway).
    - Todo cadastro novo ganha **teste grátis** automático (14 dias sugerido), sem pedir cartão.
