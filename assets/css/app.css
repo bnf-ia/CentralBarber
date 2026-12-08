@@ -735,5 +735,21 @@ label{font-size:13px;text-transform:none;letter-spacing:0;color:var(--muted);}
 .plano-acoes a,.empty a.btn{text-decoration:none;}
 .aviso-bar.plano-vencida,.aviso-bar.plano-pausada{background:rgba(var(--red-rgb),.1);}
 .aviso-bar.plano-vencida>.ic,.aviso-bar.plano-pausada>.ic{color:var(--bad);}
-#plano-bar,#aviso-bar{max-width:720px;margin:0 auto;padding:0 18px;}
+#plano-bar,#aviso-bar{max-width:720px;width:100%;margin:0 auto;padding:0 18px;}
 @media(min-width:700px){ #plano-bar,#aviso-bar{max-width:820px;padding:0 28px;} }
+
+/* ── PAINEL NO COMPUTADOR (v7.2) ── */
+.dash-titulo{font-family:var(--font-display);font-size:26px;font-weight:400;color:var(--text);letter-spacing:-.2px;line-height:1.15;}
+.dash-sec-2{margin-top:28px;}
+@media(min-width:1100px){
+  .admin-body{max-width:1120px;margin:0 auto;padding:26px 36px 48px;}
+  .gs-hold,#plano-bar,#aviso-bar{max-width:1120px;width:100%;padding-left:36px;padding-right:36px;}
+  .gs-hold{padding-top:22px;}
+  .dash-titulo{font-size:34px;}
+  .kpi-grid{grid-template-columns:repeat(4,minmax(0,1fr)) !important;}
+  .kpi-grid.kpi-6{grid-template-columns:repeat(3,minmax(0,1fr)) !important;}
+  .ins-grid{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));}
+  .dash-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start;}
+  .dash-cols .dash-sec{margin-top:0;}
+  .admin-body h2.btitle{font-size:30px;}
+}
