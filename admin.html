@@ -735,7 +735,7 @@ function pillOrigem(o){
 let ASS=null;
 const SIT_ROT={cortesia:'🎁 Cortesia',teste:'⏳ Em teste',ativa:'✅ Pagando',vencida:'🟡 Vencida',pausada:'🔴 Pausada'};
 const SIT_CLS={cortesia:'',teste:'agenda',ativa:'ok',vencida:'agenda',pausada:'parada'};
-const brl=v=>'R$ '+Number(v||0).toFixed(2).replace('.',',');
+const brl=v=>'R$ '+Number(v||0).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 const hojeISO=()=>{ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
 const difDias=ds=>ds?Math.round((new Date(ds+'T00:00:00')-new Date(hojeISO()+'T00:00:00'))/86400000):null;
 async function loadAssin(){

@@ -342,7 +342,7 @@ function renderDayTimeline(appts, blocks){
   const occ=(sched.is_open===false||fullBlock||!capacity)?0:Math.min(100,Math.round(booked/capacity*100));
   if(sum) sum.innerHTML='<div class="day-sum">'
     +'<div><b>'+active.length+'</b><span>agendamento'+(active.length===1?'':'s')+'</span></div>'
-    +'<div><b>'+fPrice(revenue).replace('R$ ','')+'</b><span>previsto (R$)</span></div>'
+    +'<div><b>'+fPrice(revenue).replace('R$ ','')+'</b><span>'+(S.aDate<today()?'faturado':'previsto')+' (R$)</span></div>'
     +'<div><b>'+occ+'%</b><span>ocupação</span><div class="occ-bar"><i style="width:'+occ+'%"></i></div></div>'
     +(faltas.length?'<div class="ds-falta"><b>'+faltas.length+'</b><span>falta'+(faltas.length===1?'':'s')+'</span></div>':'')
     +'</div>';
@@ -383,6 +383,18 @@ function renderDayTimeline(appts, blocks){
   const isToday=S.aDate===today();
   const nowM=new Date().getHours()*60+new Date().getMinutes();
   let nowDone=!isToday||nowM<openM||nowM>closeM;
+  /* Se agora cai no meio de uma janela livre (ou do almoco), a janela
+     e partida em duas para a linha de agora ficar no lugar certo, e
+     nao no fim da lista. */
+  if(!nowDone){
+    const ix=items.findIndex(it=>(it.kind==='gap'||it.kind==='lunch')&&it.s<nowM&&it.e>nowM);
+    if(ix>=0){
+      const g=items[ix], partes=[];
+      if(nowM-g.s>=5) partes.push({kind:g.kind,s:g.s,e:nowM});
+      if(g.e-nowM>=5) partes.push({kind:g.kind,s:nowM,e:g.e});
+      items.splice(ix,1,...partes);
+    }
+  }
   let html='<div class="tl">';
   items.forEach(it=>{
     if(!nowDone && it.s>=nowM){
@@ -428,8 +440,15 @@ function tlRow(it,nowM,isToday,interval){
   }
   const h=Math.max(30,Math.min(72,Math.round(dur*0.5)));
   const label=dur>=60?(Math.floor(dur/60)+'h'+(dur%60?pad(dur%60):'')):(dur+' min');
-  return t+'<div class="tl-gap" style="min-height:'+h+'px"><span><span class="mono">'+label+'</span> livre'+(dur>=60?'s':'')+'</span>'
-    +(S.opMode?'':'<button type="button" onclick="openAddApptModal(\''+S.aDate+'\',\''+fromMin(it.s)+'\')">encaixar</button>')+'</div>';
+  /* Janela que ja passou nao oferece encaixe. */
+  const passou=isToday?it.e<=nowM:(S.aDate<today());
+  /* Encaixe a partir de agora comeca no proximo horario redondo. */
+  let ini=it.s;
+  if(isToday&&ini<nowM) ini=nowM;
+  if(ini%5) ini+=5-ini%5;
+  const pode=!S.opMode&&!passou&&ini<it.e;
+  return t+'<div class="tl-gap'+(passou?' is-past':'')+'" style="min-height:'+h+'px"><span><span class="mono">'+label+'</span> '+(passou?'sem atendimento':'livre'+(dur>=60?'s':''))+'</span>'
+    +(pode?'<button type="button" onclick="openAddApptModal(\''+S.aDate+'\',\''+fromMin(ini)+'\')">encaixar</button>':'')+'</div>';
 }
 
 function cancelledBlock(cancelled){
