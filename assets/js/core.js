@@ -1,6 +1,6 @@
 /* Configuração, estado global, utilitários e acesso ao banco. */
 /* ── CONFIG ── */
-const APP_VERSION   = 'v7.5';
+const APP_VERSION   = 'v7.6';
 const SUPABASE_URL  = 'https://gxhjceiuvvsumkedyyjl.supabase.co';
 const SUPABASE_ANON = 'sb_publishable_pi84w4wcglGi7os9aS2lIw_6AL03frM';
 const SUPABASE_JWT  = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd4aGpjZWl1dnZzdW1rZWR5eWpsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODIxMDU3MzQsImV4cCI6MjA5NzY4MTczNH0.vFPvzLMfa9NM5KF3U4B6XHgUlZDz54rd0pk4ALZdqEc';
@@ -63,7 +63,11 @@ function today(){ const d=new Date(); return d.getFullYear()+'-'+pad(d.getMonth(
 function pad(n){ return String(n).padStart(2,'0'); }
 function toMin(t){ const [h,m]=t.split(':').map(Number); return h*60+m; }
 function fromMin(m){ return pad(Math.floor(m/60))+':'+pad(m%60); }
-function fPrice(p){ return 'R$ '+Number(p||0).toFixed(2).replace('.',','); }
+function fPrice(p){
+  /* Separador de milhar: R$ 1.622,00 em vez de R$ 1622,00. */
+  const n=Number(p)||0, [i,d]=Math.abs(n).toFixed(2).split('.');
+  return (n<0?'-':'')+'R$ '+i.replace(/\B(?=(\d{3})+(?!\d))/g,'.')+','+d;
+}
 function fDate(ds){ const d=new Date(ds+'T00:00:00'); return d.toLocaleDateString('pt-BR')+' ('+'dom,seg,ter,qua,qui,sex,sáb'.split(',')[d.getDay()]+')'; }
 function slugify(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''); }
 function sanitize(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }

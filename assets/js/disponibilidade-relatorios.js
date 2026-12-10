@@ -286,9 +286,6 @@ function buildAnalise(cur,prev,year,month,mStart,mEnd,sales,prevSales,ctx){
   const futuros = ctx.isCurrent ? cur.filter(a=>a.date>ctx.cutDate) : [];
   if(ctx.isCurrent) cur = cur.filter(a=>a.date<=ctx.cutDate);
   const futRev = futuros.reduce((s,a)=>s+Number(a.price),0);
-  const cmpLbl = ctx.isCurrent ? 'vs mesmo período' : 'vs mês ant.';
-  const antLbl = ctx.isCurrent ? 'Mesmo período: ' : 'Anterior: ';
-  const refTxt = ctx.isCurrent ? 'que o mesmo período do mês passado' : 'que o mês anterior';
 
   /* ── Métricas base ── */
   const total   = cur.length;
@@ -319,10 +316,13 @@ function buildAnalise(cur,prev,year,month,mStart,mEnd,sales,prevSales,ctx){
   const uClients = new Set(cur.map(a=>a.phone)).size;
   const prevUClients = new Set(prev.map(a=>a.phone)).size;
 
-  /* ── Taxa de retorno ── */
+  /* ── Taxa de retorno ──
+     Conta clientes (telefones), nao agendamentos: quem veio 3 vezes
+     nao pode pesar 3 vezes na fidelizacao. */
   const prevPhones = new Set(prev.map(a=>a.phone));
-  const returning = cur.filter(a=>prevPhones.has(a.phone)).length;
-  const returnRate = total>0 ? Math.round(returning/total*100) : 0;
+  const curPhones = [...new Set(cur.map(a=>a.phone))];
+  const voltaram = curPhones.filter(ph=>prevPhones.has(ph)).length;
+  const returnRate = curPhones.length>0 ? Math.round(voltaram/curPhones.length*100) : 0;
 
   /* ── Horário de pico ── */
   const byHour={};
@@ -348,71 +348,80 @@ function buildAnalise(cur,prev,year,month,mStart,mEnd,sales,prevSales,ctx){
   cur.forEach(a=>{ svcRev[a.service_name]=(svcRev[a.service_name]||0)+Number(a.price); });
   const topSvc = Object.entries(svcRev).sort((a,b)=>b[1]-a[1])[0];
 
-  /* ── Dias sem agendamento ── */
+  /* ── Dias sem agendamento ──
+     So conta dias em que a barbearia abre: domingo fechado nao e
+     "dia vazio". */
   const daysInMonth=new Date(year,month,0).getDate();
-  const daysWithAppt=new Set(cur.map(a=>a.date)).size;
   const daysRef=ctx.isCurrent?ctx.cutDay:daysInMonth;
-  const emptyDays=daysRef-daysWithAppt;
-
-  /* ── Helpers ── */
-  function delta(cur,prev,isPrice){
-    if(!prev) return '';
-    const pct=Math.round((cur-prev)/prev*100);
-    const sign=pct>=0?'+':'';
-    const color=pct>=0?'var(--green)':'var(--red)';
-    const arrow=pct>=0?ic('up',12):ic('down',12);
-    return '<span style="font-size:11px;color:'+color+';font-weight:700;margin-left:6px;">'+arrow+' '+sign+pct+'% '+cmpLbl+'</span>';
-  }
-  function card(icon,label,value,sub,trend,highlight){
-    return '<div style="background:var(--card'+(highlight?'2':'')+');border:1.5px solid '+(highlight?'rgba(var(--gold-rgb),.3)':'var(--line)')+';border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:4px;">'+
-      '<div style="font-size:18px;margin-bottom:2px;">'+icon+'</div>'+
-      '<div style="font-size:22px;font-weight:800;color:var(--text);line-height:1.1;">'+value+'</div>'+
-      (trend||'')+
-      '<div style="font-size:12px;font-weight:600;color:var(--muted);margin-top:2px;">'+label+'</div>'+
-      (sub?'<div style="font-size:11px;color:var(--subtle);margin-top:4px;">'+sub+'</div>':'')+
-    '</div>';
-  }
-  function insight(icon,text,color){
-    color=color||'var(--gold)';
-    return '<div style="display:flex;align-items:flex-start;gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;">'+
-      '<span style="font-size:22px;flex-shrink:0;">'+icon+'</span>'+
-      '<span style="font-size:13px;color:var(--text);line-height:1.5;">'+text+'</span>'+
-    '</div>';
+  const fechados=(S.shop.closed_days||'').split(',').filter(Boolean).map(Number);
+  const abre=dw=>{ const sc=(S.schedules||[]).find(x=>x.day_of_week===dw); return sc?sc.is_open!==false:!fechados.includes(dw); };
+  const comAgenda=new Set(cur.map(a=>a.date));
+  let emptyDays=0;
+  for(let d=1;d<=daysRef;d++){
+    const ds=year+'-'+pad(month)+'-'+pad(d);
+    if(abre(new Date(ds+'T00:00:00').getDay())&&!comAgenda.has(ds)) emptyDays++;
   }
 
-  /* ── Tendência ── */
-  let trendText, trendIcon;
-  if(!prevTotal){ trendText='Primeiro mês com dados — sem comparativo disponível.'; trendIcon=ic('flat',16); }
-  else if(total>prevTotal){ trendText='<b>Crescimento de '+(total-prevTotal)+' agendamento'+(total-prevTotal>1?'s':'')+' a mais</b> '+refTxt+' ('+prevTotal+' → '+total+'). Tendência positiva!'; trendIcon=ic('up',16); }
-  else if(total<prevTotal){ trendText='<b>'+(prevTotal-total)+' agendamento'+(prevTotal-total>1?'s':'')+' a menos</b> '+refTxt+' ('+prevTotal+' → '+total+'). Fique de olho.'; trendIcon=ic('down',16); }
-  else { trendText='Volume igual '+refTxt+' ('+total+' agendamentos). Estável.'; trendIcon=ic('flat',16); }
+  /* ── Comparativo ──
+     Com base pequena (ex.: 4 agendamentos no mes passado) o percentual
+     vira +800% e nao diz nada. A diferenca absoluta sempre aparece; o
+     percentual so quando a base tem tamanho para isso. */
+  const mesesCurto=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  const pMes=mesesCurto[(month+10)%12];
+  const cmpNome = ctx.isCurrent ? '1–'+ctx.cutDay+' '+pMes : pMes;
+  const baseBoa = prevTotal>=10;
+  const num=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+  function delta(c,p,money,inverso){
+    if(!p&&!c) return '';
+    if(!p) return '<span class="rk-d is-new">novo</span>';
+    const dif=c-p;
+    if(Math.abs(dif)<(money?0.5:1)) return '<span class="rk-d is-eq">= igual</span>';
+    const sobe=dif>0, bom=inverso?!sobe:sobe;
+    const pct=Math.round(dif/p*100);
+    const txt=(sobe?'+':'−')+(money?fPrice(Math.abs(dif)):num(Math.abs(dif)));
+    const mostraPct=baseBoa&&(!money||p>=200)&&Math.abs(pct)<=300;
+    return '<span class="rk-d '+(bom?'is-up':'is-down')+'">'+ic(sobe?'up':'down',11)+txt+(mostraPct?' <em>'+(sobe?'+':'−')+Math.abs(pct)+'%</em>':'')+'</span>';
+  }
+  function card(icon,label,value,d,cmp,extra,destaque){
+    return '<div class="rk'+(destaque?' rk-hi':'')+'">'
+      +'<div class="rk-l">'+icon+'<span>'+label+'</span></div>'
+      +'<div class="rk-v">'+value+'</div>'
+      +'<div class="rk-f">'+(d||'')+(cmp!=null?'<span class="rk-c">'+cmpNome+': '+cmp+'</span>':'')+'</div>'
+      +(extra?'<div class="rk-x">'+extra+'</div>':'')
+    +'</div>';
+  }
+  function insight(icon,text,tom){
+    return '<li class="ri'+(tom?' ri-'+tom:'')+'">'+icon+'<span>'+text+'</span></li>';
+  }
+  const pl=(n,s1,s2)=>n===1?s1:s2;
+
+  const nota = ctx.isCurrent
+    ? 'Até hoje (dia '+ctx.cutDay+'), comparado com '+cmpNome+'.'+(prevTotal&&!baseBoa?' Como o mês passado teve pouco movimento, mostramos a diferença em vez de percentual.':'')
+    : 'Comparado com '+pMes+'.';
 
   const html=
-    '<h3 style="font-family:var(--font-display);font-size:17px;color:var(--gold);margin-bottom:16px;">'+months_pt[month-1]+' '+year+(ctx.isCurrent?' <span style="font-family:var(--font-body);font-size:12px;color:var(--muted);font-weight:600;letter-spacing:0;">&middot; até o dia '+ctx.cutDay+'</span>':'')+'</h3>'+
+    '<div class="rel-head"><h3>'+months_pt[month-1]+' '+year+'</h3><p>'+nota+'</p></div>'+
 
-    /* Cards principais */
-    '<div class="kpi-grid kpi-6" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">'+
-      card(ic('chart',16),'Agendamentos',total,prevTotal?antLbl+prevTotal:null,delta(total,prevTotal))+
-      card(ic('money',16),'Faturamento',fPrice(revTot),prodRev?'Serviços '+fPrice(revenue)+' &middot; Produtos '+fPrice(prodRev):(prevRevTot?antLbl+fPrice(prevRevTot):null),delta(revTot,prevRevTot),true)+
-      card(ic('ticket',16),'Ticket médio',fPrice(ticket),prevTicket?antLbl+fPrice(prevTicket):null,delta(ticket,prevTicket))+
-      card(ic('users',16),'Clientes únicos',uClients,prevUClients?antLbl+prevUClients:null,delta(uClients,prevUClients))+
-      card(ic('userx',16),'Faltas',faltasCur.length+(total?' ('+faltaPct+'%)':''),perdaCur?fPrice(perdaCur)+' não faturados':'Nenhuma falta registrada',null)+
-      card(ic('box',16),'Produtos',fPrice(prodRev),prodQty?prodQty+(prodQty>1?' itens vendidos':' item vendido'):'Nenhuma venda no mês',delta(prodRev,prevProdRev))+
+    '<div class="kpi-grid kpi-6 rk-grid">'+
+      card(ic('money',14),'Faturamento',fPrice(revTot),delta(revTot,prevRevTot,true),prevRevTot?fPrice(prevRevTot):null,prodRev?'Serviços '+fPrice(revenue)+' · Produtos '+fPrice(prodRev):'',true)+
+      card(ic('chart',14),'Agendamentos',num(total),delta(total,prevTotal),prevTotal?num(prevTotal):null)+
+      card(ic('ticket',14),'Ticket médio',fPrice(ticket),delta(ticket,prevTicket,true),prevTicket?fPrice(prevTicket):null)+
+      card(ic('users',14),'Clientes',num(uClients),delta(uClients,prevUClients),prevUClients?num(prevUClients):null)+
+      card(ic('userx',14),'Faltas',num(faltasCur.length)+(faltasCur.length&&total?'<small> '+faltaPct+'%</small>':''),'',null,perdaCur?fPrice(perdaCur)+' não faturados':'Nenhuma falta registrada')+
+      card(ic('box',14),'Produtos',fPrice(prodRev),delta(prodRev,prevProdRev,true),prevProdRev?fPrice(prevProdRev):null,prodQty?prodQty+' '+pl(prodQty,'item vendido','itens vendidos'):'Nenhuma venda')+
     '</div>'+
 
-    /* Insights */
-    '<div class="ins-grid" style="display:flex;flex-direction:column;gap:8px;">'+
-      (ctx.isCurrent?insight(ic('clock',16),'Mês em andamento: os números vão até <b>o dia '+ctx.cutDay+'</b> e a comparação usa <b>1 a '+ctx.cutDay+'</b> do mês passado.','var(--muted)'):'')+
-      insight(trendIcon,trendText)+
-      (futuros.length?insight(ic('calendar',16),'<b>'+futuros.length+'</b> agendamento'+(futuros.length>1?'s':'')+' já marcado'+(futuros.length>1?'s':'')+' para o resto do mês, somando <b>'+fPrice(futRev)+'</b> a receber.'):'')+
-      (faltasCur.length ? insight(ic('userx',16),'<b>'+faltasCur.length+'</b> cliente'+(faltasCur.length>1?'s':'')+' não apareceu no mês ('+faltaPct+'% dos horários), deixando <b>'+fPrice(perdaCur)+'</b> na mesa. Lembretes na véspera costumam derrubar esse número.','var(--red)') : '')+
-      (peakHour ? insight(ic('clock',16),'Horário de pico: <b>'+peakHour[0]+'</b> com <b>'+peakHour[1]+'</b> agendamento'+(peakHour[1]>1?'s':'')+' — considere reservar esse bloco.') : '')+
-      (peakDow&&peakDow[1]>0 ? insight(ic('calendar',16),'Dia mais movimentado: <b>'+dowNames[peakDow[0]]+'</b> com <b>'+peakDow[1]+'</b> agendamento'+(peakDow[1]>1?'s':'')+'.') : '')+
-      (topProd ? insight(ic('box',16),'Produto mais vendido: <b>'+sanitize(topProd[0])+'</b> — <b>'+topProd[1].qty+'</b> un. no mês, <b>'+fPrice(topProd[1].rev)+'</b> em vendas.') : '')+
-      (topSvc ? insight(ic('scissors',16),'Serviço mais lucrativo: <b>'+sanitize(topSvc[0])+'</b> — faturou <b>'+fPrice(topSvc[1])+'</b> no mês.') : '')+
-      (returnRate>0 ? insight(ic('refresh',16),'<b>'+returnRate+'%</b> dos clientes deste mês já vieram no mês anterior — boa taxa de fidelização!') : insight(ic('refresh',16),'Nenhum cliente recorrente do mês anterior — foque em fidelização.'))+
-      (emptyDays>0 ? insight(ic('alert',16),'<b>'+emptyDays+' dia'+(emptyDays>1?'s':'')+' sem agendamento</b> neste mês — considere promoções para dias vazios.','var(--red)') : insight(ic('star',16),'Nenhum dia completamente vazio este mês. Excelente consistência!'))+
-    '</div>';
+    '<div class="ri-tit">Destaques</div>'+
+    '<ul class="ri-list">'+
+      (futuros.length?insight(ic('calendar',15),'<b>'+futuros.length+'</b> '+pl(futuros.length,'horário marcado','horários marcados')+' até o fim do mês, <b>'+fPrice(futRev)+'</b> a receber.','gold'):'')+
+      (faltasCur.length?insight(ic('userx',15),'<b>'+faltasCur.length+'</b> '+pl(faltasCur.length,'falta','faltas')+' ('+faltaPct+'% dos horários), <b>'+fPrice(perdaCur)+'</b> que deixaram de entrar.','red'):'')+
+      (peakHour?insight(ic('clock',15),'Horário de pico: <b>'+peakHour[0]+'</b> ('+peakHour[1]+' '+pl(peakHour[1],'agendamento','agendamentos')+').'):'')+
+      (peakDow&&peakDow[1]>0?insight(ic('calendar',15),'Dia mais cheio: <b>'+dowNames[peakDow[0]]+'</b> ('+peakDow[1]+' '+pl(peakDow[1],'agendamento','agendamentos')+').'):'')+
+      (topSvc?insight(ic('scissors',15),'Serviço que mais faturou: <b>'+sanitize(topSvc[0])+'</b>, '+fPrice(topSvc[1])+'.'):'')+
+      (topProd?insight(ic('box',15),'Produto mais vendido: <b>'+sanitize(topProd[0])+'</b>, '+topProd[1].qty+' un. ('+fPrice(topProd[1].rev)+').'):'')+
+      (prevTotal?(voltaram>0?insight(ic('refresh',15),'<b>'+voltaram+'</b> de '+curPhones.length+' clientes ('+returnRate+'%) também vieram no mês passado.','green'):insight(ic('refresh',15),'Nenhum cliente deste mês veio no mês passado.')):'')+
+      (emptyDays>0?insight(ic('alert',15),'<b>'+emptyDays+' '+pl(emptyDays,'dia aberto','dias abertos')+'</b> sem nenhum agendamento.','red'):(total?insight(ic('star',15),'Todo dia aberto teve pelo menos um agendamento.','green'):''))+
+    '</ul>';
 
   return html;
 }
